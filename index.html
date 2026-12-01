@@ -117,8 +117,8 @@
   }
 
   .page {
-    position: relative; margin-top: 3.5rem;
-    width: min(560px, 100%);
+    position: relative;
+    width: 100%;
     padding: 2.4rem 2.2rem 2.6rem 3.2rem;
     text-align: left; color: var(--ink);
     background:
@@ -153,6 +153,38 @@
     border: 3px double var(--blood); color: var(--blood);
     padding: .3rem .7rem; font-size: .75rem; letter-spacing: .25em;
     opacity: .8; mix-blend-mode: multiply;
+  }
+
+
+  .evidence {
+    position: relative; margin-top: 3.5rem;
+    width: min(560px, 100%);
+  }
+  .evidence .page { margin-top: 0; }
+  .mug {
+    position: absolute; z-index: 2; left: -190px; top: -28px; width: 210px;
+    background: #f1ead6; padding: 10px 10px 28px;
+    transform: rotate(-6deg);
+    box-shadow: 0 22px 40px rgba(0,0,0,.75);
+  }
+  .mug img {
+    display: block; width: 100%; height: auto;
+    filter: sepia(.45) contrast(1.08) brightness(.92);
+  }
+  .mug figcaption {
+    position: absolute; left: 0; right: 0; bottom: 6px; text-align: center;
+    font-size: .68rem; letter-spacing: .18em; color: var(--ink-faded);
+  }
+  .mug .clip {
+    position: absolute; top: -14px; left: 50%; width: 22px; height: 52px; margin-left: -11px;
+    border: 3px solid #9a9a95; border-radius: 11px; z-index: 3;
+    box-shadow: 1px 1px 2px rgba(0,0,0,.5);
+  }
+  @media (max-width: 900px) {
+    .mug {
+      position: relative; left: auto; top: auto;
+      width: min(220px, 58%); margin: 0 0 -24px 4%;
+    }
   }
 
   .soon {
@@ -214,6 +246,13 @@
       <span>Unravel the <span class="redact" aria-hidden="true">conspiracy</span><span class="visually-hidden" style="position:absolute;left:-9999px">conspiracy</span>.</span>
     </p>
 
+    <div class="evidence">
+    <figure class="mug">
+      <span class="clip" aria-hidden="true"></span>
+      <img src="assets/mugshot-new-orleans-1963.jpg" width="520" height="671"
+           alt="Lee Harvey Oswald's New Orleans police booking photo, August 9, 1963, number 112 723">
+      <figcaption>N.O.P.D. &middot; 8-9-63</figcaption>
+    </figure>
     <article class="page" aria-label="A torn diary page">
       <div class="stamp" aria-hidden="true">EVIDENCE</div>
       <p class="entry-date">Aug. 1963 &mdash; Magazine St.</p>
@@ -226,6 +265,7 @@
       </ol>
       <p class="sig">&mdash; L.</p>
     </article>
+    </div>
 
     <p class="soon">The diary opens soon</p>
     <p class="fine">
