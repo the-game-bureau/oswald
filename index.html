@@ -40,53 +40,8 @@
   /* --- Atmosphere --- */
   .sky {
     position: fixed; inset: 0; z-index: 0; pointer-events: none;
-    background:
-      radial-gradient(ellipse 60% 45% at 78% 18%, rgba(232,178,90,.22), transparent 70%),
-      radial-gradient(ellipse 40% 30% at 12% 70%, rgba(184,116,42,.10), transparent 70%),
-      linear-gradient(180deg, #050505 0%, var(--night-2) 55%, #0a0806 100%);
-  }
-  .lamp {
-    position: fixed; top: 10%; right: 18%; width: 18px; height: 18px; border-radius: 50%;
-    background: #ffd994; z-index: 1; pointer-events: none;
-    box-shadow: 0 0 30px 12px rgba(232,178,90,.55), 0 0 140px 60px rgba(232,178,90,.18);
-    animation: flicker 6s infinite steps(1);
-  }
-  @keyframes flicker {
-    0%, 100% { opacity: 1; }
-    41% { opacity: .82; } 42% { opacity: 1; }
-    67% { opacity: .9; } 68% { opacity: .65; } 69% { opacity: 1; }
-    88% { opacity: .93; }
-  }
-  .fog {
-    position: fixed; left: -50%; width: 200%; height: 45vh; z-index: 2; pointer-events: none;
-    background:
-      radial-gradient(ellipse 25% 50% at 20% 50%, rgba(170,160,140,.09), transparent 70%),
-      radial-gradient(ellipse 30% 60% at 55% 60%, rgba(170,160,140,.07), transparent 70%),
-      radial-gradient(ellipse 25% 45% at 85% 40%, rgba(170,160,140,.08), transparent 70%);
-    filter: blur(6px);
-  }
-  .fog.one { bottom: 0; animation: drift 60s linear infinite; }
-  .fog.two { bottom: 18vh; opacity: .7; animation: drift 90s linear infinite reverse; }
-  @keyframes drift { from { transform: translateX(0); } to { transform: translateX(25%); } }
-
-  .grain {
-    position: fixed; inset: -50%; z-index: 6; pointer-events: none; opacity: .09;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    animation: grain 1.2s steps(6) infinite;
-  }
-  @keyframes grain {
-    0% { transform: translate(0,0); } 20% { transform: translate(-3%,2%); }
-    40% { transform: translate(2%,-4%); } 60% { transform: translate(-4%,-1%); }
-    80% { transform: translate(3%,3%); } 100% { transform: translate(0,0); }
-  }
-  .vignette {
-    position: fixed; inset: 0; z-index: 5; pointer-events: none;
-    background: radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,.85) 100%);
-  }
-
-  .ironwork {
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 3; pointer-events: none;
-    width: 100%; height: auto; max-height: 34vh; color: #000;
+    background: linear-gradient(rgba(5,4,3,.38), rgba(5,4,3,.64)),
+      url("assets/Misty%20Midnight%20in%20the%20French%20Quarter.png") center center / cover no-repeat;
   }
 
   /* --- Content --- */
@@ -153,37 +108,11 @@
     .steps { grid-template-columns: 1fr; gap: 1.5rem; }
     .start { width: 100%; max-width: 320px; }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .lamp, .fog, .grain { animation: none; }
-  }
 </style>
 </head>
 <body>
   <div class="sky" aria-hidden="true"></div>
-  <div class="lamp" aria-hidden="true"></div>
-  <div class="fog two" aria-hidden="true"></div>
-  <div class="fog one" aria-hidden="true"></div>
-
-  <!-- French Quarter balcony railing, silhouetted against the fog -->
-  <svg class="ironwork" viewBox="0 0 1200 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <defs>
-      <pattern id="rail" width="80" height="150" patternUnits="userSpaceOnUse">
-        <rect x="0" y="0" width="6" height="150" fill="currentColor"/>
-        <path d="M40 18 c-22 0 -22 36 0 36 c22 0 22 -36 0 -36 z M40 54 c-22 0 -22 36 0 36 c22 0 22 -36 0 -36 z"
-              fill="none" stroke="currentColor" stroke-width="4"/>
-        <path d="M14 140 c0 -30 26 -30 26 -50 c0 20 26 20 26 50" fill="none" stroke="currentColor" stroke-width="4"/>
-        <path d="M14 10 c0 20 26 20 26 8 c0 12 26 12 26 -8" fill="none" stroke="currentColor" stroke-width="4"/>
-        <circle cx="40" cy="54" r="5" fill="currentColor"/>
-      </pattern>
-    </defs>
-    <rect x="0" y="70" width="1200" height="150" fill="url(#rail)"/>
-    <rect x="0" y="62" width="1200" height="12" fill="currentColor"/>
-    <rect x="0" y="215" width="1200" height="25" fill="currentColor"/>
-    <rect x="180" y="0" width="14" height="240" fill="currentColor"/>
-    <rect x="860" y="0" width="14" height="240" fill="currentColor"/>
-  </svg>
-
-  <main>
+<main>
     <section class="hero" aria-labelledby="title">
       <figure class="mug">
         <img src="assets/mugshot-new-orleans-1963.jpg" width="520" height="671"
