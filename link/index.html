@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0a09">
+<title>Oswald's Diary</title>
+<style>
+  html, body { height: 100%; margin: 0; }
+  body { background: #0b0a09; color: #e6dcc3; font-family: "Special Elite", "Courier New", monospace;
+         display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; box-sizing: border-box; }
+  p { max-width: 30em; line-height: 1.6; margin: .6em auto; }
+  .small { color: #8b7d68; font-size: .85rem; letter-spacing: .08em; }
+  a { color: #e8b25a; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <div id="going" hidden>
+    <p>One moment&hellip;</p>
+    <p class="small">If nothing happens, <a id="manual" href="/">follow this</a>.</p>
+  </div>
+  <div id="missing" hidden>
+    <p>Nothing here.</p>
+    <p class="small">Check the diary again. Every word matters.</p>
+    <p class="small"><a href="/">oswaldsdiary.com</a></p>
+  </div>
+  <div id="empty" hidden>
+    <p class="small"><a href="/">oswaldsdiary.com</a></p>
+  </div>
+  <noscript><p>Nothing here.</p><p class="small"><a href="/">oswaldsdiary.com</a></p></noscript>
+</main>
+<script src="/link/go.js"></script>
+</body>
+</html>
