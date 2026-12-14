@@ -1,0 +1,17 @@
+{
+  "_readme": "Every QR code and printed link in the book goes through oswaldsdiary.com/link/<name>. To change where one goes, edit its \"to\" below and commit. Names are lowercase letters, numbers and dashes. The book never prints the far-end address, only ours.",
+  "links": {
+    "garrison": {
+      "to": "https://www.youtube.com/watch?v=Hja0vQkJaiY",
+      "note": "Big Jim evidence tag: 1967 film of Garrison's tour of New Orleans"
+    },
+    "russell-long": {
+      "to": "https://vimeo.com/359623895",
+      "note": "Garrison code spread, tag on Lee's little book: Russell Long interview"
+    },
+    "test": {
+      "to": "https://vimeo.com/359623895",
+      "note": "Fill-in-the-blocks QR prototype (HTTPS://OSWALDSDIARY.COM/L/TEST)"
+    }
+  }
+}
