@@ -105,6 +105,7 @@
     .copies ul, .game, .game .steps, .questions dl { grid-template-columns: 1fr; }
   }
   .foot-name { font-family: "Special Elite", monospace; color: var(--gaslight, #d8b46a); letter-spacing: .06em; }
+  footer .fp:nth-child(4), footer .fp:nth-child(5) { white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -183,9 +184,7 @@
     </section>
   </main>
 </div>
-<footer><p>Stuck in the game? Write to Jack: <a href="mailto:jack@thegamebureau.com">jack@thegamebureau.com</a><br>Anything else? Ask the Director: <a href="mailto:director@thegamebureau.com">director@thegamebureau.com</a></p>
-    <span class="foot-name">Oswald&rsquo;s Diary</span> &middot; &copy; <span id="yr">2026</span> <a href="https://thegamebureau.com">The Game Bureau</a> &middot; A work of fiction inspired by historical events.<br>
-    <span class="photo-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Alley_Ambiance_-_Flickr_-_treyevan.jpg">Trey Matula</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, adapted</span></footer>
+<footer><p><span class="fp">Stuck in the game? Write to Jack: <a href="mailto:jack@thegamebureau.com">jack@thegamebureau.com</a></span> &middot; <span class="fp">Anything else? Ask the Director: <a href="mailto:director@thegamebureau.com">director@thegamebureau.com</a></span> &middot; <span class="fp"><span class="foot-name">Oswald&rsquo;s Diary</span> is a work of fiction inspired by historical events.</span> &middot; <span class="fp">&copy; <span id="yr">2026</span> <a href="https://thegamebureau.com">The Game Bureau</a></span> &middot; <span class="fp photo-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Alley_Ambiance_-_Flickr_-_treyevan.jpg">Trey Matula</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, adapted</span></p></footer>
 <script>
   document.getElementById("yr").textContent = new Date().getFullYear();
   // One checkout address, set on the first button, opens both.

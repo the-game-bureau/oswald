@@ -165,6 +165,7 @@
   .lock.open input { border-color: #7fae6a; color: #b9e0a5; }
   .foot-name { font-family: "Special Elite", monospace; color: var(--gaslight, #d8b46a); letter-spacing: .06em; }
   @media (max-width: 360px) { footer { font-size: .6rem !important; gap: 0 .8em !important; } }
+  footer .fp:nth-child(4), footer .fp:nth-child(5) { white-space: nowrap; }
 </style>
 <style>
 
@@ -175,7 +176,7 @@
   .hero { min-height: 0; height: 100%; padding: calc(var(--foot) + 8px) 0; row-gap: 0; }
   :root { --foot: 34px; }
   footer { position: fixed; left: 0; right: 0; bottom: 0; margin: 0; padding: 8px 20px 10px; font-size: .74rem; line-height: 1.5;
-    display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.4em; }
+    display: block; text-align: center; }
   .mug img { height: clamp(130px, calc(100svh - 560px), 620px); }
   .side { max-width: 440px; }
   .side .description { font-size: clamp(1.15rem, 1.45vw, 1.5rem); line-height: 1.5; }
@@ -317,10 +318,7 @@
   </main>
 
   <footer>
-    <span>Stuck in the game? Write to Jack: <a href="mailto:jack@thegamebureau.com">jack@thegamebureau.com</a></span>
-    <span>Anything else? Ask the Director: <a href="mailto:director@thegamebureau.com">director@thegamebureau.com</a></span>
-    <span><span class="foot-name">Oswald&rsquo;s Diary</span> &middot; &copy; <span id="yr">2026</span> <a href="https://thegamebureau.com">The Game Bureau</a> &middot; A work of fiction inspired by historical events.</span>
-    <span class="photo-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Alley_Ambiance_-_Flickr_-_treyevan.jpg">Trey Matula</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, adapted</span>
+    <span class="fp">Stuck in the game? Write to Jack: <a href="mailto:jack@thegamebureau.com">jack@thegamebureau.com</a></span> &middot; <span class="fp">Anything else? Ask the Director: <a href="mailto:director@thegamebureau.com">director@thegamebureau.com</a></span> &middot; <span class="fp"><span class="foot-name">Oswald&rsquo;s Diary</span> is a work of fiction inspired by historical events.</span> &middot; <span class="fp">&copy; <span id="yr">2026</span> <a href="https://thegamebureau.com">The Game Bureau</a></span> &middot; <span class="fp photo-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Alley_Ambiance_-_Flickr_-_treyevan.jpg">Trey Matula</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, adapted</span>
   </footer>
 
   <script>document.getElementById("yr").textContent = new Date().getFullYear();</script>
