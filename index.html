@@ -43,8 +43,8 @@
   /* --- Atmosphere --- */
   .sky {
     position: fixed; inset: 0; z-index: 0; pointer-events: none;
-    background: linear-gradient(rgba(5,4,3,.38), rgba(5,4,3,.64)),
-      url("assets/Misty%20Midnight%20in%20the%20French%20Quarter.png") center center / cover no-repeat;
+    background: linear-gradient(rgba(5,4,3,.35), rgba(5,4,3,.62)),
+      url("assets/pirates-alley-night.jpg") center 78% / cover no-repeat;
   }
 
   /* --- Content --- */
@@ -236,6 +236,9 @@
     .lock-q { font-size: .84rem; }
     .lock input, .lock .start { min-height: 44px; }
   }
+  /* The footer runs to two lines at these widths: lift the lock row clear of it. */
+  @media (min-width: 901px) and (max-width: 1700px) { .bottom { transform: translateY(-14px); } }
+
   /* --- Typewriter intro (only when JS decides to play it) --- */
   html.intro main, html.intro footer { opacity: 0; }
   html.intro-out main, html.intro-out footer { opacity: 1; transition: opacity 1.4s ease; }
@@ -317,6 +320,7 @@
     <span>Stuck in the game? Write to Jack: <a href="mailto:jack@thegamebureau.com">jack@thegamebureau.com</a></span>
     <span>Anything else? Ask the Director: <a href="mailto:director@thegamebureau.com">director@thegamebureau.com</a></span>
     <span><span class="foot-name">Oswald&rsquo;s Diary</span> &middot; &copy; <span id="yr">2026</span> <a href="https://thegamebureau.com">The Game Bureau</a> &middot; A work of fiction inspired by historical events.</span>
+    <span class="photo-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Alley_Ambiance_-_Flickr_-_treyevan.jpg">Trey Matula</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, adapted</span>
   </footer>
 
   <script>document.getElementById("yr").textContent = new Date().getFullYear();</script>
