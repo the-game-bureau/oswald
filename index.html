@@ -104,7 +104,7 @@
 
   /* The photograph: a police print with a thin, even white edge */
   .mug { --edge: clamp(4px, .4vw, 7px); grid-area: mug; justify-self: center; margin: var(--edge); background: none; padding: 0; }
-  .mug img { display: block; width: auto; height: clamp(130px, calc(100svh - 512px), 760px); filter: contrast(1.04); }
+  .mug img { display: block; width: auto; height: clamp(130px, calc(100svh - 538px), 760px); filter: contrast(1.04); }
   /* The negative flash: the print inverts and tilts, and his pupils show the red of "lies". */
   .mug-photo { position: relative;
     box-shadow: 0 0 0 var(--edge) #fff, 0 28px 70px rgba(0,0,0,.8), 0 6px 18px rgba(0,0,0,.5); }
@@ -192,6 +192,9 @@
   .lock-foot { position: absolute; left: 0; right: 0; top: calc(100% + .3rem); font-family: var(--type); font-size: 1.0625rem; line-height: 1.4;
     color: var(--paper); text-shadow: 0 1px 8px #000; pointer-events: none; }
   .lock-msg.ok { color: var(--gaslight); }
+  /* The clue: always there, inside the panel under the row, so nothing moves when a message appears below. */
+  .lock-clue { margin: .7rem 0 0; font-family: var(--type); font-size: 1rem; line-height: 1.3; letter-spacing: .02em;
+    color: var(--paper-dim); text-shadow: 0 1px 8px #000; }
   .lock.shake .lock-row { animation: shake .4s; }
   @keyframes shake { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
   .lock.open input { border-color: var(--gaslight); color: var(--gaslight-hi); }
@@ -218,14 +221,14 @@
   @media (min-width: 901px) and (max-height: 820px) {
     .top h1 { font-size: clamp(2.3rem, 4.2vw, 3.4rem); }
     .eyebrow { margin-bottom: .4rem; }
-    .mug img { height: clamp(130px, calc(100svh - 468px), 760px); }
+    .mug img { height: clamp(130px, calc(100svh - 494px), 760px); }
     .side .kicker { margin-top: .85rem; padding-top: .8rem; }
     .lock input, .start { min-height: 48px; }
   }
   /* Short laptop screens: keep the photo a readable size; it may sit a little above dead center. */
   @media (min-width: 901px) and (max-height: 700px) {
     .hero { grid-template-rows: auto auto auto; align-content: center; padding-top: 10px; }
-    .mug img { height: clamp(150px, calc(100svh - 400px), 760px); }
+    .mug img { height: clamp(150px, calc(100svh - 426px), 760px); }
   }
   @media (min-width: 901px) and (max-height: 640px) {
     .top { padding-bottom: .6rem; }
@@ -344,9 +347,10 @@
         <form class="lock" id="lock" autocomplete="off" novalidate>
           <label for="combo" class="sr-only">Six-digit combination</label>
           <div class="lock-row">
-            <input id="combo" name="combo" inputmode="numeric" pattern="[0-9 ]*" maxlength="7" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;" aria-describedby="lock-msg">
+            <input id="combo" name="combo" inputmode="numeric" pattern="[0-9 ]*" maxlength="7" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;" aria-describedby="lock-msg lock-clue">
             <button class="start" type="submit"><strong>Unlock Diary</strong></button>
           </div>
+          <p class="lock-clue" id="lock-clue">Stuck? Look closely at his photo.</p>
           <p class="lock-foot"><span class="lock-msg" id="lock-msg" aria-live="polite"></span></p>
         </form>
         <p class="where">Oswald&rsquo;s Diary is a real-life game in book form: part guidebook, part walking tour, part scavenger hunt, played on the streets of <strong>New Orleans, Louisiana, USA</strong>. The game won&rsquo;t play anywhere else on planet Earth.</p>
