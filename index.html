@@ -173,7 +173,6 @@
   footer .fp:nth-child(4), footer .fp:nth-child(5) { white-space: nowrap; }
   .foot-name { font-family: var(--type); color: var(--gaslight); letter-spacing: .03em; }
 
-  .story-toggle { display: none; }
 
   /* --- Fallback: when the page can't fit one screen, it scrolls instead of clipping --- */
   html.tall footer { position: static; }
@@ -210,50 +209,33 @@
   /* The footer runs to two lines at these widths: lift the lock row clear of it. */
   @media (min-width: 901px) and (max-width: 1700px) { .bottom { transform: translateY(-14px); } }
 
-  /* Phones and small tablets: one column, the story opens on request */
+  /* Phones and small tablets: the page scrolls and tells the story top to bottom:
+     title, the arrest, the diary, then the photo with the lock directly under it. */
   @media (max-width: 900px) {
-    :root { --foot: 62px; }
-    main { padding: 0 18px; }
-    .hero { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .9rem;
-      padding: 10px 0 calc(var(--foot) + 6px); }
+    :root { --foot: 0px; }
+    main { padding: 0 22px; }
+    .hero { display: flex; flex-direction: column; align-items: stretch; min-height: 0; gap: 0;
+      padding: clamp(2.2rem, 7vh, 3.5rem) 0 2.5rem; }
     .top { order: 1; align-self: center; padding-bottom: 0; }
-    .top h1 { font-size: clamp(2.2rem, 10vw, 3rem); }
-    .mug { order: 2; padding: 7px; }
-    .mug img { height: clamp(140px, calc(100svh - 520px), 340px); }
-    .story-toggle {
-      display: inline-block; order: 3; padding: 4px; cursor: pointer;
-      background: none; border: 0; color: var(--gaslight);
-      font-family: var(--type); font-size: .82rem; letter-spacing: .16em; text-transform: uppercase;
-      text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 5px;
-    }
-    .side { order: 4; display: none; align-self: center; }
-    .side, .side.left, .side.right { justify-self: center; text-align: center; max-width: 520px; }
+    .top h1 { font-size: clamp(2.3rem, 11vw, 3.2rem); }
+    .side { order: 2; display: block; max-width: 34rem; margin: 2.2rem auto 0; }
+    .side.right { order: 3; margin-top: 2rem; }
+    .side, .side.left, .side.right { text-align: left; }
     .side.left .description { margin-left: 0; }
-    .side .kicker::before { left: 50%; right: auto; transform: translateX(-50%); }
-    .bottom { order: 5; align-self: stretch; padding-top: 0; }
-    .hero.story-open { position: fixed; inset: 0; z-index: 20; overflow-y: auto; justify-content: flex-start;
-      padding: 28px 22px 32px; background: rgba(10,9,8,.96); height: auto; gap: 1.6rem; }
-    .hero.story-open > :not(.side):not(.story-toggle) { display: none; }
-    .hero.story-open .side { display: block; }
-    .hero.story-open .story-toggle { order: 9; }
-    .where { font-size: .92rem; line-height: 1.45; }
-    .lock { padding: 10px 16px 0; }
-    .lock-q { font-size: .9rem; }
-    .lock-row { margin-top: .5rem; }
-    .lock input, .start { min-height: 48px; }
+    .side .kicker::before, .side.left .kicker::before { left: 0; right: auto; }
+    .description { font-size: 1.14rem; line-height: 1.6; text-wrap: wrap; }
+    .mug { order: 4; align-self: center; margin-top: 2.6rem; padding: 8px; }
+    .mug img { width: min(76vw, 340px); height: auto; }
+    .bottom { order: 5; align-self: stretch; padding-top: 1.2rem; }
+    .lock { display: block; max-width: 26rem; padding: 14px 16px 4px; }
+    .lock-q { font-size: 1rem; }
+    .lock-row { margin-top: .6rem; }
+    .lock input { flex: 1 1 auto; min-width: 0; }
+    .lock input, .start { min-height: 50px; }
     .start { padding: 8px 22px; }
-    .lock-foot { margin-top: .3rem; }
-    footer { font-size: .68rem; padding: 6px 14px 8px; line-height: 1.4; }
+    .bottom .where { margin-top: 1.4rem; font-size: 1rem; line-height: 1.55; }
+    footer { position: static; font-size: .74rem; padding: 0 22px 26px; line-height: 1.55; }
   }
-  @media (max-width: 900px) and (max-height: 600px) {
-    .hero { gap: .55rem; }
-    .top h1 { font-size: 2rem; }
-    .where { font-size: .8rem; }
-    .mug img { height: clamp(100px, calc(100svh - 490px), 340px); }
-    .lock-q { font-size: .84rem; }
-    .lock input, .start { min-height: 44px; }
-  }
-  @media (max-width: 360px) { footer { font-size: .62rem; } .mug img { height: clamp(90px, calc(100svh - 515px), 340px); } }
 
   /* --- Typewriter intro (only when JS decides to play it) --- */
   html.intro main, html.intro footer { opacity: 0; }
@@ -305,7 +287,6 @@
       <header class="top">
         <h1 id="title"><span class="eyebrow">You have found</span>Oswald&rsquo;s <em>Diary</em></h1>
       </header>
-      <button class="story-toggle" type="button" aria-expanded="false" aria-controls="story-l story-r">Read the story</button>
       <div class="side left" id="story-l">
         <p class="description">On August 9, 1963, a 23-year-old man was arrested in New Orleans for disturbing the peace. Less than four months later, he would be arrested again, this time in Dallas, and charged with the assassination of President John F. Kennedy.</p>
         <p class="description kicker">That young man was New Orleans native Lee&nbsp;Oswald.</p>
@@ -499,8 +480,7 @@
     function check() {
       root.classList.remove("tall");
       // On phones the footer wraps to several lines: reserve exactly its height.
-      if (foot && window.innerWidth <= 900) root.style.setProperty("--foot", foot.offsetHeight + "px");
-      else root.style.removeProperty("--foot");
+      if (window.innerWidth <= 900) return;   // phones scroll by design
       var over = root.scrollHeight > window.innerHeight + 1 ||
                  (lock && foot && lock.getBoundingClientRect().bottom > foot.getBoundingClientRect().top);
       if (over) root.classList.add("tall");
@@ -525,19 +505,6 @@
       }, 1000);
     }
     setTimeout(flash, 12000 + Math.random() * 48000);
-  })();
-  </script>
-  <script>
-  /* Phones: the two story columns are tucked behind "Read the story". */
-  (function () {
-    var btn = document.querySelector(".story-toggle"), hero = document.querySelector(".hero");
-    if (!btn) return;
-    btn.addEventListener("click", function () {
-      var open = hero.classList.toggle("story-open");
-      btn.setAttribute("aria-expanded", open);
-      btn.textContent = open ? "Back to the lock" : "Read the story";
-      if (!open) btn.scrollIntoView({ block: "center" });
-    });
   })();
   </script>
 </body>
