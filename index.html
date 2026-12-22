@@ -178,17 +178,18 @@
   footer { position: fixed; left: 0; right: 0; bottom: 0; margin: 0; padding: 8px 20px 10px; font-size: .74rem; line-height: 1.5;
     display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.4em; }
   .mug img { height: clamp(130px, calc(100svh - 560px), 620px); }
-  .side { max-width: 340px; }
+  .side { max-width: 440px; }
+  .side .description { font-size: clamp(1.15rem, 1.45vw, 1.5rem); line-height: 1.5; }
   .story-toggle { display: none; }
   .top h1 { display: inline-block; text-align: left; }
   .eyebrow { display: block; margin: 0 0 .35rem .08em; font-family: "Special Elite", "Courier New", monospace; font-weight: 400;
     font-size: clamp(.8rem, 1.05vw, 1rem); letter-spacing: .3em; text-transform: uppercase; color: var(--gaslight); line-height: 1.2; text-shadow: 0 1px 8px #000; }
-  @media (min-width: 901px) and (max-width: 1100px) { .side .description { font-size: .9rem; line-height: 1.45; } }
+  @media (min-width: 901px) and (max-width: 1100px) { .side .description { font-size: 1.02rem; line-height: 1.45; } }
   @media (min-width: 901px) and (max-height: 820px) {
     .top h1 { font-size: clamp(2.3rem, 4.2vw, 3.4rem); }
     .where { margin-top: .4rem; font-size: .95rem; }
     .mug img { height: clamp(130px, calc(100svh - 495px), 620px); }
-    .side .description { font-size: .95rem; line-height: 1.5; margin-top: .7rem; }
+    .side .description { font-size: 1.12rem; line-height: 1.45; margin-top: .7rem; }
     .lock-q { font-size: .95rem; }
     .lock input, .lock .start { min-height: 48px; }
     .lock input { font-size: 1.35rem; }
@@ -199,7 +200,7 @@
     .mug img { height: clamp(150px, calc(100svh - 375px), 620px); }
   }
   @media (min-width: 901px) and (max-height: 640px) {
-    .side .description { font-size: .88rem; line-height: 1.42; }
+    .side .description { font-size: 1.02rem; line-height: 1.4; }
     .where { font-size: .88rem; }
     .top { padding-bottom: .6rem; }
     .bottom { padding-top: .6rem; }
@@ -286,7 +287,7 @@
       </figure>
       <div class="side right" id="story-r">
         <p class="description">Now imagine that a diary he kept during his time in New Orleans has fallen into your hands. Within its pages are clues, unanswered questions and a phone number belonging to a man named Jack Martin.</p>
-        <p class="description kicker">He needs your help.</p>
+        <p class="description kicker">Jack needs your help.</p>
       </div>
       <div class="bottom">
         <p class="where">A real-life game, played on the streets of <strong>New Orleans, Louisiana, USA</strong>.<br>
