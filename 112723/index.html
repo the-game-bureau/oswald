@@ -4,25 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oswald's Diary</title>
-<meta name="description" content="Oswald's Diary is a game in book form. Buy the printed book and get the digital edition and a print-it-yourself edition right away.">
+<meta name="description" content="Oswald's Diary is not yet released. Leave an email address for one notice on release.">
+<meta name="robots" content="noindex">
 <link rel="canonical" href="https://oswaldsdiary.com/112723/">
-<meta property="og:title" content="Oswald's Diary: a game in book form">
-<meta property="og:description" content="One purchase, three copies: the printed book, the digital edition and a print-it-yourself edition.">
-<meta property="og:image" content="https://oswaldsdiary.com/assets/diary-cover.jpg">
-<meta property="og:url" content="https://oswaldsdiary.com/112723/">
 <meta name="theme-color" content="#060a07">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Playfair+Display:ital,wght@0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Playfair+Display:wght@700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
 <style>
+  /* The buying page is saved for later. Until release, this page only takes signups. */
   :root {
-    /* Shared with the home page */
     --night: #060a07;
     --gaslight: #a7b2a8;
-    --gaslight-hi: #c4cab3;
     --paper: #cfd2c6;
     --paper-edge: #a9ae9f;
     --muted: #8d9384;
@@ -30,223 +26,119 @@
     --ink: #8fa596;
     --rust: #c8743f;
     --rust-deep: #8a3f1c;
-    --rule: rgba(143,165,150,.45);
     --serif: "Playfair Display", Georgia, serif;
     --body: "Source Serif 4", "Source Serif Pro", Georgia, serif;
     --type: "Special Elite", "Courier New", monospace;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-  body { background: var(--night); color: var(--paper); font-family: var(--body); font-optical-sizing: auto;
-    font-size: clamp(1.125rem, .875rem + .5vw, 1.3125rem); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  body { min-height: 100svh; display: flex; flex-direction: column; background: var(--night); color: var(--paper);
+    font-family: var(--body); font-optical-sizing: auto; font-size: clamp(1.125rem, .875rem + .5vw, 1.3125rem); line-height: 1.6;
+    -webkit-font-smoothing: antialiased; }
   a { color: inherit; }
   :focus-visible { outline: 2px solid var(--gaslight); outline-offset: 4px; }
 
-  /* --- Atmosphere: the same night alley as the home page, all the way down --- */
   .sky { position: fixed; inset: 0; z-index: -1; pointer-events: none;
     background:
-      radial-gradient(ellipse 60% 70% at 50% 50%, rgba(6,10,7,.42), rgba(6,10,7,.7) 80%),
-      linear-gradient(180deg, rgba(6,10,7,.5), rgba(6,10,7,.38) 40%, rgba(6,10,7,.78) 92%),
+      radial-gradient(ellipse 50% 60% at 50% 50%, rgba(6,10,7,.35), rgba(6,10,7,.75) 85%),
+      linear-gradient(180deg, rgba(6,10,7,.5), rgba(6,10,7,.38) 40%, rgba(6,10,7,.8) 92%),
       url("/assets/pirates-alley-night.jpg") center 78% / cover no-repeat;
     filter: saturate(.6) brightness(.8); }
 
-  .wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 32px; }
-
-  /* The name, set like the home page title */
-  .home { padding-top: 22px; }
+  .home { width: 100%; max-width: 1180px; margin: 0 auto; padding: 22px 32px 0; }
   .home a { display: inline-flex; align-items: baseline; gap: .3em; padding: 6px 0; text-decoration: none;
     font-family: var(--serif); font-weight: 700; font-size: 1.6rem; line-height: 1; color: var(--paper); }
   .home a span { font-family: var(--type); font-weight: 400; font-size: .9em; color: var(--rust); -webkit-text-stroke: .025em var(--rust); }
-  .home a:hover span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 
-  /* Typed lines: the home page's kicker style */
-  .typed { font-family: var(--type); color: var(--ink); letter-spacing: .02em; line-height: 1.45; }
+  main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 2rem 20px 3rem; }
+  .notice { width: 100%; max-width: 34rem; text-align: center; padding: clamp(1.75rem, 4vw, 2.75rem);
+    background: rgba(6,10,7,.74); border: 1px solid rgba(143,165,150,.3); border-radius: 3px;
+    box-shadow: 0 18px 40px rgba(0,0,0,.45); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+  .tag { font-family: var(--type); color: var(--ink); letter-spacing: .02em; font-size: 1.0625rem; }
+  h1 { margin-top: .6rem; font-family: var(--serif); font-size: clamp(1.9rem, 1.3rem + 2vw, 2.6rem); line-height: 1.1; text-wrap: balance; }
+  .what { margin-top: 1rem; color: var(--paper); text-wrap: pretty; }
 
-  /* --- The offer: cover and price on the left, the case on the right --- */
-  .offer { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    grid-template-areas: "cover text" "buy text"; grid-template-rows: auto 1fr;
-    column-gap: clamp(2.5rem, 5vw, 4.5rem); align-items: start;
-    padding: clamp(1.25rem, 3.5vh, 2.5rem) 0 clamp(3.5rem, 8vh, 5.5rem); }
-  .cover-wrap { grid-area: cover; justify-self: center; }
-  .cover { display: block; width: auto; height: clamp(300px, calc(100svh - 400px), 520px); max-width: 100%;
-    filter: drop-shadow(0 26px 40px rgba(0,0,0,.75)) drop-shadow(0 4px 10px rgba(0,0,0,.5)); }
-  .purchase { grid-area: buy; justify-self: center; text-align: center; padding-top: 1.6rem; }
-  .offer-text { grid-area: text; }
-  .tag { font-size: 1.125rem; margin-bottom: .8rem; }
-  h1 { font-family: var(--serif); font-size: clamp(2.1rem, 1.2rem + 2.4vw, 3.2rem); line-height: 1.08; text-wrap: balance; }
-  h1 em { font-weight: 400; color: var(--rust); }
-  .offer-text p { margin-top: 1rem; max-width: 34em; text-wrap: pretty; }
-  .offer .lead { margin-top: 1rem; font-size: 1.3rem; }
-  .offer .where { margin-top: 1.1rem; padding-top: .9rem; position: relative; }
-  .offer .where::before { content: ""; position: absolute; top: 0; left: 0; width: 2.75rem; height: 1px; background: var(--rule); }
-  .offer .where strong { color: var(--ink); font-weight: 600; }
-  .take { font-size: 1.125rem; }
-  .price { margin-top: .35rem; font-family: var(--type); font-size: 2.4rem; line-height: 1.1; color: var(--paper); }
-  .price small { display: block; font-size: 1rem; color: var(--paper-edge); margin-top: .2rem; }
-
-  /* The button: same as UNLOCK DIARY on the home page */
-  .buy { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-    margin-top: 1.1rem; min-width: 280px; min-height: 60px; padding: 12px 30px;
+  form { margin-top: 1.6rem; display: flex; gap: 10px; }
+  input[type=email] { flex: 1 1 auto; min-width: 0; min-height: 56px; padding: 0 14px;
+    background: rgba(6,10,7,.82); color: var(--paper); border: 1px solid rgba(143,165,150,.7); border-radius: 2px;
+    font-family: var(--type); font-size: 1.0625rem; box-shadow: inset 0 2px 10px rgba(0,0,0,.6); }
+  input[type=email]::placeholder { color: var(--muted); opacity: 1; }
+  input[type=email]:focus { outline: none; border-color: var(--gaslight); box-shadow: inset 0 2px 10px rgba(0,0,0,.6), 0 0 0 3px rgba(143,165,150,.28); }
+  button { min-height: 56px; padding: 10px 24px; cursor: pointer; white-space: nowrap;
     background: var(--rust-deep); color: #fff; border: 1px solid #a04c26; border-radius: 2px;
-    font-family: var(--type); font-size: 1.125rem; letter-spacing: .2em; text-transform: uppercase; text-decoration: none;
+    font-family: var(--type); font-size: 1.0625rem; letter-spacing: .18em; text-transform: uppercase;
     box-shadow: 0 8px 24px rgba(0,0,0,.45); transition: background .15s ease; }
-  .buy small { font-size: .875rem; letter-spacing: .12em; }
-  span.buy { background: rgba(6,10,7,.74); color: var(--gaslight); border-color: rgba(143,165,150,.55); box-shadow: none; }
-  a.buy:hover { background: #9a4722; border-color: #b05a30; }
+  button:hover { background: #9a4722; border-color: #b05a30; }
+  button[disabled] { opacity: .6; cursor: default; }
+  .msg { min-height: 1.5em; margin-top: .9rem; font-family: var(--type); font-size: 1.0625rem; overflow-wrap: anywhere; }
+  .msg.bad { color: var(--blood); }
+  .msg.ok { color: var(--ink); }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
 
-  /* --- Sections below: panels on the night, like the home page's lock --- */
-  section h2 { font-family: var(--serif); font-size: clamp(1.8rem, 1.2rem + 1.8vw, 2.5rem); line-height: 1.15; text-wrap: balance; }
-  .copies, .game, .questions, .last { margin-bottom: clamp(1.5rem, 3vw, 2.25rem); padding: clamp(2rem, 4.5vw, 3.25rem);
-    background: rgba(6,10,7,.72); border: 1px solid rgba(143,165,150,.22); border-radius: 3px;
-    -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
-  .copies ul { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2rem, 4vw, 3rem); margin-top: 2.25rem; }
-  .thing { height: 230px; display: flex; align-items: flex-end; margin-bottom: 1.4rem; }
-  .thing img { display: block; }
-  .book img { height: 230px; width: auto; filter: drop-shadow(6px 6px 0 #cdbf9f) drop-shadow(0 18px 24px #000); }
-  .phone span { display: flex; align-items: center; height: 230px; width: 118px; padding: 0 6px; background: #000; border: 3px solid #4a524c; border-radius: 18px; }
-  .phone img { width: 100%; height: auto; }
-  .sheets span { display: flex; align-items: center; justify-content: center; height: 214px; width: 166px; background: #e9e6da;
-    box-shadow: 6px -6px 0 -1px #c9c5b6, 12px -12px 0 -2px #9d9a8d; }
-  .sheets img { height: 150px; width: auto; filter: grayscale(1) contrast(.85) brightness(1.5); outline: 1px dashed #8d9384; outline-offset: 9px; }
-  .copies h3 { font-weight: 400; font-size: 1.2rem; }
-  .copies .when { color: var(--paper-edge); margin: .15rem 0 .6rem; font-size: 1rem; }
-
-  .game { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(1.5rem, 5vw, 4rem); row-gap: 1.2rem; }
-  .game p + p { margin-top: 1rem; }
-  .game .line { font-size: 1.15rem; }
-  .game .steps { grid-column: 1 / -1; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(1.5rem, 4vw, 3rem); margin-top: 1rem; padding-top: 1.8rem; border-top: 1px solid var(--rule); }
-  .game .steps h3 { font-weight: 400; font-size: 1.15rem; margin-bottom: .45rem; }
-  .questions dl { margin-top: 1.8rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.8rem clamp(2rem, 5vw, 4rem); }
-  .questions dt { margin-bottom: .35rem; }
-
-  .last { text-align: center; }
-  .last h2 em { font-weight: 400; color: var(--blood); }
-  .last .buy { margin-top: 1.5rem; }
-
-  footer { padding: 1.5rem 28px 28px; color: var(--muted); font-size: .9375rem; text-align: center; }
-  footer a { color: var(--paper-edge); text-decoration-color: rgba(169,174,159,.4); text-underline-offset: 3px; }
-  footer a:hover { color: var(--gaslight); }
-  footer p { line-height: 1.9; }
-  .foot-name { font-family: var(--type); color: var(--ink); letter-spacing: .03em; }
-
-  /* --- Phones: one column, the case first, then the price --- */
-  @media (max-width: 760px) {
-    .wrap { padding: 0 18px; }
-    .home { padding-top: 14px; }
-    .home a { font-size: 1.4rem; }
-    .offer { grid-template-columns: 1fr; grid-template-areas: "cover" "text" "buy"; grid-template-rows: auto; padding-top: 1rem; }
-    .cover { height: auto; width: min(58vw, 250px); }
-    .offer-text { margin-top: 1.8rem; }
-    .purchase { justify-self: stretch; padding-top: 1.8rem; }
-    .buy { width: 100%; min-width: 0; letter-spacing: .12em; }
-    .copies, .game, .questions, .last { padding: 1.6rem 1.25rem; }
-    .copies ul, .game, .game .steps, .questions dl { grid-template-columns: 1fr; }
-    .copies ul { gap: 0; }
-    /* Short centered lines between the three editions and above the footer */
-    .copies li + li::before, footer::before { content: ""; display: block; width: 4.5rem; height: 1px; margin: 2.2rem auto; background: var(--gaslight); opacity: .55; }
-    footer::before { margin: 0 auto 2rem; }
-  }
-  /* Footer: three lines; on narrow screens the middle line breaks at the dot */
+  footer { padding: 0 24px 26px; color: var(--muted); font-size: .9375rem; text-align: center; line-height: 1.6; }
   footer p { margin: 0; }
   footer .legal { white-space: nowrap; font-size: min(1em, 3.6vw); }
+  footer a { color: var(--paper-edge); text-decoration-color: rgba(169,174,159,.4); text-underline-offset: 3px; }
+  footer a:hover { color: var(--gaslight); }
+  .foot-name { font-family: var(--type); color: var(--ink); letter-spacing: .03em; }
   footer .fp { white-space: nowrap; }
-  @media (max-width: 760px) { footer p { line-height: 1.5; } footer p + p { margin-top: .6rem; } footer .fp { display: block; white-space: normal; } footer .dot { display: none; } }
+
+  @media (max-width: 560px) {
+    .home { padding: 14px 18px 0; }
+    .home a { font-size: 1.4rem; }
+    form { flex-direction: column; }
+    button { width: 100%; }
+    footer p + p { margin-top: .6rem; }
+    footer .fp { display: block; white-space: normal; }
+    footer .dot { display: none; }
+  }
 </style>
 </head>
 <body>
 <div class="sky" aria-hidden="true"></div>
-<div class="wrap">
-  <p class="home"><a href="/">Oswald&rsquo;s <span>Diary</span></a></p>
-  <main>
-    <section class="offer">
-      <div class="cover-wrap">
-        <img class="cover" src="/assets/diary-cover-cut.webp" width="889" height="1188" fetchpriority="high"
-             alt="The cover of the book: a worn brown leather diary stamped DIARY 1963 in gold, with the initials LHO in the corner">
-      </div>
-      <div class="offer-text">
-        <p class="tag typed">Follow the diary. Unravel the conspiracy.</p>
-        <h1>Oswald&rsquo;s Diary has been found at the intersection of <em>reality and fiction.</em></h1>
-        <p class="lead typed">One diary. New Orleans, 1963. The puzzles are on the page. The answers are on the street.</p>
-        <p>Buy the printed book and you also get the digital edition and a print-it-yourself edition, the moment you pay.</p>
-        <p class="where">It&rsquo;s a real-life game, played on the streets of <strong>New Orleans, Louisiana, USA</strong>. The game won&rsquo;t play anywhere else on planet Earth.</p>
-      </div>
-      <div class="purchase">
-        <p class="take typed">Take it to New Orleans.</p>
-        <p class="price">$24.99 <small>US shipping included</small></p>
-        <!-- To open sales: put the checkout address in data-checkout. While it is empty the button says "Coming soon". -->
-        <span class="buy" data-checkout="">Buy the book<small>Coming soon</small></span>
-      </div>
-    </section>
-
-    <section class="copies" aria-labelledby="copies-title">
-      <h2 id="copies-title">One purchase, three copies</h2>
-      <ul>
-        <li>
-          <div class="thing book"><img src="/assets/diary-cover-cut.webp" width="889" height="1188" alt=""></div>
-          <h3 class="typed">The printed book</h3>
-          <p class="when typed">Shipped to you</p>
-          <p>The one to carry through the French Quarter, write in and fill with your own notes.</p>
-        </li>
-        <li>
-          <div class="thing phone"><span><img src="/assets/diary-cover.jpg" width="900" height="1200" alt=""></span></div>
-          <h3 class="typed">The digital edition</h3>
-          <p class="when typed">Yours right away</p>
-          <p>Download it when you pay and start reading on your phone, tablet or computer.</p>
-        </li>
-        <li>
-          <div class="thing sheets"><span><img src="/assets/diary-cover.jpg" width="900" height="1200" alt=""></span></div>
-          <h3 class="typed">The print-it-yourself edition</h3>
-          <p class="when typed">Yours right away</p>
-          <p>Print the pages at home if you can&rsquo;t wait for the mail, or want a copy you don&rsquo;t mind marking up.</p>
-        </li>
-      </ul>
-    </section>
-
-    <section class="game" aria-labelledby="game-title">
-        <h2 id="game-title">Read it. Walk it. Solve it.</h2>
-        <div>
-          <p>The diary has fallen into your hands with notes in red ink from a man named Jack Martin. He has walked every place Oswald wrote about, and now he needs you to do it.</p>
-          <p class="line typed">A real-life game in book form: part guidebook, part walking tour, part scavenger hunt. The streets of New Orleans are your game board.</p>
-          <p>You play it at your own pace.</p>
-        </div>
-        <ol class="steps" aria-label="How to play">
-          <li><h3 class="typed">01 &middot; Read the diary</h3><p>Examine its entries and uncover clues that point to real places in New Orleans.</p></li>
-          <li><h3 class="typed">02 &middot; Walk the city</h3><p>Discover the history behind the places you visit.</p></li>
-          <li><h3 class="typed">03 &middot; Solve the case</h3><p>Text Jack Martin and piece together the story.</p></li>
-        </ol>
-      </section>
-
-      <section class="questions" aria-labelledby="q-title">
-      <h2 id="q-title">Before you buy</h2>
-      <dl>
-        <div><dt class="typed">Do I have to be in New Orleans?</dt><dd>Yes. You play it in real life, on the streets of New Orleans, Louisiana, USA. The puzzles are solved at real places in the city, so the book won&rsquo;t work anywhere else.</dd></div>
-        <div><dt class="typed">Do I need to know the history?</dt><dd>No. You don&rsquo;t need to know a thing about 1963 to play.</dd></div>
-        <div><dt class="typed">Is this really his diary?</dt><dd>No. The places and many of the people are real, but every word in Oswald&rsquo;s hand is invented.</dd></div>
-        <div><dt class="typed">Can I buy only the digital edition?</dt><dd>No. The two downloads come with the printed book.</dd></div>
-        <div><dt class="typed">Where do you ship?</dt><dd>To addresses in the United States only.</dd></div>
-      </dl>
-    </section>
-
-    <section class="last">
-      <h2>The truth <em>lies</em> in New Orleans.</h2>
-      <span class="buy" data-checkout="">Buy the book<small>Coming soon</small></span>
-    </section>
-  </main>
-</div>
+<p class="home"><a href="/">Oswald&rsquo;s <span>Diary</span></a></p>
+<main>
+  <section class="notice" aria-labelledby="title">
+    <p class="tag">Status: not yet released.</p>
+    <h1 id="title">Notice of release</h1>
+    <p class="what">Leave an email address. One notice will be sent when <em>Oswald&rsquo;s Diary</em> is released.</p>
+    <!-- data-endpoint: where signups are sent (set when the email method is in place). -->
+    <form id="signup" data-endpoint="" novalidate>
+      <label for="email" class="sr-only">Email address</label>
+      <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="Email address" required aria-describedby="msg">
+      <label class="hp" aria-hidden="true">Leave empty <input name="company" tabindex="-1" autocomplete="off"></label>
+      <button type="submit">Notify me</button>
+    </form>
+    <p class="msg" id="msg" aria-live="polite"></p>
+  </section>
+</main>
 <footer>
     <p><span class="foot-name">Oswald&rsquo;s Diary</span> is a work of fiction inspired by historical events.</p>
     <p class="legal"><a href="/attributions/">Attributions</a> &middot; <a href="/contact/">Contact</a> &middot; &copy; <span id="yr">2026</span> <a href="https://thegamebureau.com">The Game Bureau</a></p>
-  </footer>
+</footer>
 <script>
   document.getElementById("yr").textContent = new Date().getFullYear();
-  // One checkout address, set on the first button, opens both.
-  var url = document.querySelector("[data-checkout]").dataset.checkout;
-  if (/^https:\/\//.test(url)) document.querySelectorAll("[data-checkout]").forEach(function (el) {
-    var a = document.createElement("a");
-    a.className = "buy"; a.href = url; a.textContent = "Buy the book";
-    el.replaceWith(a);
-  });
+  (function () {
+    var form = document.getElementById("signup"), email = document.getElementById("email"),
+        msg = document.getElementById("msg"), btn = form.querySelector("button");
+    function say(text, kind) { msg.textContent = text; msg.className = "msg" + (kind ? " " + kind : ""); }
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var v = email.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { say("Address not valid.", "bad"); email.focus(); return; }
+      if (form.company.value) { say("Address received. One notice will follow on release.", "ok"); return; }
+      var url = form.dataset.endpoint;
+      if (!url) { say("Not received. Signups open shortly. Until then, write to missioncontrol@thegamebureau.com.", "bad"); return; }
+      btn.disabled = true; say("Sending.");
+      fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: v, company: form.company.value }) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) {
+          if (r.ok) { say("Address received. One notice will follow on release.", "ok"); form.reset(); }
+          else say(d.error || "Not received. Try again.", "bad"); }); })
+        .catch(function () { say("Not received. Try again.", "bad"); })
+        .then(function () { btn.disabled = false; });
+    });
+  })();
 </script>
 </body>
 </html>
