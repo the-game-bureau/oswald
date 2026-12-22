@@ -236,6 +236,10 @@
     .side.right { order: 3; margin-top: 0; }
     /* A short centered line between the two stories */
     .side.right::before { content: ""; display: block; width: 4.5rem; height: 1px; margin: 2.4rem auto; background: var(--gaslight); opacity: .55; }
+    /* The same line above the footer; the small left lines above the typed lines go */
+    footer::before { content: ""; display: block; width: 4.5rem; height: 1px; margin: 0 auto 2rem; background: var(--gaslight); opacity: .55; }
+    .side .kicker { margin-top: 1.1rem; padding-top: 0; }
+    .side .kicker::before, .side.left .kicker::before { display: none; }
     .side, .side.left, .side.right { text-align: left; }
     .side.left .description { margin-left: 0; }
     .side .kicker::before, .side.left .kicker::before { left: 0; right: auto; }

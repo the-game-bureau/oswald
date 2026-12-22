@@ -142,7 +142,10 @@
     .buy { width: 100%; min-width: 0; letter-spacing: .12em; }
     .copies, .game, .questions, .last { padding: 1.6rem 1.25rem; }
     .copies ul, .game, .game .steps, .questions dl { grid-template-columns: 1fr; }
-    .copies ul { gap: 2.4rem; }
+    .copies ul { gap: 0; }
+    /* Short centered lines between the three editions and above the footer */
+    .copies li + li::before, footer::before { content: ""; display: block; width: 4.5rem; height: 1px; margin: 2.2rem auto; background: var(--gaslight); opacity: .55; }
+    footer::before { margin: 0 auto 2rem; }
   }
   /* Footer: three lines; on narrow screens the middle line breaks at the dot */
   footer p { margin: 0; }
