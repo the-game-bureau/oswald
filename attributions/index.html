@@ -66,6 +66,10 @@
     .credit dl { grid-template-columns: 1fr; gap: 0; }
     .credit dd { margin-bottom: .4rem; }
   }
+  /* Footer: three lines; on narrow screens the middle line breaks at the dot */
+  footer p { margin: 0; }
+  footer .fp { white-space: nowrap; }
+  @media (max-width: 760px) { footer p { line-height: 1.5; } footer p + p { margin-top: .6rem; } footer .fp { display: block; white-space: normal; } footer .dot { display: none; } }
 </style>
 </head>
 <body>
@@ -125,7 +129,11 @@
     </article>
   </main>
 </div>
-<footer><p><span class="foot-name">Oswald&rsquo;s Diary</span> is a work of fiction inspired by historical events. &middot; &copy; <span id="yr">2026</span> <a href="https://thegamebureau.com">The Game Bureau</a></p></footer>
+<footer>
+    <p><span class="foot-name">Oswald&rsquo;s Diary</span> is a work of fiction inspired by historical events.</p>
+    <p><span class="fp">Stuck? Write to Jack: <a href="mailto:jack@thegamebureau.com">jack@thegamebureau.com</a></span><span class="dot"> &middot; </span><span class="fp">Anything else? Ask the Director: <a href="mailto:director@thegamebureau.com">director@thegamebureau.com</a></span></p>
+    <p>&copy; <span id="yr">2026</span> <a href="https://thegamebureau.com">The Game Bureau</a> &middot; <a href="/attributions/">Attributions</a></p>
+  </footer>
 <script>document.getElementById("yr").textContent = new Date().getFullYear();</script>
 </body>
 </html>

@@ -129,7 +129,6 @@
   footer a:hover { color: var(--gaslight); }
   footer p { line-height: 1.9; }
   .foot-name { font-family: var(--type); color: var(--ink); letter-spacing: .03em; }
-  footer .fp:nth-child(4), footer .fp:nth-child(5) { white-space: nowrap; }
 
   /* --- Phones: one column, the case first, then the price --- */
   @media (max-width: 760px) {
@@ -145,6 +144,10 @@
     .copies ul, .game, .game .steps, .questions dl { grid-template-columns: 1fr; }
     .copies ul { gap: 2.4rem; }
   }
+  /* Footer: three lines; on narrow screens the middle line breaks at the dot */
+  footer p { margin: 0; }
+  footer .fp { white-space: nowrap; }
+  @media (max-width: 760px) { footer p { line-height: 1.5; } footer p + p { margin-top: .6rem; } footer .fp { display: block; white-space: normal; } footer .dot { display: none; } }
 </style>
 </head>
 <body>
@@ -228,7 +231,11 @@
     </section>
   </main>
 </div>
-<footer><p><span class="fp">Stuck in the game? Write to Jack: <a href="mailto:jack@thegamebureau.com">jack@thegamebureau.com</a></span> &middot; <span class="fp">Anything else? Ask the Director: <a href="mailto:director@thegamebureau.com">director@thegamebureau.com</a></span> &middot; <span class="fp"><span class="foot-name">Oswald&rsquo;s Diary</span> is a work of fiction inspired by historical events.</span> &middot; <span class="fp">&copy; <span id="yr">2026</span> <a href="https://thegamebureau.com">The Game Bureau</a></span> &middot; <span class="fp"><a href="/attributions/">Attributions</a></span></p></footer>
+<footer>
+    <p><span class="foot-name">Oswald&rsquo;s Diary</span> is a work of fiction inspired by historical events.</p>
+    <p><span class="fp">Stuck? Write to Jack: <a href="mailto:jack@thegamebureau.com">jack@thegamebureau.com</a></span><span class="dot"> &middot; </span><span class="fp">Anything else? Ask the Director: <a href="mailto:director@thegamebureau.com">director@thegamebureau.com</a></span></p>
+    <p>&copy; <span id="yr">2026</span> <a href="https://thegamebureau.com">The Game Bureau</a> &middot; <a href="/attributions/">Attributions</a></p>
+  </footer>
 <script>
   document.getElementById("yr").textContent = new Date().getFullYear();
   // One checkout address, set on the first button, opens both.
