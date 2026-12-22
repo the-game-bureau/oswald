@@ -21,13 +21,15 @@
   :root {
     /* Shared with the home page */
     --night: #060a07;
-    --gaslight: #a3aa92;
+    --gaslight: #a7b2a8;
     --gaslight-hi: #c4cab3;
     --paper: #cfd2c6;
     --paper-edge: #a9ae9f;
     --muted: #8d9384;
     --blood: #d13a28;
-    --ink: #8c9b6e;
+    --ink: #8fa596;
+    --rust: #c8743f;
+    --rust-deep: #8a3f1c;
     --serif: "Playfair Display", Georgia, serif;
     --body: "Source Serif 4", "Source Serif Pro", Georgia, serif;
     --type: "Special Elite", "Courier New", monospace;
@@ -40,7 +42,7 @@
   .sky { position: absolute; inset: 0 0 auto; height: max(100svh, 760px); z-index: -1; pointer-events: none;
     background: linear-gradient(rgba(6,10,7,.55), rgba(6,10,7,.7) 60%, var(--night)),
       url("/assets/pirates-alley-night.jpg") center 78% / cover no-repeat;
-    filter: grayscale(.75) sepia(.45) hue-rotate(40deg) brightness(.8); }
+    filter: saturate(.6) brightness(.8); }
 
   .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 28px; }
   .home { padding-top: 28px; font-family: var(--type); }
@@ -53,7 +55,7 @@
   .cover { display: block; width: 100%; max-width: 410px; height: auto; margin-left: auto;
     border-radius: 6px 14px 14px 6px; box-shadow: 0 30px 70px #000c; }
   h1 { font-family: var(--serif); font-size: clamp(2.1rem, 4vw, 3.25rem); line-height: 1.1; text-wrap: balance; }
-  h1 em { font-weight: 400; color: var(--ink); }
+  h1 em { font-weight: 400; color: var(--rust); }
   .offer p { margin-top: 1.2rem; max-width: 36em; }
   .offer .lead { font-family: var(--type); font-size: 1.4rem; line-height: 1.3; color: var(--ink); }
   .offer .take { margin-top: 1.6rem; font-family: var(--type); font-size: 1.15rem; letter-spacing: .03em; color: var(--ink); }
@@ -64,10 +66,10 @@
   .price small { font-size: 1.125rem; color: var(--paper-edge); margin-left: .35em; }
   .buy { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
     margin-top: 1.4rem; min-width: 260px; min-height: 64px; padding: 14px 32px;
-    background: var(--ink); color: #060a07; font-family: var(--type); font-size: 1.25rem; text-decoration: none; }
+    background: var(--rust-deep); color: #fff; font-family: var(--type); font-size: 1.25rem; text-decoration: none; }
   .buy small { font-size: 1rem; }
   span.buy { background: #060a07b3; color: var(--gaslight); border: 1px solid var(--gaslight); }
-  a.buy:hover { background: #a1ae86; }
+  a.buy:hover { background: #9a4722; }
 
   /* Three copies */
   section h2 { font-family: var(--serif); font-size: clamp(1.8rem, 3.2vw, 2.5rem); line-height: 1.15; text-wrap: balance; }
