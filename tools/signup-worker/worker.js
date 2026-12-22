@@ -19,7 +19,7 @@
 //   Variable NOTIFY_TO   optional, default  missioncontrol@thegamebureau.com
 
 const ORIGINS = /^https:\/\/(www\.)?oswaldsdiary\.com$|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
-const PER_HOUR = 5; // signups accepted from one network address per hour
+const PER_HOUR = 30; // signups accepted from one network address per hour (a family on one Wi-Fi fits)
 
 function cors(req) {
   const o = req.headers.get('origin') || '';
