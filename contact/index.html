@@ -68,6 +68,7 @@
   }
   /* Footer: three lines; on narrow screens the middle line breaks at the dot */
   footer p { margin: 0; }
+  footer .legal { white-space: nowrap; font-size: min(1em, 3.6vw); }
   footer .fp { white-space: nowrap; }
   @media (max-width: 760px) { footer p { line-height: 1.5; } footer p + p { margin-top: .6rem; } footer .fp { display: block; white-space: normal; } footer .dot { display: none; } }
 
@@ -107,8 +108,7 @@
 </div>
 <footer>
     <p><span class="foot-name">Oswald&rsquo;s Diary</span> is a work of fiction inspired by historical events.</p>
-    <p><a href="/contact/">Contact</a></p>
-    <p>&copy; <span id="yr">2026</span> <a href="https://thegamebureau.com">The Game Bureau</a> &middot; <a href="/attributions/">Attributions</a></p>
+    <p class="legal"><a href="/contact/">Contact</a> &middot; &copy; <span id="yr">2026</span> <a href="https://thegamebureau.com">The Game Bureau</a> &middot; <a href="/attributions/">Attributions</a></p>
   </footer>
 <script>document.getElementById("yr").textContent = new Date().getFullYear();</script>
 </body>
