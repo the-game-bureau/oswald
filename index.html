@@ -160,12 +160,11 @@
   .lock-foot { min-height: 1.6em; margin-top: .5rem; font-size: .95rem; color: var(--paper-edge); }
   .lock-msg { color: var(--paper-edge); }
   .lock-msg.ok { color: var(--gaslight); }
-  .lock-hint { background: none; border: 0; color: var(--muted); font: inherit; font-size: .8rem; letter-spacing: .14em;
-    text-transform: uppercase; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; padding: 6px; }
-  .lock-hint:hover, .lock-hint:focus-visible { color: var(--gaslight); }
   .lock.shake .lock-row { animation: shake .4s; }
   @keyframes shake { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
   .lock.open input { border-color: #7fae6a; color: #b9e0a5; }
+  .foot-name { font-family: "Special Elite", monospace; color: var(--gaslight, #d8b46a); letter-spacing: .06em; }
+  @media (max-width: 360px) { footer { font-size: .6rem !important; gap: 0 .8em !important; } }
 </style>
 <style>
 
@@ -298,7 +297,7 @@
       </figure>
       <div class="side right" id="story-r">
         <p class="description">Now imagine that a diary he kept during his time in New Orleans has fallen into your hands. Within its pages are clues, unanswered questions and a phone number belonging to a man named Jack Martin.</p>
-        <p class="description kicker">Jack needs your help.</p>
+        <p class="description kicker">Take the diary to New Orleans.<br>Jack needs your help.</p>
       </div>
       <div class="bottom">
         <p class="where">Oswald&rsquo;s Diary is a real-life game in book form: part guidebook, part walking tour, part scavenger hunt, played on the streets of <strong>New Orleans, Louisiana, USA</strong>. The game won&rsquo;t play anywhere else on planet Earth.</p>
@@ -308,16 +307,16 @@
             <input id="combo" name="combo" inputmode="numeric" pattern="[0-9 ]*" maxlength="7" placeholder="&middot; &middot; &middot; &middot; &middot; &middot;" aria-describedby="lock-msg">
             <button class="start" type="submit"><strong>Open</strong></button>
           </div>
-          <p class="lock-foot"><span class="lock-msg" id="lock-msg" aria-live="polite"></span> <button class="lock-hint" type="button" id="hint">Need a hint?</button></p>
+          <p class="lock-foot"><span class="lock-msg" id="lock-msg" aria-live="polite"></span></p>
         </form>
       </div>
     </section>
   </main>
 
   <footer>
-    <span>Stuck in the game? <a href="mailto:jack@thegamebureau.com">jack@thegamebureau.com</a></span>
-    <span>Orders and business: <a href="mailto:director@thegamebureau.com">director@thegamebureau.com</a></span>
-    <span>&copy; <span id="yr">2026</span> <a href="https://thegamebureau.com">The Game Bureau</a> &middot; A work of fiction inspired by historical events.</span>
+    <span>Stuck in the game? Write to Jack: <a href="mailto:jack@thegamebureau.com">jack@thegamebureau.com</a></span>
+    <span>Anything else? Ask the Director: <a href="mailto:director@thegamebureau.com">director@thegamebureau.com</a></span>
+    <span><span class="foot-name">Oswald&rsquo;s Diary</span> &middot; &copy; <span id="yr">2026</span> <a href="https://thegamebureau.com">The Game Bureau</a> &middot; A work of fiction inspired by historical events.</span>
   </footer>
 
   <script>document.getElementById("yr").textContent = new Date().getFullYear();</script>
@@ -424,17 +423,7 @@
   /* The lock: the combination is the booking number on his placard (112 723). */
   (function () {
     var form = document.getElementById("lock"), input = document.getElementById("combo"),
-        msg = document.getElementById("lock-msg"), hint = document.getElementById("hint");
-    var hints = [
-      "It&rsquo;s right in front of you.",
-      "Look at what he&rsquo;s holding.",
-      "The six digits on his placard: <strong>112 723</strong>."
-    ], h = 0;
-    hint.addEventListener("click", function () {
-      msg.className = "lock-msg"; msg.innerHTML = hints[h++];
-      if (h >= hints.length) hint.hidden = true; else hint.textContent = "Another hint?";
-      input.focus();
-    });
+        msg = document.getElementById("lock-msg");
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var v = input.value.replace(/\D/g, "");
