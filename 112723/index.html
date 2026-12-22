@@ -129,7 +129,7 @@
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { say("Address not valid.", "bad"); email.focus(); return; }
       if (form.company.value) { say("Address received. One notice will follow on release.", "ok"); return; }
       var url = form.dataset.endpoint;
-      if (!url) { say("Not received. Signups are not open yet.", "bad"); return; }
+      if (!url) { say("Not received. Signups open shortly. Until then, write to missioncontrol@thegamebureau.com.", "bad"); return; }
       btn.disabled = true; say("Sending.");
       fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: v, company: form.company.value }) })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) {
