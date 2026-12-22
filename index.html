@@ -105,8 +105,9 @@
   .start { display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
     gap: 7px; margin-top: 1.2rem; min-width: 210px; min-height: 64px; padding: 12px 32px;
     border: 1px solid var(--gaslight); background: #e8b25a; color: #17110b;
-    font: inherit; text-transform: uppercase; letter-spacing: .18em; }
-  .start:disabled { opacity: 1; cursor: not-allowed; }
+    font: inherit; text-decoration: none; text-transform: uppercase; letter-spacing: .18em; }
+  .start:hover { background: #f3c67c; }
+  .start:focus-visible { outline: 2px solid var(--paper); outline-offset: 4px; }
   .start strong { font-size: 1.2rem; }
   .start small { font-size: .65rem; letter-spacing: .14em; }
   .how { width: 100%; margin-top: clamp(3rem, 7vw, 6rem); padding-top: 2rem; border-top: 1px solid #8b7d6866; }
@@ -166,7 +167,7 @@
       <div class="bottom">
         <p class="truth">The truth <em>lies</em> in New Orleans.</p>
         <p class="description">Part walking tour. Part scavenger hunt. Part escape room. The streets of New Orleans are your game board.</p>
-        <button class="start" type="button" disabled><strong>Start</strong><small>Coming soon</small></button>
+        <a class="start" href="start/"><strong>Start</strong><small>Get the book</small></a>
       </div>
     </section>
     <section class="how" aria-labelledby="how-title">
