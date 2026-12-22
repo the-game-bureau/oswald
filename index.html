@@ -71,21 +71,35 @@
     box-shadow: 0 0 0 1px #1d1915; user-select: none;
   }
 
+  /* --- Hero: the arrest photo sits dead center, everything else orbits it --- */
   .hero {
-    display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
-    align-items: center; gap: clamp(2rem, 6vw, 5rem); width: 100%;
+    width: 100%; min-height: 100svh;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-rows: 1fr auto 1fr;
+    grid-template-areas:
+      ".    top   ."
+      "left mug   right"
+      ".    bottom .";
+    column-gap: clamp(1.75rem, 4vw, 3.5rem);
+    padding: 24px 0;
   }
-  .mug { width: 100%; max-width: 520px; margin: 0 auto; background: #d9d0bb;
-    padding: 12px; box-shadow: 0 24px 65px #0009; }
-  .mug img { display: block; width: 100%; height: auto; }
-  .mug figcaption { padding: 14px 6px; color: #392e23; font-size: .75rem;
-    letter-spacing: .15em; text-align: center; }
-  .intro { text-align: left; }
-  .intro h1 { font-size: clamp(3rem, 6.5vw, 6rem); line-height: .98; }
-  .intro .tagline { line-height: 1.5; color: var(--gaslight); }
-  .description { margin-top: 1.7rem; font-family: Georgia, serif; font-size: clamp(1.05rem, 1.8vw, 1.25rem); line-height: 1.65; color: var(--paper); }
+  .top { grid-area: top; align-self: end; text-align: center; padding-bottom: clamp(1rem, 3vh, 1.8rem); }
+  .top h1 { font-size: clamp(2.8rem, 6vw, 5.2rem); line-height: .98; white-space: nowrap; }
+  .top .tagline { margin-top: .6rem; color: var(--gaslight); }
+  .mug { grid-area: mug; justify-self: center; margin: 0; background: #d9d0bb;
+    padding: 12px; box-shadow: 0 24px 65px #000b; }
+  .mug img { display: block; height: min(52svh, 620px); width: auto; }
+  .side { align-self: center; max-width: 330px; }
+  .side.left { grid-area: left; justify-self: end; text-align: right; }
+  .side.right { grid-area: right; justify-self: start; text-align: left; }
+  .side .description:first-child { margin-top: 0; }
+  .side .kicker { color: var(--gaslight); font-family: "Special Elite", monospace; letter-spacing: .06em; }
+  .bottom { grid-area: bottom; align-self: start; text-align: center; padding-top: clamp(1rem, 3vh, 1.8rem); max-width: 520px; justify-self: center; }
+  .bottom .description { margin-top: 0; }
+  .description { margin-top: 1.1rem; font-family: Georgia, serif; font-size: clamp(1rem, 1.35vw, 1.15rem); line-height: 1.6; color: var(--paper); text-shadow: 0 1px 8px #000; }
   .start { display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: 7px; margin-top: 2rem; min-width: 210px; min-height: 72px; padding: 14px 32px;
+    gap: 7px; margin-top: 1.2rem; min-width: 210px; min-height: 64px; padding: 12px 32px;
     border: 1px solid var(--gaslight); background: #e8b25a; color: #17110b;
     font: inherit; text-transform: uppercase; letter-spacing: .18em; }
   .start:disabled { opacity: 1; cursor: not-allowed; }
@@ -96,14 +110,24 @@
   .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; text-align: left; list-style: none; }
   .steps h3 { color: var(--gaslight); font-size: 1rem; margin-bottom: .75rem; }
   .steps p { font-family: Georgia, serif; line-height: 1.6; color: var(--paper); }
-  main { max-width: 1180px; padding: clamp(2rem, 6vw, 5rem) 28px 4rem; }
   footer { position: relative; z-index: 4; margin-top: auto; padding: 0 24px 24px; color: #b5a58c; font-size: .75rem; line-height: 1.6; text-align: center; }
   footer a { color: inherit; }
-  @media (max-width: 720px) {
-    main { padding: 2rem 20px 3rem; }
-    .hero { grid-template-columns: 1fr; gap: 2rem; }
-    .mug { max-width: 350px; }
-    .intro { text-align: center; }
+  main { max-width: 1280px; padding: 0 28px 4rem; }
+  @media (min-width: 901px) and (max-height: 820px) {
+    .dateline { margin-bottom: .5rem; }
+    .top h1 { font-size: clamp(2.6rem, 4.6vw, 3.8rem); }
+    .mug img { height: max(300px, calc(100svh - 380px)); }
+    .start { min-height: 56px; margin-top: .9rem; }
+  }
+  @media (max-width: 900px) {
+    main { padding: 0 20px 3rem; }
+    .hero { min-height: 0; grid-template-columns: 1fr; grid-template-rows: none;
+      grid-template-areas: "top" "mug" "left" "right" "bottom"; row-gap: 1.6rem; padding: 2.2rem 0 0; }
+    .top { padding-bottom: 0; }
+    .top h1 { white-space: normal; }
+    .mug img { width: min(72vw, 340px); height: auto; }
+    .side, .side.left, .side.right { justify-self: center; text-align: center; max-width: 520px; }
+    .bottom { padding-top: 0; }
     .dateline { letter-spacing: .24em; margin-bottom: .9rem; }
     .steps { grid-template-columns: 1fr; gap: 1.5rem; }
     .start { width: 100%; max-width: 320px; }
@@ -114,18 +138,24 @@
   <div class="sky" aria-hidden="true"></div>
 <main>
     <section class="hero" aria-labelledby="title">
+      <header class="top">
+        <p class="dateline">New Orleans &middot; 1963</p>
+        <h1 id="title">Oswald&rsquo;s <em>Diary</em></h1>
+        <p class="tagline">Follow the diary. Unravel the conspiracy.</p>
+      </header>
+      <div class="side left">
+        <p class="description">On August 9, 1963, a 23-year-old man was arrested in New Orleans for disturbing the peace. Less than four months later, he would be arrested again, this time in Dallas, and charged with the assassination of President John F. Kennedy.</p>
+        <p class="description kicker">That young man was Lee Harvey Oswald.</p>
+      </div>
       <figure class="mug">
         <img src="assets/mugshot-new-orleans-1963.jpg" width="520" height="671"
              alt="Lee Harvey Oswald's New Orleans police booking photograph, August 9, 1963" fetchpriority="high">
       </figure>
-      <div class="intro">
-        <p class="dateline">New Orleans &middot; 1963</p>
-        <h1 id="title">Oswald&rsquo;s <em>Diary</em></h1>
-        <p class="tagline">Follow the diary. Unravel the conspiracy.</p>
-        <p class="description">On August 9, 1963, a 23-year-old man was arrested in New Orleans for disturbing the peace. Less than four months later, he would be arrested again, this time in Dallas, and charged with the assassination of President John F. Kennedy.</p>
-        <p class="description">That young man was Lee Harvey Oswald.</p>
+      <div class="side right">
         <p class="description">Now imagine that a diary he kept during his time in New Orleans has fallen into your hands. Within its pages are clues, unanswered questions and a phone number belonging to a man named Jack Martin.</p>
-        <p class="description">He needs your help.</p>
+        <p class="description kicker">He needs your help.</p>
+      </div>
+      <div class="bottom">
         <p class="description">Part walking tour. Part scavenger hunt. Part escape room. The streets of New Orleans are your game board.</p>
         <button class="start" type="button" disabled><strong>Start</strong><small>Coming soon</small></button>
       </div>
