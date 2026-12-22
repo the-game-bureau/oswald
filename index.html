@@ -35,7 +35,7 @@
     --display: "Playfair Display", Georgia, serif;
     --serif: "Source Serif 4", "Source Serif Pro", Georgia, serif;
     --type: "Special Elite", "Courier New", monospace;
-    --foot: 34px;
+    --foot: 76px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
@@ -69,7 +69,7 @@
     grid-template-rows: auto auto auto; align-content: center;
     grid-template-areas: "top top top" "left mug right" "bottom bottom bottom";
     column-gap: clamp(2rem, 4.2vw, 4.25rem);
-    padding: calc(var(--foot) + 8px) 0;
+    padding: 14px 0 calc(var(--foot) + 8px);
   }
 
   /* Title */
@@ -91,7 +91,7 @@
 
   /* The photograph: a police print with a thin, even white edge */
   .mug { --edge: clamp(4px, .4vw, 7px); grid-area: mug; justify-self: center; margin: var(--edge); background: none; padding: 0; }
-  .mug img { display: block; width: auto; height: clamp(130px, calc(100svh - 530px), 760px); filter: contrast(1.04); }
+  .mug img { display: block; width: auto; height: clamp(130px, calc(100svh - 512px), 760px); filter: contrast(1.04); }
   /* The negative flash: the print inverts and tilts, and his pupils show the red of "lies". */
   .mug-photo { position: relative;
     box-shadow: 0 0 0 var(--edge) #fff, 0 28px 70px rgba(0,0,0,.8), 0 6px 18px rgba(0,0,0,.5); }
@@ -182,12 +182,11 @@
 
   /* Footer: quiet, one run of text */
   footer {
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 4; margin: 0; padding: 8px 24px 11px;
-    font-family: var(--serif); font-size: .875rem; line-height: 1.55; color: var(--muted); text-align: center;
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 4; margin: 0; padding: 6px 24px 9px;
+    font-family: var(--serif); font-size: .875rem; line-height: 1.45; color: var(--muted); text-align: center;
   }
   footer a { color: var(--paper-dim); text-decoration-color: rgba(169,174,159,.4); text-underline-offset: 3px; }
   footer a:hover { color: var(--gaslight); text-decoration-color: currentColor; }
-  footer .fp:nth-child(4), footer .fp:nth-child(5) { white-space: nowrap; }
   .foot-name { font-family: var(--type); color: var(--ink); letter-spacing: .03em; }
 
 
@@ -203,7 +202,7 @@
   @media (min-width: 901px) and (max-height: 820px) {
     .top h1 { font-size: clamp(2.3rem, 4.2vw, 3.4rem); }
     .eyebrow { margin-bottom: .4rem; }
-    .mug img { height: clamp(130px, calc(100svh - 490px), 760px); }
+    .mug img { height: clamp(130px, calc(100svh - 468px), 760px); }
     .side .kicker { margin-top: .85rem; padding-top: .8rem; }
     .lock input, .start { min-height: 48px; }
   }
@@ -279,6 +278,10 @@
   @keyframes strike { from { transform: var(--j) scale(1.18); filter: blur(.6px); opacity: .5; } to { transform: var(--j); } }
   .intro-screen.jolt .intro-paper { animation: jolt .09s; }
   @keyframes jolt { 50% { transform: translateY(1.5px); } }
+  /* Footer: three lines; on narrow screens the middle line breaks at the dot */
+  footer p { margin: 0; }
+  footer .fp { white-space: nowrap; }
+  @media (max-width: 760px) { footer p { line-height: 1.5; } footer p + p { margin-top: .6rem; } footer .fp { display: block; white-space: normal; } footer .dot { display: none; } }
 </style>
 <script>
   /* Decide before first paint, so the page never flashes before the intro. */
@@ -329,7 +332,9 @@
   </main>
 
   <footer>
-    <span class="fp">Stuck in the game? Write to Jack: <a href="mailto:jack@thegamebureau.com">jack@thegamebureau.com</a></span> &middot; <span class="fp">Anything else? Ask the Director: <a href="mailto:director@thegamebureau.com">director@thegamebureau.com</a></span> &middot; <span class="fp"><span class="foot-name">Oswald&rsquo;s Diary</span> is a work of fiction inspired by historical events.</span> &middot; <span class="fp">&copy; <span id="yr">2026</span> <a href="https://thegamebureau.com">The Game Bureau</a></span> &middot; <span class="fp"><a href="/attributions/">Attributions</a></span>
+    <p><span class="foot-name">Oswald&rsquo;s Diary</span> is a work of fiction inspired by historical events.</p>
+    <p><span class="fp">Stuck? Write to Jack: <a href="mailto:jack@thegamebureau.com">jack@thegamebureau.com</a></span><span class="dot"> &middot; </span><span class="fp">Anything else? Ask the Director: <a href="mailto:director@thegamebureau.com">director@thegamebureau.com</a></span></p>
+    <p>&copy; <span id="yr">2026</span> <a href="https://thegamebureau.com">The Game Bureau</a> &middot; <a href="/attributions/">Attributions</a></p>
   </footer>
 
   <script>document.getElementById("yr").textContent = new Date().getFullYear();</script>
