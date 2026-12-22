@@ -93,6 +93,7 @@
   .top .tagline { margin-top: .6rem; color: var(--gaslight); }
   .mug { grid-area: mug; justify-self: center; margin: 0; background: #d9d0bb;
     padding: 12px; box-shadow: 0 24px 65px #000b; }
+  .mug img.negative { filter: invert(100%); }
   .mug img { display: block; height: clamp(300px, calc(100svh - 500px), 620px); width: auto; }
   .side { align-self: center; max-width: 330px; }
   .side.left { grid-area: left; justify-self: end; text-align: right; }
@@ -312,6 +313,21 @@
         input.select();
       }
     });
+  })();
+  </script>
+  <script>
+  /* Every 12 to 60 seconds, the mugshot flips to its negative for one second. */
+  (function () {
+    var img = document.querySelector(".mug img");
+    if (!img) return;
+    function flash() {
+      img.classList.add("negative");
+      setTimeout(function () {
+        img.classList.remove("negative");
+        setTimeout(flash, 12000 + Math.random() * 48000);
+      }, 1000);
+    }
+    setTimeout(flash, 12000 + Math.random() * 48000);
   })();
   </script>
 </body>
