@@ -146,6 +146,34 @@
     .start { width: 100%; max-width: 320px; }
   }
 </style>
+<style>
+  /* --- Typewriter intro (only when JS decides to play it) --- */
+  html.intro main, html.intro footer { opacity: 0; }
+  html.intro-out main, html.intro-out footer { opacity: 1; transition: opacity 1.4s ease; }
+  .intro-screen { position: fixed; inset: 0; z-index: 50; background: #050403;
+    display: flex; align-items: center; justify-content: center; padding: 24px;
+    transition: opacity 1.2s ease; cursor: pointer; }
+  .intro-screen.gone { opacity: 0; pointer-events: none; }
+  .intro-line { font-family: "Special Elite", "Courier New", monospace; color: var(--paper);
+    font-size: clamp(1.4rem, 3.6vw, 2.6rem); letter-spacing: .02em; text-align: center; }
+  .intro-line em { font-style: italic; color: #d9473b; }
+  .intro-ghost { color: transparent !important; }
+  .intro-caret { display: inline-block; width: 0; position: relative; }
+  .intro-caret::after { content: ""; position: absolute; left: .05em; top: .05em; height: 1.05em; width: .09em;
+    background: var(--gaslight); animation: intro-blink .9s steps(1) infinite; }
+  @keyframes intro-blink { 50% { opacity: 0; } }
+</style>
+<script>
+  /* Decide before first paint, so the page never flashes before the intro. */
+  (function () {
+    try {
+      var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduce || /[?&]nointro\b/.test(location.search) || sessionStorage.getItem("od-intro") === "1") return;
+      sessionStorage.setItem("od-intro", "1");
+      document.documentElement.classList.add("intro");
+    } catch (e) {}
+  })();
+</script>
 </head>
 <body>
   <div class="sky" aria-hidden="true"></div>
@@ -190,5 +218,56 @@
   </footer>
 
   <script>document.getElementById("yr").textContent = new Date().getFullYear();</script>
+  <script>
+  /* Typewriter intro: one line typed alone in the middle of a dark screen,
+     then the screen fades away and the page fades in. Click or any key skips. */
+  (function () {
+    var root = document.documentElement;
+    if (!root.classList.contains("intro")) return;
+    var screen = document.createElement("div");
+    screen.className = "intro-screen";
+    screen.setAttribute("role", "presentation");
+    screen.innerHTML = '<p class="intro-line" aria-hidden="true">The truth <em>lies</em> in New Orleans.</p>';
+    document.body.appendChild(screen);
+
+    // Lay the whole line out invisibly, then reveal it a character at a time.
+    var chars = [];
+    (function walk(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          n.nodeValue.split("").forEach(function (c) {
+            var sp = document.createElement("span");
+            sp.textContent = c; sp.className = "intro-ghost";
+            frag.appendChild(sp); chars.push(sp);
+          });
+          n.parentNode.replaceChild(frag, n);
+        } else if (n.nodeType === 1) walk(n);
+      });
+    })(screen.firstChild);
+    var caret = document.createElement("span"); caret.className = "intro-caret";
+    chars[0].before(caret);
+
+    var timer, done = false, i = 0;
+    function finish() {
+      if (done) return; done = true; clearTimeout(timer);
+      chars.forEach(function (c) { c.className = ""; });
+      root.classList.add("intro-out");
+      screen.classList.add("gone");
+      setTimeout(function () { screen.remove(); root.classList.remove("intro", "intro-out"); }, 1500);
+    }
+    function tick() {
+      if (i >= chars.length) { timer = setTimeout(finish, 1400); return; }
+      var c = chars[i++]; c.className = ""; c.after(caret);
+      var d = 70 + Math.random() * 70;
+      if (c.textContent === " ") d += 60;
+      if (c.textContent === ".") d += 200;
+      timer = setTimeout(tick, d);
+    }
+    timer = setTimeout(tick, 700);
+    screen.addEventListener("click", finish);
+    document.addEventListener("keydown", finish, { once: true });
+  })();
+  </script>
 </body>
 </html>
