@@ -10,195 +10,178 @@
 <meta name="description" content="Explore New Orleans through a fictional diary, real history and clues hidden in plain sight. A self-guided walking adventure from The Game Bureau.">
 <meta property="og:title" content="Oswald's Diary">
 <meta property="og:description" content="Follow the diary. Unravel the conspiracy. New Orleans, 1963.">
-<meta name="theme-color" content="#0b0a09">
+<meta name="theme-color" content="#0a0908">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Playfair+Display:ital,wght@0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
 <style>
+  /* ============ Oswald's Diary: home page ============
+     Three voices: Playfair Display for the title, Source Serif for reading,
+     Special Elite (the typewriter) for Jack's lines, labels and the lock.
+     Four colors: night, paper, gaslight amber, and one blood red for "lies". */
   :root {
-    --night: #0b0a09;
-    --night-2: #15110d;
-    --gaslight: #e8b25a;
-    --ember: #b8742a;
-    --paper: #e6dcc3;
-    --paper-edge: #c9b98f;
-    --ink: #2a2118;
-    --ink-faded: #5b4a36;
-    --blood: #7a1e1a;
-    --muted: #8b7d68;
+    --night: #0a0908;
+    --night-2: #14100c;
+    --paper: #eee5d1;
+    --paper-dim: #c4b79d;
+    --muted: #9a8d76;
+    --gaslight: #e6ad55;
+    --gaslight-hi: #f3c57f;
+    --blood: #cf4433;
+    --rule: rgba(230,173,85,.45);
+    --display: "Playfair Display", Georgia, serif;
+    --serif: "Source Serif 4", "Source Serif Pro", Georgia, serif;
+    --type: "Special Elite", "Courier New", monospace;
+    --foot: 34px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { height: 100%; }
+  html { -webkit-text-size-adjust: 100%; }
   body {
-    background: var(--night);
-    color: var(--paper);
-    font-family: "Special Elite", "Courier New", monospace;
-    overflow-x: hidden;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    min-height: 100svh; background: var(--night); color: var(--paper);
+    font-family: var(--serif); font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+    overflow-x: hidden; display: flex; flex-direction: column; align-items: center;
   }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--gaslight); outline-offset: 4px; }
 
-  /* --- Atmosphere --- */
+  /* --- Atmosphere: the alley stays dark where text sits --- */
   .sky {
     position: fixed; inset: 0; z-index: 0; pointer-events: none;
-    background: linear-gradient(rgba(5,4,3,.35), rgba(5,4,3,.62)),
+    background:
+      radial-gradient(ellipse 70% 60% at 50% 46%, rgba(10,9,8,.1), rgba(10,9,8,.42) 75%),
+      linear-gradient(180deg, rgba(10,9,8,.5), rgba(10,9,8,.32) 45%, rgba(10,9,8,.72) 88%, rgba(10,9,8,.9)),
       url("assets/pirates-alley-night.jpg") center 78% / cover no-repeat;
+    filter: saturate(.85);
   }
 
-  /* --- Content --- */
-  main {
-    position: relative; z-index: 4;
-    width: 100%; max-width: 980px;
-    padding: 9vh 20px 24vh;
-    display: flex; flex-direction: column; align-items: center; text-align: center;
-  }
-  .dateline {
-    letter-spacing: .3em; text-transform: uppercase; font-size: clamp(.8rem, 1.1vw, 1rem);
-    color: var(--gaslight); margin-bottom: 1.2rem; text-shadow: 0 1px 8px #000;
-  }
-  h1 {
-    font-family: "Playfair Display", Georgia, serif; font-weight: 700;
-    font-size: clamp(2.8rem, 9vw, 6rem); line-height: .95;
-    color: var(--paper);
-    text-shadow: 0 0 24px rgba(232,178,90,.25), 0 2px 0 #000;
-  }
-  h1 em { font-style: italic; font-weight: 400; color: var(--gaslight); }
-  .tagline {
-    margin-top: 1.2rem; font-size: clamp(1rem, 2.6vw, 1.3rem); color: var(--paper-edge);
-  }
-  .tagline span { display: inline-block; }
-  .tagline .redact {
-    background: #000; color: #000; padding: 0 .3em; margin: 0 .15em;
-    box-shadow: 0 0 0 1px #1d1915; user-select: none;
-  }
-
-  /* --- Hero: the arrest photo sits dead center, everything else orbits it --- */
+  /* --- Layout: the arrest photo sits dead center, everything else around it --- */
+  main { position: relative; z-index: 4; width: 100%; max-width: 1320px; padding: 0 32px; flex: 1; display: flex; }
   .hero {
     width: 100%; min-height: 100svh;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     grid-template-rows: 1fr auto 1fr;
-    grid-template-areas:
-      "top  top   top"
-      "left mug   right"
-      "bottom bottom bottom";
-    column-gap: clamp(1.75rem, 4vw, 3.5rem);
-    padding: 24px 0;
+    grid-template-areas: "top top top" "left mug right" "bottom bottom bottom";
+    column-gap: clamp(2rem, 4.2vw, 4.25rem);
+    padding: calc(var(--foot) + 8px) 0;
   }
-  .nowrap { white-space: nowrap; }
-  .top { grid-area: top; align-self: end; text-align: center; padding-bottom: clamp(1rem, 3vh, 1.8rem); }
-  .top h1 { font-size: clamp(2.8rem, 6vw, 5.2rem); line-height: .98; white-space: nowrap; }
-  .where { margin-top: .8rem; font-family: Georgia, serif; font-size: clamp(.98rem, 1.25vw, 1.1rem); line-height: 1.5;
-    color: var(--paper); text-shadow: 0 1px 8px #000; }
-  .where strong { color: var(--gaslight); font-weight: 400; }
-  .top .tagline { margin-top: .6rem; color: var(--gaslight); }
-  .mug { grid-area: mug; justify-self: center; margin: 0; background: #d9d0bb;
-    padding: 12px; box-shadow: 0 24px 65px #000b; }
+
+  /* Title */
+  .top { grid-area: top; align-self: end; text-align: center; padding-bottom: clamp(1.1rem, 3.2vh, 2rem); }
+  .top h1 {
+    display: inline-block; text-align: left; white-space: nowrap;
+    font-family: var(--display); font-weight: 700; font-size: clamp(2.8rem, 5.6vw, 5rem);
+    line-height: .96; letter-spacing: -.01em; color: var(--paper);
+    text-shadow: 0 2px 28px rgba(0,0,0,.6);
+  }
+  .top h1 em { font-style: italic; font-weight: 400; color: var(--gaslight); letter-spacing: 0; }
+  .eyebrow {
+    display: block; margin: 0 0 .55rem .12em;
+    font-family: var(--type); font-weight: 400; font-size: clamp(.78rem, .95vw, .95rem);
+    letter-spacing: .34em; text-transform: uppercase; line-height: 1.2;
+    color: var(--gaslight); text-shadow: none;
+  }
+
+  /* The photograph: a police print, slim border */
+  .mug {
+    grid-area: mug; justify-self: center; margin: 0;
+    background: #d7ccb1; padding: 9px;
+    box-shadow: 0 0 0 1px rgba(0,0,0,.5), 0 28px 70px rgba(0,0,0,.8), 0 6px 18px rgba(0,0,0,.5);
+  }
+  .mug img { display: block; width: auto; height: clamp(130px, calc(100svh - 595px), 620px); filter: contrast(1.04); }
   .mug img.negative { filter: invert(100%); transform: rotate(-3deg); }
-  .mug img { display: block; height: clamp(300px, calc(100svh - 500px), 620px); width: auto; }
-  .side { align-self: center; max-width: 330px; }
+
+  /* The two stories */
+  .side { align-self: center; max-width: 430px; }
   .side.left { grid-area: left; justify-self: end; text-align: right; }
   .side.right { grid-area: right; justify-self: start; text-align: left; }
-  .side .description:first-child { margin-top: 0; }
   .side.left .description { margin-left: auto; }
-  .side .kicker { color: var(--gaslight); font-family: "Special Elite", monospace; letter-spacing: .06em; }
-  .bottom { grid-area: bottom; align-self: start; text-align: center; padding-top: clamp(.8rem, 2.4vh, 1.4rem); max-width: 800px; justify-self: center; }
-  .bottom .description { margin-top: .7rem; }
-  .truth { font-family: "Playfair Display", Georgia, serif; font-size: clamp(1.5rem, 2.4vw, 2.1rem);
-    line-height: 1.15; color: var(--paper); text-shadow: 0 2px 10px #000; }
-  .truth em { font-style: italic; color: #d9473b; }
-  .description { margin-top: 1.1rem; font-family: Georgia, serif; font-size: clamp(1rem, 1.35vw, 1.15rem); line-height: 1.6; color: var(--paper); text-shadow: 0 1px 8px #000; }
-  .start { display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: 7px; margin-top: 1.2rem; min-width: 210px; min-height: 64px; padding: 12px 32px;
-    border: 1px solid var(--gaslight); background: #e8b25a; color: #17110b;
-    font: inherit; text-decoration: none; text-transform: uppercase; letter-spacing: .18em; }
-  .start:hover { background: #f3c67c; }
-  .start:focus-visible { outline: 2px solid var(--paper); outline-offset: 4px; }
-  .start strong { font-size: 1.2rem; }
-  .start small { font-size: .65rem; letter-spacing: .14em; }
-  .how { width: 100%; margin-top: clamp(3rem, 7vw, 6rem); padding-top: 2rem; border-top: 1px solid #8b7d6866; }
-  .how h2 { font-family: "Playfair Display", Georgia, serif; font-size: 2rem; margin-bottom: 1.5rem; }
-  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; text-align: left; list-style: none; }
-  .steps h3 { color: var(--gaslight); font-size: 1rem; margin-bottom: .75rem; }
-  .steps p { font-family: Georgia, serif; line-height: 1.6; color: var(--paper); }
-  footer { position: relative; z-index: 4; margin-top: auto; padding: 0 24px 24px; color: #b5a58c; font-size: .75rem; line-height: 1.6; text-align: center; }
-  footer a { color: inherit; }
-  footer p { margin-bottom: .9rem; line-height: 1.9; }
-  main { max-width: 1280px; padding: 0 28px 4rem; }
-  @media (min-width: 901px) and (max-height: 820px) {
-    .dateline { margin-bottom: .5rem; }
-    .top h1 { font-size: clamp(2.6rem, 4.6vw, 3.8rem); }
-    .mug img { height: max(300px, calc(100svh - 490px)); }
-    .start { min-height: 56px; margin-top: .9rem; }
-    .truth { font-size: 1.5rem; }
-    .bottom .description { margin-top: .4rem; }
+  .description {
+    font-family: var(--serif); font-weight: 400; color: var(--paper);
+    font-size: clamp(1.12rem, 1.38vw, 1.42rem); line-height: 1.55;
+    text-shadow: 0 1px 12px rgba(0,0,0,.85);
+    hanging-punctuation: first; text-wrap: pretty;
   }
-  @media (max-width: 900px) {
-    main { padding: 0 20px 3rem; }
-    .hero { min-height: 0; grid-template-columns: 1fr; grid-template-rows: none;
-      grid-template-areas: "top" "mug" "left" "right" "bottom"; row-gap: 1.6rem; padding: 2.2rem 0 0; }
-    .top { padding-bottom: 0; }
-    .top h1 { white-space: normal; }
-    .mug img { width: min(72vw, 340px); height: auto; }
-    .side, .side.left, .side.right { justify-self: center; text-align: center; max-width: 520px; }
-    .bottom { padding-top: 0; }
-    .dateline { letter-spacing: .16em; margin-bottom: .9rem; }
-    .dateline .yr { display: block; margin-top: .3rem; }
-    .dateline .sep { display: none; }
-    .steps { grid-template-columns: 1fr; gap: 1.5rem; }
-    .start { width: 100%; max-width: 320px; }
+  .side .kicker {
+    position: relative; margin-top: 1.15rem; padding-top: 1.05rem;
+    font-family: var(--type); font-size: .94em; line-height: 1.45; letter-spacing: .03em; color: var(--gaslight);
   }
-  /* --- The lock: solve it to reach the diary page --- */
-  .lock-q { display: block; font-family: Georgia, serif; font-size: clamp(1rem, 1.35vw, 1.15rem); line-height: 1.5; color: var(--paper); text-shadow: 0 1px 8px #000; margin-top: .5rem; }
-  .lock-row { display: flex; justify-content: center; gap: 10px; margin-top: .7rem; }
-  .lock input { width: 11.5ch; min-height: 56px; padding: 0 14px; background: #0b0a09d9; color: var(--gaslight);
-    border: 1px solid var(--gaslight); font: inherit; font-size: 1.6rem; letter-spacing: .22em; text-align: center; }
-  .lock input::placeholder { color: #8b7d68; letter-spacing: .1em; }
-  .lock input:focus { outline: 2px solid var(--gaslight); outline-offset: 3px; }
-  .lock .start { margin-top: 0; min-width: 0; min-height: 56px; padding: 10px 26px; cursor: pointer; }
-  .lock-foot { min-height: 1.6em; margin-top: .5rem; font-size: .95rem; color: var(--paper-edge); }
-  .lock-msg { color: var(--paper-edge); }
+  .side .kicker::before { content: ""; position: absolute; top: 0; width: 2.75rem; height: 1px; background: var(--rule); }
+  .side.left .kicker::before { right: 0; }
+  .side.right .kicker::before { left: 0; }
+
+  /* Under the photo: what it is, then the lock */
+  .bottom { grid-area: bottom; align-self: start; justify-self: center; text-align: center; max-width: 760px;
+    padding-top: clamp(.9rem, 2.6vh, 1.5rem); }
+  .where {
+    font-family: var(--serif); font-size: clamp(.95rem, 1.1vw, 1.06rem); line-height: 1.55;
+    color: var(--paper-dim); text-shadow: 0 1px 10px rgba(0,0,0,.9); text-wrap: balance;
+  }
+  .where strong { color: var(--gaslight); font-weight: 600; }
+
+  .lock { margin-top: clamp(.8rem, 2vh, 1.15rem); }
+  .lock-q { display: block; font-family: var(--type); font-size: clamp(.9rem, 1vw, 1rem); letter-spacing: .04em;
+    color: var(--paper); text-shadow: 0 1px 10px #000; text-wrap: balance; }
+  .lock-row { display: flex; justify-content: center; align-items: stretch; gap: 10px; margin-top: .65rem; }
+  .lock input {
+    width: 10.5ch; min-height: 54px; padding: 0 14px;
+    background: rgba(10,9,8,.82); color: var(--gaslight);
+    border: 1px solid rgba(230,173,85,.7); border-radius: 2px;
+    font-family: var(--type); font-size: 1.55rem; letter-spacing: .26em; text-align: center;
+    box-shadow: inset 0 2px 10px rgba(0,0,0,.6);
+  }
+  .lock input::placeholder { color: var(--muted); letter-spacing: .12em; }
+  .lock input:focus { outline: none; border-color: var(--gaslight); box-shadow: inset 0 2px 10px rgba(0,0,0,.6), 0 0 0 3px rgba(230,173,85,.28); }
+  .start {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 54px; padding: 10px 28px; cursor: pointer;
+    background: var(--gaslight); color: #16100a; border: 1px solid var(--gaslight); border-radius: 2px;
+    font-family: var(--type); font-size: 1.12rem; letter-spacing: .2em; text-transform: uppercase;
+    box-shadow: 0 8px 24px rgba(0,0,0,.45);
+    transition: background .15s ease, transform .1s ease;
+  }
+  .start strong { font-weight: 400; }
+  .start:hover { background: var(--gaslight-hi); }
+  .start:active { transform: translateY(1px); }
+  .start:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
+  .lock-foot { min-height: 1.5em; margin-top: .45rem; font-family: var(--type); font-size: .92rem; color: var(--paper-dim); }
   .lock-msg.ok { color: var(--gaslight); }
   .lock.shake .lock-row { animation: shake .4s; }
   @keyframes shake { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
-  .lock.open input { border-color: #7fae6a; color: #b9e0a5; }
-  .foot-name { font-family: "Special Elite", monospace; color: var(--gaslight, #d8b46a); letter-spacing: .06em; }
-  @media (max-width: 360px) { footer { font-size: .6rem !important; gap: 0 .8em !important; } }
-  footer .fp:nth-child(4), footer .fp:nth-child(5) { white-space: nowrap; }
-</style>
-<style>
+  .lock.open input { border-color: var(--gaslight); color: var(--gaslight-hi); }
 
-  /* --- One screen, no scrolling --- */
-  html, body { height: 100%; }
-  /* One screen when it fits; on unusually short screens or with enlarged text the page scrolls instead of clipping. */
-  body { min-height: 100svh; height: auto; overflow-x: hidden; overflow-y: auto; }
-  main { padding: 0 28px; flex: 1; min-height: 0; display: flex; }
-  .hero { min-height: 100svh; height: auto; padding: calc(var(--foot) + 8px) 0; row-gap: 0; }
-  :root { --foot: 34px; }
+  /* Footer: quiet, one run of text */
+  footer {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 4; margin: 0; padding: 8px 24px 11px;
+    font-family: var(--serif); font-size: .78rem; line-height: 1.55; color: var(--muted); text-align: center;
+  }
+  footer a { color: var(--paper-dim); text-decoration-color: rgba(196,183,157,.4); text-underline-offset: 3px; }
+  footer a:hover { color: var(--gaslight); text-decoration-color: currentColor; }
+  footer .fp:nth-child(4), footer .fp:nth-child(5) { white-space: nowrap; }
+  .foot-name { font-family: var(--type); color: var(--gaslight); letter-spacing: .03em; }
+
+  .story-toggle { display: none; }
+
+  /* --- Fallback: when the page can't fit one screen, it scrolls instead of clipping --- */
   html.tall footer { position: static; }
   html.tall .hero { padding-bottom: 16px; }
   html.tall .where strong, html.tall footer .fp { white-space: normal !important; }
   html.tall .lock-row { flex-wrap: wrap; }
+  html.tall .top h1 { white-space: normal; }
   html.tall .lock-row > * { max-width: 100%; }
-  footer { position: fixed; left: 0; right: 0; bottom: 0; margin: 0; padding: 8px 20px 10px; font-size: .74rem; line-height: 1.5;
-    display: block; text-align: center; }
-  .mug img { height: clamp(130px, calc(100svh - 560px), 620px); }
-  .side { max-width: 440px; }
-  .side .description { font-size: clamp(1.15rem, 1.45vw, 1.5rem); line-height: 1.5; }
-  .story-toggle { display: none; }
-  .top h1 { display: inline-block; text-align: left; }
-  .eyebrow { display: block; margin: 0 0 .35rem .08em; font-family: "Special Elite", "Courier New", monospace; font-weight: 400;
-    font-size: clamp(.8rem, 1.05vw, 1rem); letter-spacing: .3em; text-transform: uppercase; color: var(--gaslight); line-height: 1.2; text-shadow: 0 1px 8px #000; }
-  @media (min-width: 901px) and (max-width: 1100px) { .side .description { font-size: 1.02rem; line-height: 1.45; } }
+
+  /* --- Screen sizes --- */
+  @media (min-width: 901px) and (max-width: 1100px) { .description { font-size: 1.04rem; line-height: 1.5; } }
   @media (min-width: 901px) and (max-height: 820px) {
     .top h1 { font-size: clamp(2.3rem, 4.2vw, 3.4rem); }
-    .where { margin-top: .4rem; font-size: .95rem; }
+    .eyebrow { margin-bottom: .4rem; }
+    .where { font-size: .95rem; }
     .mug img { height: clamp(130px, calc(100svh - 495px), 620px); }
-    .side .description { font-size: 1.12rem; line-height: 1.45; margin-top: .7rem; }
-    .lock-q { font-size: .95rem; }
-    .lock input, .lock .start { min-height: 48px; }
+    .side .description { font-size: 1.12rem; line-height: 1.5; }
+    .side .kicker { margin-top: .85rem; padding-top: .8rem; }
+    .lock-q { font-size: .92rem; }
+    .lock input, .start { min-height: 48px; }
     .lock input { font-size: 1.35rem; }
   }
   /* Short laptop screens: keep the photo a readable size; it may sit a little above dead center. */
@@ -207,34 +190,48 @@
     .mug img { height: clamp(150px, calc(100svh - 375px), 620px); }
   }
   @media (min-width: 901px) and (max-height: 640px) {
-    .side .description { font-size: 1.02rem; line-height: 1.4; }
+    .side .description { font-size: 1.02rem; line-height: 1.42; }
     .where { font-size: .88rem; }
     .top { padding-bottom: .6rem; }
     .bottom { padding-top: .6rem; }
   }
+  /* The footer runs to two lines at these widths: lift the lock row clear of it. */
+  @media (min-width: 901px) and (max-width: 1700px) { .bottom { transform: translateY(-14px); } }
+
+  /* Phones and small tablets: one column, the story opens on request */
   @media (max-width: 900px) {
     :root { --foot: 62px; }
-    main { padding: 0 16px; }
-    .hero { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .9rem; padding: 10px 0 calc(var(--foot) + 6px); }
+    main { padding: 0 18px; }
+    .hero { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .9rem;
+      padding: 10px 0 calc(var(--foot) + 6px); }
+    .top { order: 1; align-self: center; padding-bottom: 0; }
     .top h1 { font-size: clamp(2.2rem, 10vw, 3rem); }
-    .where { font-size: .9rem; line-height: 1.4; margin-top: .35rem; }
-    .mug { padding: 8px; }
-    .mug img { width: auto; height: clamp(140px, calc(100svh - 500px), 340px); }
-    .story-toggle { display: inline-block; background: none; border: 0; color: var(--gaslight); font: inherit; font-size: .8rem;
-      letter-spacing: .14em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 4px; padding: 4px; cursor: pointer; order: 3; }
-    .mug { order: 2; } .top { order: 1; align-self: center; } .bottom { order: 5; align-self: stretch; } .side { order: 4; align-self: center; }
-    .side { display: none; }
-    .hero.story-open { position: fixed; inset: 0; z-index: 20; overflow-y: auto; justify-content: flex-start; padding: 20px 18px 30px;
-      background: #0b0a09f2; height: auto; }
+    .mug { order: 2; padding: 7px; }
+    .mug img { height: clamp(140px, calc(100svh - 500px), 340px); }
+    .story-toggle {
+      display: inline-block; order: 3; padding: 4px; cursor: pointer;
+      background: none; border: 0; color: var(--gaslight);
+      font-family: var(--type); font-size: .82rem; letter-spacing: .16em; text-transform: uppercase;
+      text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 5px;
+    }
+    .side { order: 4; display: none; align-self: center; }
+    .side, .side.left, .side.right { justify-self: center; text-align: center; max-width: 520px; }
+    .side.left .description { margin-left: 0; }
+    .side .kicker::before { left: 50%; right: auto; transform: translateX(-50%); }
+    .bottom { order: 5; align-self: stretch; padding-top: 0; }
+    .hero.story-open { position: fixed; inset: 0; z-index: 20; overflow-y: auto; justify-content: flex-start;
+      padding: 28px 22px 32px; background: rgba(10,9,8,.96); height: auto; gap: 1.6rem; }
     .hero.story-open > :not(.side):not(.story-toggle) { display: none; }
     .hero.story-open .side { display: block; }
     .hero.story-open .story-toggle { order: 9; }
-    .lock-q { font-size: .92rem; margin-top: 0; }
+    .where { font-size: .92rem; line-height: 1.45; }
+    .lock { margin-top: .7rem; }
+    .lock-q { font-size: .9rem; }
     .lock-row { margin-top: .5rem; }
-    .lock input, .lock .start { min-height: 48px; }
-    .lock .start { width: auto; padding: 8px 22px; }
+    .lock input, .start { min-height: 48px; }
+    .start { padding: 8px 22px; }
     .lock-foot { margin-top: .3rem; }
-    footer { font-size: .68rem; gap: 0 1em; padding: 6px 12px 8px; }
+    footer { font-size: .68rem; padding: 6px 14px 8px; line-height: 1.4; }
   }
   @media (max-width: 900px) and (max-height: 600px) {
     .hero { gap: .55rem; }
@@ -242,10 +239,9 @@
     .where { font-size: .8rem; }
     .mug img { height: clamp(110px, calc(100svh - 440px), 340px); }
     .lock-q { font-size: .84rem; }
-    .lock input, .lock .start { min-height: 44px; }
+    .lock input, .start { min-height: 44px; }
   }
-  /* The footer runs to two lines at these widths: lift the lock row clear of it. */
-  @media (min-width: 901px) and (max-width: 1700px) { .bottom { transform: translateY(-14px); } }
+  @media (max-width: 360px) { footer { font-size: .62rem; } .mug img { height: clamp(110px, calc(100svh - 470px), 340px); } }
 
   /* --- Typewriter intro (only when JS decides to play it) --- */
   html.intro main, html.intro footer { opacity: 0; }
@@ -263,9 +259,9 @@
   .intro-carriage { position: absolute; left: 50%; top: 50%; will-change: transform; }
   .intro-carriage.return { transition: transform .55s cubic-bezier(.3,.7,.2,1); }
   .intro-paper { display: inline-block; margin-top: -.6em; }
-  .intro-line { font-family: "Special Elite", "Courier New", monospace; color: #e6dcc3; white-space: nowrap; text-shadow: 0 0 1px #e6dcc366;
+  .intro-line { font-family: var(--type); color: var(--paper); white-space: nowrap; text-shadow: 0 0 1px #e6dcc366;
     font-size: clamp(1rem, 4.4vw, 2.6rem); line-height: 1.2; }
-  .intro-line em { font-style: normal; color: #d9473b; }
+  .intro-line em { font-style: normal; color: var(--blood); }
   .intro-screen.stacked .intro-carriage { left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center; }
   .intro-screen.stacked .intro-paper { display: block; margin-top: 0; }
   .intro-screen.stacked .intro-line { white-space: normal; font-size: clamp(1.7rem, 10vw, 3rem); line-height: 1.3; }
@@ -300,14 +296,14 @@
       <button class="story-toggle" type="button" aria-expanded="false" aria-controls="story-l story-r">Read the story</button>
       <div class="side left" id="story-l">
         <p class="description">On August 9, 1963, a 23-year-old man was arrested in New Orleans for disturbing the peace. Less than four months later, he would be arrested again, this time in Dallas, and charged with the assassination of President John F. Kennedy.</p>
-        <p class="description kicker">That young man was New Orleans native Lee Oswald.</p>
+        <p class="description kicker">That young man was New Orleans native Lee&nbsp;Oswald.</p>
       </div>
       <figure class="mug">
         <img src="assets/mugshot-new-orleans-1963.jpg" width="520" height="671"
              alt="Lee Harvey Oswald's New Orleans police booking photograph, August 9, 1963" fetchpriority="high">
       </figure>
       <div class="side right" id="story-r">
-        <p class="description">Now imagine that a diary he kept during his time in New Orleans has fallen into your hands. Within its worn pages are clues, coded messages, unanswered questions and the scribbled case notes of private investigator Jack Martin.</p>
+        <p class="description">Now imagine that a diary he kept during his time in New Orleans has fallen into your hands. Within its worn pages are clues, coded messages, unanswered questions and the scribbled case notes of private investigator Jack&nbsp;Martin.</p>
         <p class="description kicker">Take the diary to New Orleans.<br>Jack needs your help.</p>
       </div>
       <div class="bottom">
@@ -482,6 +478,9 @@
     var root = document.documentElement, foot = document.querySelector("footer"), lock = document.getElementById("lock");
     function check() {
       root.classList.remove("tall");
+      // On phones the footer wraps to several lines: reserve exactly its height.
+      if (foot && window.innerWidth <= 900) root.style.setProperty("--foot", foot.offsetHeight + "px");
+      else root.style.removeProperty("--foot");
       var over = root.scrollHeight > window.innerHeight + 1 ||
                  (lock && foot && lock.getBoundingClientRect().bottom > foot.getBoundingClientRect().top);
       if (over) root.classList.add("tall");
