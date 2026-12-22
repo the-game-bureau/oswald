@@ -70,7 +70,7 @@
     box-shadow: 0 8px 24px rgba(0,0,0,.45); transition: background .15s ease; }
   button:hover { background: #9a4722; border-color: #b05a30; }
   button[disabled] { opacity: .6; cursor: default; }
-  .msg { min-height: 1.5em; margin-top: .9rem; font-family: var(--type); font-size: 1.0625rem; overflow-wrap: anywhere; }
+  .msg { min-height: 1.5em; margin-top: .9rem; font-family: var(--type); font-size: min(1.0625rem, 3.9vw); white-space: nowrap; height: 1.5em; line-height: 1.5; }
   .msg.bad { color: var(--blood); }
   .msg.ok { color: var(--ink); }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
@@ -127,14 +127,14 @@
       e.preventDefault();
       var v = email.value.trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { say("Address not valid.", "bad"); email.focus(); return; }
-      if (form.company.value) { say("Address received. One notice will follow on release.", "ok"); return; }
+      if (form.company.value) { say("Received. One notice on release.", "ok"); return; }
       var url = form.dataset.endpoint;
-      if (!url) { say("Not received. Signups open shortly. Until then, write to missioncontrol@thegamebureau.com.", "bad"); return; }
+      if (!url) { say("Not received. Signups not open.", "bad"); return; }
       btn.disabled = true; say("Sending.");
       fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: v, company: form.company.value }) })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) {
-          if (r.ok) { say("Address received. One notice will follow on release.", "ok"); form.reset(); }
-          else say(d.error || "Not received. Try again.", "bad"); }); })
+          if (r.ok) { say("Received. One notice on release.", "ok"); form.reset(); }
+          else say(r.status == 400 ? "Address not valid." : r.status == 429 ? "Too many tries. Wait an hour." : "Not received. Try again.", "bad"); }); })
         .catch(function () { say("Not received. Try again.", "bad"); })
         .then(function () { btn.disabled = false; });
     });
