@@ -64,7 +64,7 @@
     width: 100%; min-height: 100svh;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    grid-template-rows: 1fr auto 1fr;
+    grid-template-rows: auto auto auto; align-content: center;
     grid-template-areas: "top top top" "left mug right" "bottom bottom bottom";
     column-gap: clamp(2rem, 4.2vw, 4.25rem);
     padding: calc(var(--foot) + 8px) 0;
@@ -87,15 +87,12 @@
     color: var(--gaslight); text-shadow: none;
   }
 
-  /* The photograph: a police print, slim border */
-  .mug {
-    grid-area: mug; justify-self: center; margin: 0;
-    background: none; padding: 0;
-    box-shadow: 0 0 0 1px rgba(0,0,0,.5), 0 28px 70px rgba(0,0,0,.8), 0 6px 18px rgba(0,0,0,.5);
-  }
-  .mug img { display: block; width: auto; height: clamp(130px, calc(100svh - 612px), 620px); filter: contrast(1.04); }
+  /* The photograph: a police print with a thin, even white edge */
+  .mug { --edge: clamp(4px, .4vw, 7px); grid-area: mug; justify-self: center; margin: var(--edge); background: none; padding: 0; }
+  .mug img { display: block; width: auto; height: clamp(130px, calc(100svh - 530px), 760px); filter: contrast(1.04); }
   /* The negative flash: the print inverts and tilts, and his pupils show the red of "lies". */
-  .mug-photo { position: relative; }
+  .mug-photo { position: relative;
+    box-shadow: 0 0 0 var(--edge) #fff, 0 28px 70px rgba(0,0,0,.8), 0 6px 18px rgba(0,0,0,.5); }
   .mug-photo.negative { transform: rotate(-3deg); }
   .mug-photo.negative img { filter: invert(100%); }
   .pupil { display: none; position: absolute; width: 1.8%; aspect-ratio: 1; border-radius: 50%;
@@ -198,21 +195,21 @@
   @media (min-width: 901px) and (max-height: 820px) {
     .top h1 { font-size: clamp(2.3rem, 4.2vw, 3.4rem); }
     .eyebrow { margin-bottom: .4rem; }
-    .mug img { height: clamp(130px, calc(100svh - 567px), 620px); }
+    .mug img { height: clamp(130px, calc(100svh - 490px), 760px); }
     .side .kicker { margin-top: .85rem; padding-top: .8rem; }
     .lock input, .start { min-height: 48px; }
   }
   /* Short laptop screens: keep the photo a readable size; it may sit a little above dead center. */
   @media (min-width: 901px) and (max-height: 700px) {
     .hero { grid-template-rows: auto auto auto; align-content: center; padding-top: 10px; }
-    .mug img { height: clamp(150px, calc(100svh - 430px), 620px); }
+    .mug img { height: clamp(150px, calc(100svh - 400px), 760px); }
   }
   @media (min-width: 901px) and (max-height: 640px) {
     .top { padding-bottom: .6rem; }
     .bottom { padding-top: .6rem; }
   }
   /* The footer runs to two lines at these widths: lift the lock row clear of it. */
-  @media (min-width: 901px) and (max-width: 1700px) { .bottom { transform: translateY(-14px); } }
+  @media (min-width: 901px) and (max-width: 1700px) { .bottom { transform: none; } }
 
   /* Phones and small tablets: the page scrolls and tells the story top to bottom:
      title, the arrest, the diary, then the photo with the lock directly under it. */
