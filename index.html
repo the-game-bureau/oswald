@@ -28,6 +28,7 @@
     --gaslight: #c9cdd0;
     --gaslight-hi: #e6e8ea;
     --blood: #e0452f;
+    --ink: #8db9e8;   /* ballpoint blue: the highlight color */
     --rule: rgba(201,205,208,.45);
     --display: "Playfair Display", Georgia, serif;
     --serif: "Source Serif 4", "Source Serif Pro", Georgia, serif;
@@ -77,7 +78,7 @@
     line-height: .96; letter-spacing: -.01em; color: var(--paper);
     text-shadow: 0 2px 28px rgba(0,0,0,.6);
   }
-  .top h1 em { font-style: italic; font-weight: 400; color: var(--gaslight); letter-spacing: 0; }
+  .top h1 em { font-style: italic; font-weight: 400; color: var(--ink); letter-spacing: 0; }
   .eyebrow {
     display: block; margin: 0 0 .55rem .12em;
     font-family: var(--type); font-weight: 400; font-size: clamp(.78rem, .95vw, .95rem);
@@ -88,10 +89,10 @@
   /* The photograph: a police print, slim border */
   .mug {
     grid-area: mug; justify-self: center; margin: 0;
-    background: #dcdcd8; padding: 9px;
+    background: none; padding: 0;
     box-shadow: 0 0 0 1px rgba(0,0,0,.5), 0 28px 70px rgba(0,0,0,.8), 0 6px 18px rgba(0,0,0,.5);
   }
-  .mug img { display: block; width: auto; height: clamp(130px, calc(100svh - 630px), 620px); filter: contrast(1.04); }
+  .mug img { display: block; width: auto; height: clamp(130px, calc(100svh - 612px), 620px); filter: contrast(1.04); }
   /* The negative flash: the print inverts and tilts, and his pupils show the red of "lies". */
   .mug-photo { position: relative; }
   .mug-photo.negative { transform: rotate(-3deg); }
@@ -115,7 +116,7 @@
   }
   .side .kicker {
     position: relative; margin-top: 1.15rem; padding-top: 1.05rem;
-    font-family: var(--type); line-height: 1.45; letter-spacing: .02em; color: var(--gaslight);
+    font-family: var(--type); line-height: 1.45; letter-spacing: .02em; color: var(--ink);
   }
   .side .kicker::before { content: ""; position: absolute; top: 0; width: 2.75rem; height: 1px; background: var(--rule); }
   .side.left .kicker::before { right: 0; }
@@ -128,7 +129,7 @@
     font-family: var(--serif); font-size: 1.125rem; line-height: 1.55;
     color: var(--paper); text-shadow: 0 1px 10px rgba(0,0,0,.9); text-wrap: balance;
   }
-  .where strong { color: var(--gaslight); font-weight: 600; }
+  .where strong { color: var(--ink); font-weight: 600; }
 
   /* The lock sits in its own panel, directly under the photo */
   .lock { display: inline-block; margin: 0 auto; padding: 12px 24px 4px;
@@ -181,7 +182,7 @@
   footer a { color: var(--paper-dim); text-decoration-color: rgba(198,201,203,.4); text-underline-offset: 3px; }
   footer a:hover { color: var(--gaslight); text-decoration-color: currentColor; }
   footer .fp:nth-child(4), footer .fp:nth-child(5) { white-space: nowrap; }
-  .foot-name { font-family: var(--type); color: var(--gaslight); letter-spacing: .03em; }
+  .foot-name { font-family: var(--type); color: var(--ink); letter-spacing: .03em; }
 
 
   /* --- Fallback: when the page can't fit one screen, it scrolls instead of clipping --- */
@@ -196,7 +197,7 @@
   @media (min-width: 901px) and (max-height: 820px) {
     .top h1 { font-size: clamp(2.3rem, 4.2vw, 3.4rem); }
     .eyebrow { margin-bottom: .4rem; }
-    .mug img { height: clamp(130px, calc(100svh - 585px), 620px); }
+    .mug img { height: clamp(130px, calc(100svh - 567px), 620px); }
     .side .kicker { margin-top: .85rem; padding-top: .8rem; }
     .lock input, .start { min-height: 48px; }
   }
@@ -227,7 +228,7 @@
     .side.left .description { margin-left: 0; }
     .side .kicker::before, .side.left .kicker::before { left: 0; right: auto; }
     .description { font-size: 1.1875rem; line-height: 1.6; text-wrap: wrap; }
-    .mug { order: 4; align-self: center; margin-top: 2.6rem; padding: 8px; }
+    .mug { order: 4; align-self: center; margin-top: 2.6rem; padding: 0; }
     .mug img { width: min(76vw, 340px); height: auto; }
     .bottom { order: 5; align-self: stretch; padding-top: 1.2rem; }
     .lock { display: block; max-width: 26rem; padding: 14px 16px 4px; }
