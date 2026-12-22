@@ -471,12 +471,15 @@
   (function () {
     var form = document.getElementById("lock"), input = document.getElementById("combo"),
         msg = document.getElementById("lock-msg"), clue = msg.textContent;
-    function say(text, kind) { msg.className = "lock-msg" + (kind ? " " + kind : ""); msg.textContent = text; }
+    var back;
+    function clueAgain() { clearTimeout(back); if (msg.className !== "lock-msg" && !form.classList.contains("open")) { msg.className = "lock-msg"; msg.textContent = clue; } }
+    // A wrong-try message stays about 8 seconds, then the clue returns on its own (typing brings it back sooner).
+    function say(text, kind) { clearTimeout(back); msg.className = "lock-msg" + (kind ? " " + kind : ""); msg.textContent = text; if (kind === "bad") back = setTimeout(clueAgain, 8000); }
     // Anything can be typed, but the box holds six characters, or seven when one is a space ("112 723").
     input.addEventListener("input", function () {
       var max = input.value.indexOf(" ") >= 0 ? 7 : 6;
       if (input.value.length > max) input.value = input.value.slice(0, max);
-      if (msg.className !== "lock-msg" && !form.classList.contains("open")) { msg.className = "lock-msg"; msg.textContent = clue; }
+      clueAgain();
     });
     form.addEventListener("submit", function (e) {
       e.preventDefault();
