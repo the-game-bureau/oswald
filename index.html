@@ -171,10 +171,16 @@
 
   /* --- One screen, no scrolling --- */
   html, body { height: 100%; }
-  body { min-height: 0; height: 100svh; overflow: hidden; }
+  /* One screen when it fits; on unusually short screens or with enlarged text the page scrolls instead of clipping. */
+  body { min-height: 100svh; height: auto; overflow-x: hidden; overflow-y: auto; }
   main { padding: 0 28px; flex: 1; min-height: 0; display: flex; }
-  .hero { min-height: 0; height: 100%; padding: calc(var(--foot) + 8px) 0; row-gap: 0; }
+  .hero { min-height: 100svh; height: auto; padding: calc(var(--foot) + 8px) 0; row-gap: 0; }
   :root { --foot: 34px; }
+  html.tall footer { position: static; }
+  html.tall .hero { padding-bottom: 16px; }
+  html.tall .where strong, html.tall footer .fp { white-space: normal !important; }
+  html.tall .lock-row { flex-wrap: wrap; }
+  html.tall .lock-row > * { max-width: 100%; }
   footer { position: fixed; left: 0; right: 0; bottom: 0; margin: 0; padding: 8px 20px 10px; font-size: .74rem; line-height: 1.5;
     display: block; text-align: center; }
   .mug img { height: clamp(130px, calc(100svh - 560px), 620px); }
@@ -443,10 +449,28 @@
   })();
   </script>
   <script>
+  /* Fallback: when the page can't fit one screen (very short window, enlarged text),
+     the footer stops floating over the content and drops to the end, and the page scrolls. */
+  (function () {
+    var root = document.documentElement, foot = document.querySelector("footer"), lock = document.getElementById("lock");
+    function check() {
+      root.classList.remove("tall");
+      var over = root.scrollHeight > window.innerHeight + 1 ||
+                 (lock && foot && lock.getBoundingClientRect().bottom > foot.getBoundingClientRect().top);
+      if (over) root.classList.add("tall");
+    }
+    check();
+    window.addEventListener("resize", check);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(check);
+  })();
+  </script>
+  <script>
   /* Every 12 to 60 seconds, the mugshot flips to its negative for one second. */
   (function () {
     var img = document.querySelector(".mug img");
     if (!img) return;
+    // No flashing for visitors who ask their device for reduced motion.
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     function flash() {
       img.classList.add("negative");
       setTimeout(function () {
