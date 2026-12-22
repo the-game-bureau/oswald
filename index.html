@@ -176,7 +176,7 @@
   .lock input::placeholder { color: var(--gaslight); opacity: 1; letter-spacing: .3em; }
   /* Letter spacing trails the last character: pad the left by the same amount so the code sits centered. */
   .lock input { padding-left: calc(14px + .26em); }
-  .lock input:placeholder-shown { padding-left: calc(14px + .3em); padding-top: .4em; }
+  .lock input:placeholder-shown { padding-left: calc(14px + .3em); padding-top: .6em; }
   .lock input:focus { outline: none; border-color: var(--gaslight); box-shadow: inset 0 2px 10px rgba(0,0,0,.6), 0 0 0 3px rgba(143,165,150,.28); }
   .start {
     display: inline-flex; align-items: center; justify-content: center;
@@ -269,7 +269,7 @@
     .bottom { order: 5; align-self: stretch; }
     .lock { display: block; max-width: 26rem; padding: 16px; }
     .lock input { flex: 1 1 auto; min-width: 0; padding: 0 6px 0 calc(6px + .14em); letter-spacing: .14em; }
-    .lock input:placeholder-shown { padding-left: calc(6px + .18em); padding-top: .4em; }
+    .lock input:placeholder-shown { padding-left: calc(6px + .18em); padding-top: .6em; }
     .lock input::placeholder { letter-spacing: .18em; }
     .lock input, .start { min-height: 50px; }
     .start { padding: 8px 16px; letter-spacing: .1em; white-space: nowrap; }
@@ -351,7 +351,7 @@
         <form class="lock" id="lock" autocomplete="off" novalidate>
           <label for="combo" class="sr-only">Six-digit combination</label>
           <div class="lock-row">
-            <input id="combo" name="combo" inputmode="numeric" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;" aria-describedby="lock-msg">
+            <input id="combo" name="combo" inputmode="numeric" placeholder="******" aria-describedby="lock-msg">
             <button class="start" type="submit"><strong>Unlock Diary</strong></button>
           </div>
           <p class="lock-clue"><span class="lock-msg" id="lock-msg" aria-live="polite">The truth is in the negative.</span></p>
