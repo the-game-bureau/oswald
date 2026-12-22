@@ -93,7 +93,7 @@
   .top .tagline { margin-top: .6rem; color: var(--gaslight); }
   .mug { grid-area: mug; justify-self: center; margin: 0; background: #d9d0bb;
     padding: 12px; box-shadow: 0 24px 65px #000b; }
-  .mug img { display: block; height: clamp(300px, calc(100svh - 450px), 620px); width: auto; }
+  .mug img { display: block; height: clamp(300px, calc(100svh - 500px), 620px); width: auto; }
   .side { align-self: center; max-width: 330px; }
   .side.left { grid-area: left; justify-self: end; text-align: right; }
   .side.right { grid-area: right; justify-self: start; text-align: left; }
@@ -125,7 +125,7 @@
   @media (min-width: 901px) and (max-height: 820px) {
     .dateline { margin-bottom: .5rem; }
     .top h1 { font-size: clamp(2.6rem, 4.6vw, 3.8rem); }
-    .mug img { height: max(300px, calc(100svh - 430px)); }
+    .mug img { height: max(300px, calc(100svh - 490px)); }
     .start { min-height: 56px; margin-top: .9rem; }
     .truth { font-size: 1.5rem; }
     .bottom .description { margin-top: .4rem; }
@@ -145,6 +145,23 @@
     .steps { grid-template-columns: 1fr; gap: 1.5rem; }
     .start { width: 100%; max-width: 320px; }
   }
+  /* --- The lock: solve it to reach the diary page --- */
+  .lock-q { display: block; font-family: Georgia, serif; font-size: clamp(1rem, 1.35vw, 1.15rem); line-height: 1.5; color: var(--paper); text-shadow: 0 1px 8px #000; margin-top: .5rem; }
+  .lock-row { display: flex; justify-content: center; gap: 10px; margin-top: .7rem; }
+  .lock input { width: 11.5ch; min-height: 56px; padding: 0 14px; background: #0b0a09d9; color: var(--gaslight);
+    border: 1px solid var(--gaslight); font: inherit; font-size: 1.6rem; letter-spacing: .22em; text-align: center; }
+  .lock input::placeholder { color: #8b7d68; letter-spacing: .1em; }
+  .lock input:focus { outline: 2px solid var(--gaslight); outline-offset: 3px; }
+  .lock .start { margin-top: 0; min-width: 0; min-height: 56px; padding: 10px 26px; cursor: pointer; }
+  .lock-foot { min-height: 1.6em; margin-top: .5rem; font-size: .95rem; color: var(--paper-edge); }
+  .lock-msg { color: var(--paper-edge); }
+  .lock-msg.ok { color: var(--gaslight); }
+  .lock-hint { background: none; border: 0; color: var(--muted); font: inherit; font-size: .8rem; letter-spacing: .14em;
+    text-transform: uppercase; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; padding: 6px; }
+  .lock-hint:hover, .lock-hint:focus-visible { color: var(--gaslight); }
+  .lock.shake .lock-row { animation: shake .4s; }
+  @keyframes shake { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
+  .lock.open input { border-color: #7fae6a; color: #b9e0a5; }
 </style>
 <style>
   /* --- Typewriter intro (only when JS decides to play it) --- */
@@ -182,7 +199,6 @@
       <header class="top">
         <p class="dateline">A New Orleans Walking Adventure <span class="nowrap yr"><span class="sep">&middot; </span>1963</span></p>
         <h1 id="title">Oswald&rsquo;s <em>Diary</em></h1>
-        <p class="tagline">Follow the diary. Unravel the conspiracy.</p>
       </header>
       <div class="side left">
         <p class="description">On August 9, 1963, a 23-year-old man was arrested in New Orleans for disturbing the peace. Less than four months later, he would be arrested again, this time in Dallas, and charged with the assassination of President John F. Kennedy.</p>
@@ -198,17 +214,15 @@
       </div>
       <div class="bottom">
         <p class="truth">The truth <em>lies</em> in New Orleans.</p>
-        <p class="description">Part walking tour. Part scavenger hunt. Part escape room. The streets of New Orleans are your game board.</p>
-        <a class="start" href="start/"><strong>Start</strong><small>Get the book</small></a>
+        <form class="lock" id="lock" autocomplete="off" novalidate>
+          <label for="combo" class="lock-q">You&rsquo;ve found his diary. It&rsquo;s locked with a six-digit combination.</label>
+          <div class="lock-row">
+            <input id="combo" name="combo" inputmode="numeric" pattern="[0-9 ]*" maxlength="7" placeholder="&middot; &middot; &middot; &middot; &middot; &middot;" aria-describedby="lock-msg">
+            <button class="start" type="submit"><strong>Open</strong></button>
+          </div>
+          <p class="lock-foot"><span class="lock-msg" id="lock-msg" aria-live="polite"></span> <button class="lock-hint" type="button" id="hint">Need a hint?</button></p>
+        </form>
       </div>
-    </section>
-    <section class="how" aria-labelledby="how-title">
-      <h2 id="how-title">How to play</h2>
-      <ol class="steps">
-        <li><h3>01 &middot; Read the diary</h3><p>Examine its entries and uncover clues that point to real places in New Orleans.</p></li>
-        <li><h3>02 &middot; Explore the city</h3><p>Walk the streets and discover the history behind the places you visit.</p></li>
-        <li><h3>03 &middot; Solve the mystery</h3><p>Communicate with the fictionalized Jack Martin by text message and piece together the story.</p></li>
-      </ol>
     </section>
   </main>
 
@@ -267,6 +281,37 @@
     timer = setTimeout(tick, 700);
     screen.addEventListener("click", finish);
     document.addEventListener("keydown", finish, { once: true });
+  })();
+  </script>
+  <script>
+  /* The lock: the combination is the booking number on his placard (112 723). */
+  (function () {
+    var form = document.getElementById("lock"), input = document.getElementById("combo"),
+        msg = document.getElementById("lock-msg"), hint = document.getElementById("hint");
+    var hints = [
+      "It&rsquo;s right in front of you.",
+      "Look at what he&rsquo;s holding.",
+      "The six digits on his placard: <strong>112 723</strong>."
+    ], h = 0;
+    hint.addEventListener("click", function () {
+      msg.className = "lock-msg"; msg.innerHTML = hints[h++];
+      if (h >= hints.length) hint.hidden = true; else hint.textContent = "Another hint?";
+      input.focus();
+    });
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var v = input.value.replace(/\D/g, "");
+      if (v === "112723") {
+        form.classList.add("open"); msg.className = "lock-msg ok";
+        msg.textContent = "Click. The diary falls open.";
+        setTimeout(function () { location.href = "diary.html"; }, 1100);
+      } else {
+        msg.className = "lock-msg";
+        msg.textContent = v.length < 6 ? "The combination has six digits." : "It doesn’t budge.";
+        form.classList.remove("shake"); void form.offsetWidth; form.classList.add("shake");
+        input.select();
+      }
+    });
   })();
   </script>
 </body>
