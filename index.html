@@ -189,12 +189,15 @@
   .start:hover { background: #9a4722; border-color: #b05a30; }
   .start:active { transform: translateY(1px); }
   .start:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
-  .lock-foot { position: absolute; left: 0; right: 0; top: calc(100% + .3rem); font-family: var(--type); font-size: 1.0625rem; line-height: 1.4;
-    color: var(--paper); text-shadow: 0 1px 8px #000; pointer-events: none; }
   .lock-msg.ok { color: var(--gaslight); }
-  /* The clue: always there, inside the panel under the row, so nothing moves when a message appears below. */
-  .lock-clue { margin: .7rem 0 0; font-family: var(--type); font-size: 1rem; line-height: 1.3; letter-spacing: .02em;
-    color: var(--paper-dim); text-shadow: 0 1px 8px #000; }
+  /* One line inside the panel under the row: the clue, replaced by the result of a try; the clue returns on typing.
+     Fixed height and one line, so nothing moves. */
+  .lock-clue { margin: .7rem 0 0; height: 1.3em; font-family: var(--type); font-size: 1rem; line-height: 1.3; letter-spacing: .02em;
+    white-space: nowrap; color: var(--paper-dim); text-shadow: 0 1px 8px #000; }
+  /* Narrow phones: the type shrinks a little so the line still fits on one line. */
+  @media (max-width: 440px) { .lock-clue { font-size: min(1rem, calc((100vw - 78px) / 16.5)); } }
+  .lock-clue .lock-msg.bad { color: var(--paper); }
+  .lock-clue .lock-msg.ok { color: var(--gaslight); }
   .lock.shake .lock-row { animation: shake .4s; }
   @keyframes shake { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
   .lock.open input { border-color: var(--gaslight); color: var(--gaslight-hi); }
@@ -347,11 +350,10 @@
         <form class="lock" id="lock" autocomplete="off" novalidate>
           <label for="combo" class="sr-only">Six-digit combination</label>
           <div class="lock-row">
-            <input id="combo" name="combo" inputmode="numeric" pattern="[0-9 ]*" maxlength="7" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;" aria-describedby="lock-msg lock-clue">
+            <input id="combo" name="combo" inputmode="numeric" pattern="[0-9 ]*" maxlength="7" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;" aria-describedby="lock-msg">
             <button class="start" type="submit"><strong>Unlock Diary</strong></button>
           </div>
-          <p class="lock-clue" id="lock-clue">Stuck? Look closely at his photo.</p>
-          <p class="lock-foot"><span class="lock-msg" id="lock-msg" aria-live="polite"></span></p>
+          <p class="lock-clue"><span class="lock-msg" id="lock-msg" aria-live="polite">The truth is in the negative.</span></p>
         </form>
         <p class="where">Oswald&rsquo;s Diary is a real-life game in book form: part guidebook, part walking tour, part scavenger hunt, played on the streets of <strong>New Orleans, Louisiana, USA</strong>. The game won&rsquo;t play anywhere else on planet Earth.</p>
       </div>
@@ -467,7 +469,10 @@
   /* The lock: the combination is the booking number on his placard (112 723). */
   (function () {
     var form = document.getElementById("lock"), input = document.getElementById("combo"),
-        msg = document.getElementById("lock-msg");
+        msg = document.getElementById("lock-msg"), clue = msg.textContent;
+    input.addEventListener("input", function () {
+      if (msg.className !== "lock-msg" && !form.classList.contains("open")) { msg.className = "lock-msg"; msg.textContent = clue; }
+    });
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var v = input.value.replace(/\D/g, "");
@@ -480,7 +485,7 @@
         if (img) img.classList.add("negative");
         setTimeout(function () { location.href = "/112723/"; }, 1000);
       } else {
-        msg.className = "lock-msg";
+        msg.className = "lock-msg bad";
         msg.textContent = v.length < 6 ? "Six digits required." : "Incorrect.";
         form.classList.remove("shake"); void form.offsetWidth; form.classList.add("shake");
         // The whole screen flashes red (a softer, steady tint for reduced motion).
