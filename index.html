@@ -178,11 +178,10 @@
      so the typing point stays fixed in the middle of the screen. */
   .intro-carriage { position: absolute; left: 50%; top: 50%; will-change: transform; }
   .intro-carriage.return { transition: transform .55s cubic-bezier(.3,.7,.2,1); }
-  .intro-paper { display: inline-block; margin-top: -1.3em; padding: .75em 1.4em .7em;
-    background: linear-gradient(#efe6cf, #e4d8bb); box-shadow: 0 14px 40px #000c, inset 0 0 30px #b9a77d55; }
-  .intro-line { font-family: "Special Elite", "Courier New", monospace; color: #1b1713; white-space: nowrap;
+  .intro-paper { display: inline-block; margin-top: -.6em; }
+  .intro-line { font-family: "Special Elite", "Courier New", monospace; color: #e6dcc3; white-space: nowrap; text-shadow: 0 0 1px #e6dcc366;
     font-size: clamp(1rem, 4.4vw, 2.6rem); line-height: 1.2; }
-  .intro-line em { font-style: normal; color: #a3241c; }
+  .intro-line em { font-style: normal; color: #d9473b; }
   .intro-line .k { display: inline-block; white-space: pre; visibility: hidden; }
   .intro-line .k.hit { visibility: visible; animation: strike .09s ease-out; }
   @keyframes strike { from { transform: var(--j) scale(1.18); filter: blur(.6px); opacity: .5; } to { transform: var(--j); } }
