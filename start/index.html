@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get the book | Oswald's Diary</title>
+<meta name="description" content="Oswald's Diary is a game in book form. Buy the printed book and get the digital edition and a print-it-yourself edition right away.">
+<link rel="canonical" href="https://oswaldsdiary.com/start/">
+<meta property="og:title" content="Oswald's Diary: a game in book form">
+<meta property="og:description" content="One purchase, three copies: the printed book, the digital edition and a print-it-yourself edition.">
+<meta property="og:image" content="https://oswaldsdiary.com/assets/diary-cover.jpg">
+<meta property="og:url" content="https://oswaldsdiary.com/start/">
+<meta name="theme-color" content="#0b0a09">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --night: #0b0a09;
+    --gaslight: #e8b25a;
+    --paper: #e6dcc3;
+    --paper-edge: #c9b98f;
+    --muted: #b5a58c;
+    --serif: "Playfair Display", Georgia, serif;
+    --type: "Special Elite", "Courier New", monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--night); color: var(--paper); font-family: Georgia, serif; font-size: 1.0625rem; line-height: 1.6; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--gaslight); outline-offset: 4px; }
+
+  .sky { position: absolute; inset: 0 0 auto; height: max(100svh, 760px); z-index: -1; pointer-events: none;
+    background: linear-gradient(rgba(11,10,9,.55), rgba(11,10,9,.7) 60%, var(--night)),
+      url("../assets/Misty%20Midnight%20in%20the%20French%20Quarter.png") center / cover no-repeat; }
+
+  .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+  .home { padding-top: 28px; font-family: var(--type); }
+  .home a { display: inline-block; padding: 8px 0; text-decoration: none; color: var(--gaslight); }
+  .home a:hover { text-decoration: underline; }
+
+  /* The offer */
+  .offer { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2.5rem, 6vw, 5rem);
+    align-items: center; padding: clamp(1.5rem, 5vh, 3.5rem) 0 clamp(3.5rem, 9vh, 6rem); }
+  .cover { display: block; width: 100%; max-width: 410px; height: auto; margin-left: auto;
+    border-radius: 6px 14px 14px 6px; box-shadow: 0 30px 70px #000c; }
+  h1 { font-family: var(--serif); font-size: clamp(2.1rem, 4vw, 3.25rem); line-height: 1.1; text-wrap: balance; }
+  h1 em { font-weight: 400; color: var(--gaslight); }
+  .offer p { margin-top: 1.2rem; max-width: 34em; }
+  .offer .lead { font-family: var(--type); font-size: 1.4rem; line-height: 1.3; color: var(--gaslight); }
+  .offer .price { margin-top: 2rem; }
+  .price { font-family: var(--type); font-size: 2.5rem; line-height: 1; color: var(--paper); }
+  .price small { font-size: 1.0625rem; color: var(--paper-edge); margin-left: .35em; }
+  .buy { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    margin-top: 1.4rem; min-width: 260px; min-height: 64px; padding: 14px 32px;
+    background: var(--gaslight); color: #17110b; font-family: var(--type); font-size: 1.25rem; text-decoration: none; }
+  .buy small { font-size: .9rem; }
+  span.buy { background: #0b0a09b3; color: var(--gaslight); border: 1px solid var(--gaslight); }
+  a.buy:hover { background: #f3c67c; }
+
+  /* Three copies */
+  section h2 { font-family: var(--serif); font-size: clamp(1.8rem, 3.2vw, 2.5rem); line-height: 1.15; text-wrap: balance; }
+  .copies, .game, .questions { padding: clamp(3rem, 7vw, 5rem) 0; border-top: 1px solid #8b7d6855; }
+  .copies ul { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2rem, 4vw, 3.5rem); margin-top: 2.5rem; }
+  .thing { height: 230px; display: flex; align-items: flex-end; margin-bottom: 1.4rem; }
+  .thing img { display: block; }
+  .book img { height: 230px; width: auto; border-radius: 3px 8px 8px 3px; box-shadow: 7px 6px 0 -1px #cdbf9f, 9px 9px 0 -1px #3a1d12, 0 18px 30px #000; }
+  .phone span { display: flex; align-items: center; height: 230px; width: 118px; padding: 0 6px; background: #000; border: 3px solid #6d6455; border-radius: 18px; }
+  .phone img { width: 100%; height: auto; }
+  .sheets span { display: flex; align-items: center; justify-content: center; height: 214px; width: 166px; background: #f3eee1;
+    box-shadow: 6px -6px 0 -1px #cfc6b1, 12px -12px 0 -2px #a79e8a; }
+  .sheets img { height: 150px; width: auto; filter: grayscale(1) contrast(.85) brightness(1.5); outline: 1px dashed #8b7d68; outline-offset: 9px; }
+  .copies h3 { font-family: var(--type); font-weight: 400; font-size: 1.25rem; line-height: 1.3; color: var(--gaslight); }
+  .copies .when { font-family: var(--type); color: var(--paper-edge); margin: .15rem 0 .6rem; }
+
+  /* The game */
+  .game { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(1.5rem, 6vw, 5rem); }
+  .game p + p { margin-top: 1.1rem; }
+
+  .questions dl { margin-top: 1.8rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem clamp(2rem, 6vw, 5rem); }
+  .questions dt { font-family: var(--type); color: var(--gaslight); margin-bottom: .4rem; }
+
+  .last { padding: clamp(3rem, 7vw, 5rem) 0; border-top: 1px solid #8b7d6855; text-align: center; }
+  .last h2 em { font-weight: 400; color: #d9473b; }
+  footer { padding: 0 28px 28px; color: var(--muted); font-size: .875rem; text-align: center; }
+
+  @media (max-width: 760px) {
+    .wrap { padding: 0 20px; }
+    .home { padding-top: 14px; }
+    .offer { grid-template-columns: 1fr; gap: 2rem; padding-top: .75rem; }
+    .cover { width: min(52vw, 230px); margin: 0 auto; }
+    .buy { width: 100%; }
+    .copies ul, .game, .questions dl { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div>
+<div class="wrap">
+  <p class="home"><a href="../">Oswald&rsquo;s Diary</a></p>
+  <main>
+    <section class="offer">
+      <img class="cover" src="../assets/diary-cover.jpg" width="900" height="1200" fetchpriority="high"
+           alt="The cover of the book: a worn brown leather diary stamped DIARY 1963 in gold, with the initials LHO in the corner">
+      <div>
+        <h1>Oswald&rsquo;s Diary has been found at the intersection of <em>reality and fiction.</em></h1>
+        <p class="lead">It&rsquo;s a game in book form.</p>
+        <p>It&rsquo;s made to look like a journal Lee Harvey Oswald might have kept in New Orleans in 1963. Its pages are full of puzzles, and the city is where you solve them.</p>
+        <p>Buy the printed book and you also get the digital edition and a print-it-yourself edition, the moment you pay.</p>
+        <p class="price">$12.99 <small>plus shipping</small></p>
+        <!-- To open sales: put the checkout address in data-checkout. While it is empty the button says "Coming soon". -->
+        <span class="buy" data-checkout="">Buy the book<small>Coming soon</small></span>
+      </div>
+    </section>
+
+    <section class="copies" aria-labelledby="copies-title">
+      <h2 id="copies-title">One purchase, three copies</h2>
+      <ul>
+        <li>
+          <div class="thing book"><img src="../assets/diary-cover.jpg" width="900" height="1200" alt=""></div>
+          <h3>The printed book</h3>
+          <p class="when">Shipped to you</p>
+          <p>The one to carry through the French Quarter, write in and fill with your own notes.</p>
+        </li>
+        <li>
+          <div class="thing phone"><span><img src="../assets/diary-cover.jpg" width="900" height="1200" alt=""></span></div>
+          <h3>The digital edition</h3>
+          <p class="when">Yours right away</p>
+          <p>Download it when you pay and start reading on your phone, tablet or computer.</p>
+        </li>
+        <li>
+          <div class="thing sheets"><span><img src="../assets/diary-cover.jpg" width="900" height="1200" alt=""></span></div>
+          <h3>The print-it-yourself edition</h3>
+          <p class="when">Yours right away</p>
+          <p>Print the pages at home if you can&rsquo;t wait for the mail, or want a copy you don&rsquo;t mind marking up.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="game" aria-labelledby="game-title">
+      <h2 id="game-title">You read it, then you go and look</h2>
+      <div>
+        <p>The diary has fallen into your hands with notes in red ink from a man named Jack Martin. He has walked every place Oswald wrote about, and now he needs you to do it.</p>
+        <p>Read an entry, work out where it leads, and go there. When you find the answer, text it to Jack. It&rsquo;s part walking tour, part scavenger hunt and part escape room, and you play it at your own pace.</p>
+      </div>
+    </section>
+
+    <section class="questions" aria-labelledby="q-title">
+      <h2 id="q-title">Before you buy</h2>
+      <dl>
+        <div><dt>Do I have to be in New Orleans?</dt><dd>To finish it, yes. Many of the puzzles can only be solved on the streets, at places Oswald actually walked.</dd></div>
+        <div><dt>Do I need to know the history?</dt><dd>No. You don&rsquo;t need to know a thing about 1963 to play.</dd></div>
+        <div><dt>Is this really his diary?</dt><dd>No. The places and many of the people are real, but every word in Oswald&rsquo;s hand is invented.</dd></div>
+        <div><dt>Can I buy only the digital edition?</dt><dd>No. The two downloads come with the printed book.</dd></div>
+      </dl>
+    </section>
+
+    <section class="last">
+      <h2>The truth <em>lies</em> in New Orleans.</h2>
+      <span class="buy" data-checkout="">Buy the book<small>Coming soon</small></span>
+    </section>
+  </main>
+</div>
+<footer>&copy; <span id="yr">2026</span> <a href="https://thegamebureau.com">The Game Bureau</a> &middot; A work of fiction inspired by historical events.</footer>
+<script>
+  document.getElementById("yr").textContent = new Date().getFullYear();
+  // One checkout address, set on the first button, opens both.
+  var url = document.querySelector("[data-checkout]").dataset.checkout;
+  if (/^https:\/\//.test(url)) document.querySelectorAll("[data-checkout]").forEach(function (el) {
+    var a = document.createElement("a");
+    a.className = "buy"; a.href = url; a.textContent = "Buy the book";
+    el.replaceWith(a);
+  });
+</script>
+</body>
+</html>
