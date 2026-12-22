@@ -435,7 +435,7 @@
       if (v === "112723") {
         form.classList.add("open"); msg.className = "lock-msg ok";
         msg.textContent = "Click. The diary falls open.";
-        setTimeout(function () { location.href = "diary.html"; }, 1100);
+        setTimeout(function () { location.href = "/112723/"; }, 1100);
       } else {
         msg.className = "lock-msg";
         msg.textContent = v.length < 6 ? "The combination has six digits." : "It doesn’t budge.";
