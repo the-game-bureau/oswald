@@ -168,6 +168,74 @@
   .lock.open input { border-color: #7fae6a; color: #b9e0a5; }
 </style>
 <style>
+
+  /* --- One screen, no scrolling --- */
+  html, body { height: 100%; }
+  body { min-height: 0; height: 100svh; overflow: hidden; }
+  main { padding: 0 28px; flex: 1; min-height: 0; display: flex; }
+  .hero { min-height: 0; height: 100%; padding: calc(var(--foot) + 8px) 0; row-gap: 0; }
+  :root { --foot: 34px; }
+  footer { position: fixed; left: 0; right: 0; bottom: 0; margin: 0; padding: 8px 20px 10px; font-size: .74rem; line-height: 1.5;
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.4em; }
+  .mug img { height: clamp(130px, calc(100svh - 560px), 620px); }
+  .side { max-width: 340px; }
+  .story-toggle { display: none; }
+  .top h1 { display: inline-block; text-align: left; }
+  .eyebrow { display: block; margin: 0 0 .35rem .08em; font-family: "Special Elite", "Courier New", monospace; font-weight: 400;
+    font-size: clamp(.8rem, 1.05vw, 1rem); letter-spacing: .3em; text-transform: uppercase; color: var(--gaslight); line-height: 1.2; text-shadow: 0 1px 8px #000; }
+  @media (min-width: 901px) and (max-width: 1100px) { .side .description { font-size: .9rem; line-height: 1.45; } }
+  @media (min-width: 901px) and (max-height: 820px) {
+    .top h1 { font-size: clamp(2.3rem, 4.2vw, 3.4rem); }
+    .where { margin-top: .4rem; font-size: .95rem; }
+    .mug img { height: clamp(130px, calc(100svh - 495px), 620px); }
+    .side .description { font-size: .95rem; line-height: 1.5; margin-top: .7rem; }
+    .lock-q { font-size: .95rem; }
+    .lock input, .lock .start { min-height: 48px; }
+    .lock input { font-size: 1.35rem; }
+  }
+  /* Short laptop screens: keep the photo a readable size; it may sit a little above dead center. */
+  @media (min-width: 901px) and (max-height: 700px) {
+    .hero { grid-template-rows: auto auto auto; align-content: center; padding-top: 10px; }
+    .mug img { height: clamp(150px, calc(100svh - 375px), 620px); }
+  }
+  @media (min-width: 901px) and (max-height: 640px) {
+    .side .description { font-size: .88rem; line-height: 1.42; }
+    .where { font-size: .88rem; }
+    .top { padding-bottom: .6rem; }
+    .bottom { padding-top: .6rem; }
+  }
+  @media (max-width: 900px) {
+    :root { --foot: 62px; }
+    main { padding: 0 16px; }
+    .hero { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .9rem; padding: 10px 0 calc(var(--foot) + 6px); }
+    .top h1 { font-size: clamp(2.2rem, 10vw, 3rem); }
+    .where { font-size: .9rem; line-height: 1.4; margin-top: .35rem; }
+    .mug { padding: 8px; }
+    .mug img { width: auto; height: clamp(140px, calc(100svh - 500px), 340px); }
+    .story-toggle { display: inline-block; background: none; border: 0; color: var(--gaslight); font: inherit; font-size: .8rem;
+      letter-spacing: .14em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 4px; padding: 4px; cursor: pointer; order: 3; }
+    .mug { order: 2; } .top { order: 1; align-self: center; } .bottom { order: 5; align-self: stretch; } .side { order: 4; align-self: center; }
+    .side { display: none; }
+    .hero.story-open { position: fixed; inset: 0; z-index: 20; overflow-y: auto; justify-content: flex-start; padding: 20px 18px 30px;
+      background: #0b0a09f2; height: auto; }
+    .hero.story-open > :not(.side):not(.story-toggle) { display: none; }
+    .hero.story-open .side { display: block; }
+    .hero.story-open .story-toggle { order: 9; }
+    .lock-q { font-size: .92rem; margin-top: 0; }
+    .lock-row { margin-top: .5rem; }
+    .lock input, .lock .start { min-height: 48px; }
+    .lock .start { width: auto; padding: 8px 22px; }
+    .lock-foot { margin-top: .3rem; }
+    footer { font-size: .68rem; gap: 0 1em; padding: 6px 12px 8px; }
+  }
+  @media (max-width: 900px) and (max-height: 600px) {
+    .hero { gap: .55rem; }
+    .top h1 { font-size: 2rem; }
+    .where { font-size: .8rem; }
+    .mug img { height: clamp(110px, calc(100svh - 440px), 340px); }
+    .lock-q { font-size: .84rem; }
+    .lock input, .lock .start { min-height: 44px; }
+  }
   /* --- Typewriter intro (only when JS decides to play it) --- */
   html.intro main, html.intro footer { opacity: 0; }
   html.intro-out main, html.intro-out footer { opacity: 1; transition: opacity 1.4s ease; }
@@ -205,11 +273,10 @@
 <main>
     <section class="hero" aria-labelledby="title">
       <header class="top">
-        <h1 id="title">Oswald&rsquo;s <em>Diary</em></h1>
-        <p class="where">A real-life game, played on the streets of <strong>New Orleans, Louisiana, USA</strong>.<br>
-          Part guidebook, part walking tour, part scavenger hunt. The book won&rsquo;t work anywhere else.</p>
+        <h1 id="title"><span class="eyebrow">You have found</span>Oswald&rsquo;s <em>Diary</em></h1>
       </header>
-      <div class="side left">
+      <button class="story-toggle" type="button" aria-expanded="false" aria-controls="story-l story-r">Read the story</button>
+      <div class="side left" id="story-l">
         <p class="description">On August 9, 1963, a 23-year-old man was arrested in New Orleans for disturbing the peace. Less than four months later, he would be arrested again, this time in Dallas, and charged with the assassination of President John F. Kennedy.</p>
         <p class="description kicker">That young man was Lee Harvey Oswald.</p>
       </div>
@@ -217,13 +284,15 @@
         <img src="assets/mugshot-new-orleans-1963.jpg" width="520" height="671"
              alt="Lee Harvey Oswald's New Orleans police booking photograph, August 9, 1963" fetchpriority="high">
       </figure>
-      <div class="side right">
+      <div class="side right" id="story-r">
         <p class="description">Now imagine that a diary he kept during his time in New Orleans has fallen into your hands. Within its pages are clues, unanswered questions and a phone number belonging to a man named Jack Martin.</p>
         <p class="description kicker">He needs your help.</p>
       </div>
       <div class="bottom">
+        <p class="where">A real-life game, played on the streets of <strong>New Orleans, Louisiana, USA</strong>.<br>
+          Part guidebook, part walking tour, part scavenger hunt. The book won&rsquo;t work anywhere else.</p>
         <form class="lock" id="lock" autocomplete="off" novalidate>
-          <label for="combo" class="lock-q">You&rsquo;ve found his diary. It&rsquo;s locked with a six-digit combination.</label>
+          <label for="combo" class="lock-q">His diary is locked with a six-digit combination.</label>
           <div class="lock-row">
             <input id="combo" name="combo" inputmode="numeric" pattern="[0-9 ]*" maxlength="7" placeholder="&middot; &middot; &middot; &middot; &middot; &middot;" aria-describedby="lock-msg">
             <button class="start" type="submit"><strong>Open</strong></button>
@@ -235,8 +304,9 @@
   </main>
 
   <footer>
-    <p>Stuck in the game? <a href="mailto:jack@thegamebureau.com">jack@thegamebureau.com</a><br>Orders and business: <a href="mailto:director@thegamebureau.com">director@thegamebureau.com</a></p>
-    &copy; <span id="yr">2026</span> <a href="https://thegamebureau.com">The Game Bureau</a> &middot; A work of fiction inspired by historical events.
+    <span>Stuck in the game? <a href="mailto:jack@thegamebureau.com">jack@thegamebureau.com</a></span>
+    <span>Orders and business: <a href="mailto:director@thegamebureau.com">director@thegamebureau.com</a></span>
+    <span>&copy; <span id="yr">2026</span> <a href="https://thegamebureau.com">The Game Bureau</a> &middot; A work of fiction inspired by historical events.</span>
   </footer>
 
   <script>document.getElementById("yr").textContent = new Date().getFullYear();</script>
@@ -365,6 +435,19 @@
       }, 1000);
     }
     setTimeout(flash, 12000 + Math.random() * 48000);
+  })();
+  </script>
+  <script>
+  /* Phones: the two story columns are tucked behind "Read the story". */
+  (function () {
+    var btn = document.querySelector(".story-toggle"), hero = document.querySelector(".hero");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      var open = hero.classList.toggle("story-open");
+      btn.setAttribute("aria-expanded", open);
+      btn.textContent = open ? "Back to the lock" : "Read the story";
+      if (!open) btn.scrollIntoView({ block: "center" });
+    });
   })();
   </script>
 </body>
