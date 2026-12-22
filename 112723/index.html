@@ -78,6 +78,7 @@
 
   footer { padding: 0 24px 26px; color: var(--muted); font-size: .9375rem; text-align: center; line-height: 1.6; }
   footer p { margin: 0; }
+  footer .legal { white-space: nowrap; font-size: min(1em, 3.6vw); }
   footer a { color: var(--paper-edge); text-decoration-color: rgba(169,174,159,.4); text-underline-offset: 3px; }
   footer a:hover { color: var(--gaslight); }
   .foot-name { font-family: var(--type); color: var(--ink); letter-spacing: .03em; }
@@ -114,8 +115,7 @@
 </main>
 <footer>
     <p><span class="foot-name">Oswald&rsquo;s Diary</span> is a work of fiction inspired by historical events.</p>
-    <p><a href="/contact/">Contact</a></p>
-    <p>&copy; <span id="yr">2026</span> <a href="https://thegamebureau.com">The Game Bureau</a> &middot; <a href="/attributions/">Attributions</a></p>
+    <p class="legal"><a href="/contact/">Contact</a> &middot; &copy; <span id="yr">2026</span> <a href="https://thegamebureau.com">The Game Bureau</a> &middot; <a href="/attributions/">Attributions</a></p>
 </footer>
 <script>
   document.getElementById("yr").textContent = new Date().getFullYear();
