@@ -320,7 +320,7 @@
       </div>
       <div class="bottom">
         <form class="lock" id="lock" autocomplete="off" novalidate>
-          <label for="combo" class="lock-q">His diary is locked with a six-digit combination.</label>
+          <label for="combo" class="lock-q">Locked. Six digits.</label>
           <div class="lock-row">
             <input id="combo" name="combo" inputmode="numeric" pattern="[0-9 ]*" maxlength="7" placeholder="&middot; &middot; &middot; &middot; &middot; &middot;" aria-describedby="lock-msg">
             <button class="start" type="submit"><strong>Unlock</strong></button>
@@ -446,7 +446,7 @@
       var v = input.value.replace(/\D/g, "");
       if (v === "112723") {
         form.classList.add("open"); msg.className = "lock-msg ok";
-        msg.textContent = "Click. The diary falls open.";
+        msg.textContent = "Correct.";
         input.blur();
         // The photo turns to its negative for one second, then the diary opens.
         var img = document.querySelector(".mug img");
@@ -454,7 +454,7 @@
         setTimeout(function () { location.href = "/112723/"; }, 1000);
       } else {
         msg.className = "lock-msg";
-        msg.textContent = v.length < 6 ? "The combination has six digits." : "It doesn’t budge.";
+        msg.textContent = v.length < 6 ? "Six digits required." : "Incorrect.";
         form.classList.remove("shake"); void form.offsetWidth; form.classList.add("shake");
         // The whole screen flashes red (a softer, steady tint for reduced motion).
         var red = document.createElement("div"); red.className = "wrong-flash"; red.setAttribute("aria-hidden", "true");
