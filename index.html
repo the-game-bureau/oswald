@@ -90,10 +90,13 @@
   .nowrap { white-space: nowrap; }
   .top { grid-area: top; align-self: end; text-align: center; padding-bottom: clamp(1rem, 3vh, 1.8rem); }
   .top h1 { font-size: clamp(2.8rem, 6vw, 5.2rem); line-height: .98; white-space: nowrap; }
+  .where { margin-top: .8rem; font-family: Georgia, serif; font-size: clamp(.98rem, 1.25vw, 1.1rem); line-height: 1.5;
+    color: var(--paper); text-shadow: 0 1px 8px #000; }
+  .where strong { color: var(--gaslight); font-weight: 400; }
   .top .tagline { margin-top: .6rem; color: var(--gaslight); }
   .mug { grid-area: mug; justify-self: center; margin: 0; background: #d9d0bb;
     padding: 12px; box-shadow: 0 24px 65px #000b; }
-  .mug img.negative { filter: invert(100%); }
+  .mug img.negative { filter: invert(100%); transform: rotate(-1.5deg); }
   .mug img { display: block; height: clamp(300px, calc(100svh - 500px), 620px); width: auto; }
   .side { align-self: center; max-width: 330px; }
   .side.left { grid-area: left; justify-self: end; text-align: right; }
@@ -168,18 +171,23 @@
   /* --- Typewriter intro (only when JS decides to play it) --- */
   html.intro main, html.intro footer { opacity: 0; }
   html.intro-out main, html.intro-out footer { opacity: 1; transition: opacity 1.4s ease; }
-  .intro-screen { position: fixed; inset: 0; z-index: 50; background: #050403;
-    display: flex; align-items: center; justify-content: center; padding: 24px;
-    transition: opacity 1.2s ease; cursor: pointer; }
+  .intro-screen { position: fixed; inset: 0; z-index: 50; background: #050403; overflow: hidden;
+    display: flex; align-items: center; transition: opacity 1.2s ease; cursor: pointer; }
   .intro-screen.gone { opacity: 0; pointer-events: none; }
-  .intro-line { font-family: "Special Elite", "Courier New", monospace; color: var(--paper);
-    font-size: clamp(1.4rem, 3.6vw, 2.6rem); letter-spacing: .02em; text-align: center; }
-  .intro-line em { font-style: italic; color: #d9473b; }
-  .intro-ghost { color: transparent !important; }
-  .intro-caret { display: inline-block; width: 0; position: relative; }
-  .intro-caret::after { content: ""; position: absolute; left: .05em; top: .05em; height: 1.05em; width: .09em;
-    background: var(--gaslight); animation: intro-blink .9s steps(1) infinite; }
-  @keyframes intro-blink { 50% { opacity: 0; } }
+  /* The carriage: a strip of paper that moves left one letter-width per keystroke,
+     so the typing point stays fixed in the middle of the screen. */
+  .intro-carriage { position: absolute; left: 50%; top: 50%; will-change: transform; }
+  .intro-carriage.return { transition: transform .55s cubic-bezier(.3,.7,.2,1); }
+  .intro-paper { display: inline-block; margin-top: -1.3em; padding: .75em 1.4em .7em;
+    background: linear-gradient(#efe6cf, #e4d8bb); box-shadow: 0 14px 40px #000c, inset 0 0 30px #b9a77d55; }
+  .intro-line { font-family: "Special Elite", "Courier New", monospace; color: #1b1713; white-space: nowrap;
+    font-size: clamp(1rem, 4.4vw, 2.6rem); line-height: 1.2; }
+  .intro-line em { font-style: normal; color: #a3241c; }
+  .intro-line .k { display: inline-block; white-space: pre; visibility: hidden; }
+  .intro-line .k.hit { visibility: visible; animation: strike .09s ease-out; }
+  @keyframes strike { from { transform: var(--j) scale(1.18); filter: blur(.6px); opacity: .5; } to { transform: var(--j); } }
+  .intro-screen.jolt .intro-paper { animation: jolt .09s; }
+  @keyframes jolt { 50% { transform: translateY(1.5px); } }
 </style>
 <script>
   /* Decide before first paint, so the page never flashes before the intro. */
@@ -198,8 +206,9 @@
 <main>
     <section class="hero" aria-labelledby="title">
       <header class="top">
-        <p class="dateline">A New Orleans Walking Adventure <span class="nowrap yr"><span class="sep">&middot; </span>1963</span></p>
         <h1 id="title">Oswald&rsquo;s <em>Diary</em></h1>
+        <p class="where">A real-life game, played on the streets of <strong>New Orleans, Louisiana, USA</strong>.<br>
+          Part guidebook, part walking tour, part scavenger hunt. The book won&rsquo;t work anywhere else.</p>
       </header>
       <div class="side left">
         <p class="description">On August 9, 1963, a 23-year-old man was arrested in New Orleans for disturbing the peace. Less than four months later, he would be arrested again, this time in Dallas, and charged with the assassination of President John F. Kennedy.</p>
@@ -234,52 +243,82 @@
 
   <script>document.getElementById("yr").textContent = new Date().getFullYear();</script>
   <script>
-  /* Typewriter intro: one line typed alone in the middle of a dark screen,
-     then the screen fades away and the page fades in. Click or any key skips. */
+  /* Typewriter intro: on a dark screen, one line is struck letter by letter onto a
+     strip of paper, which moves left like a typewriter carriage. Then the carriage
+     returns, the screen fades away and the page fades in. Click or any key skips. */
   (function () {
     var root = document.documentElement;
     if (!root.classList.contains("intro")) return;
     var screen = document.createElement("div");
     screen.className = "intro-screen";
-    screen.setAttribute("role", "presentation");
-    screen.innerHTML = '<p class="intro-line" aria-hidden="true">The truth <em>lies</em> in New Orleans.</p>';
+    screen.setAttribute("aria-hidden", "true");
+    screen.innerHTML = '<div class="intro-carriage"><div class="intro-paper"><p class="intro-line">The truth <em>lies</em> in New Orleans.</p></div></div>';
     document.body.appendChild(screen);
+    var carriage = screen.querySelector(".intro-carriage"), line = screen.querySelector(".intro-line");
 
-    // Lay the whole line out invisibly, then reveal it a character at a time.
-    var chars = [];
+    // One span per character, each with its own slight misalignment and ink weight.
+    var keys = [];
     (function walk(node) {
       Array.prototype.slice.call(node.childNodes).forEach(function (n) {
         if (n.nodeType === 3) {
           var frag = document.createDocumentFragment();
           n.nodeValue.split("").forEach(function (c) {
-            var sp = document.createElement("span");
-            sp.textContent = c; sp.className = "intro-ghost";
-            frag.appendChild(sp); chars.push(sp);
+            var k = document.createElement("span");
+            k.className = "k"; k.textContent = c;
+            var dy = (Math.random() - .5) * .07, rot = (Math.random() - .5) * 2.4;
+            k.style.setProperty("--j", "translateY(" + dy.toFixed(3) + "em) rotate(" + rot.toFixed(2) + "deg)");
+            k.style.transform = "var(--j)";
+            k.style.opacity = (0.72 + Math.random() * 0.28).toFixed(2);
+            frag.appendChild(k); keys.push(k);
           });
           n.parentNode.replaceChild(frag, n);
         } else if (n.nodeType === 1) walk(n);
       });
-    })(screen.firstChild);
-    var caret = document.createElement("span"); caret.className = "intro-caret";
-    chars[0].before(caret);
+    })(line);
 
+    // Where each letter ends, measured from the left edge of the paper
+    // (measured once the typewriter font has loaded, so widths are right).
+    var ends = [], width = 0;
+    function measure() {
+      var p0 = paper.getBoundingClientRect().left;
+      ends = keys.map(function (k) { return k.getBoundingClientRect().right - p0; });
+      width = paper.getBoundingClientRect().width;
+      moveTo(keys[0].getBoundingClientRect().left - p0);
+    }
+    var paper = screen.querySelector(".intro-paper");
+    function moveTo(x) { carriage.style.transform = "translateX(" + (-x) + "px)"; }
+    measure();
     var timer, done = false, i = 0;
     function finish() {
       if (done) return; done = true; clearTimeout(timer);
-      chars.forEach(function (c) { c.className = ""; });
+      keys.forEach(function (k) { k.classList.add("hit"); });
       root.classList.add("intro-out");
       screen.classList.add("gone");
       setTimeout(function () { screen.remove(); root.classList.remove("intro", "intro-out"); }, 1500);
     }
-    function tick() {
-      if (i >= chars.length) { timer = setTimeout(finish, 1400); return; }
-      var c = chars[i++]; c.className = ""; c.after(caret);
-      var d = 70 + Math.random() * 70;
-      if (c.textContent === " ") d += 60;
-      if (c.textContent === ".") d += 200;
-      timer = setTimeout(tick, d);
+    function strike() {
+      if (i >= keys.length) {
+        // Carriage return: the finished line slides back to center, holds, then the page appears.
+        timer = setTimeout(function () {
+          carriage.classList.add("return"); moveTo(width / 2);
+          timer = setTimeout(finish, 1300);
+        }, 450);
+        return;
+      }
+      var k = keys[i++];
+      k.classList.add("hit");
+      moveTo(ends[i - 1]);
+      if (k.textContent !== " ") { screen.classList.remove("jolt"); void screen.offsetWidth; screen.classList.add("jolt"); }
+      var d = 70 + Math.random() * 90;
+      if (k.textContent === " ") d += 60 + Math.random() * 90;
+      if (i === 9 || i === 14) d += 260;     // a beat before and after "lies"
+      if (k.textContent === ".") d += 200;
+      timer = setTimeout(strike, d);
     }
-    timer = setTimeout(tick, 700);
+    var fontsReady = document.fonts && document.fonts.load ? document.fonts.load('1em "Special Elite"') : Promise.resolve();
+    Promise.race([fontsReady, new Promise(function (r) { setTimeout(r, 1500); })]).then(function () {
+      if (done) return; measure(); timer = setTimeout(strike, 500);
+    });
     screen.addEventListener("click", finish);
     document.addEventListener("keydown", finish, { once: true });
   })();
