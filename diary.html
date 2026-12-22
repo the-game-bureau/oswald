@@ -10,25 +10,29 @@
 <meta property="og:description" content="One purchase, three copies: the printed book, the digital edition and a print-it-yourself edition.">
 <meta property="og:image" content="https://oswaldsdiary.com/assets/diary-cover.jpg">
 <meta property="og:url" content="https://oswaldsdiary.com/diary.html">
-<meta name="theme-color" content="#0b0a09">
+<meta name="theme-color" content="#0a0908">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Playfair+Display:ital,wght@0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
 <style>
   :root {
-    --night: #0b0a09;
-    --gaslight: #e8b25a;
-    --paper: #e6dcc3;
-    --paper-edge: #c9b98f;
-    --muted: #b5a58c;
+    /* Shared with the home page */
+    --night: #0a0908;
+    --gaslight: #e6ad55;
+    --gaslight-hi: #f3c57f;
+    --paper: #eee5d1;
+    --paper-edge: #c4b79d;
+    --muted: #9a8d76;
+    --blood: #cf4433;
     --serif: "Playfair Display", Georgia, serif;
+    --body: "Source Serif 4", "Source Serif Pro", Georgia, serif;
     --type: "Special Elite", "Courier New", monospace;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: var(--night); color: var(--paper); font-family: Georgia, serif; font-size: 1.0625rem; line-height: 1.6; }
+  body { background: var(--night); color: var(--paper); font-family: var(--body); font-optical-sizing: auto; font-size: 1.0625rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
   a { color: inherit; }
   :focus-visible { outline: 2px solid var(--gaslight); outline-offset: 4px; }
 
@@ -60,7 +64,7 @@
     background: var(--gaslight); color: #17110b; font-family: var(--type); font-size: 1.25rem; text-decoration: none; }
   .buy small { font-size: .9rem; }
   span.buy { background: #0b0a09b3; color: var(--gaslight); border: 1px solid var(--gaslight); }
-  a.buy:hover { background: #f3c67c; }
+  a.buy:hover { background: var(--gaslight-hi); }
 
   /* Three copies */
   section h2 { font-family: var(--serif); font-size: clamp(1.8rem, 3.2vw, 2.5rem); line-height: 1.15; text-wrap: balance; }
@@ -91,8 +95,10 @@
   .questions dt { font-family: var(--type); color: var(--gaslight); margin-bottom: .4rem; }
 
   .last { padding: clamp(3rem, 7vw, 5rem) 0; border-top: 1px solid #8b7d6855; text-align: center; }
-  .last h2 em { font-weight: 400; color: #d9473b; }
-  footer { padding: 0 28px 28px; color: var(--muted); font-size: .875rem; text-align: center; }
+  .last h2 em { font-weight: 400; color: var(--blood); }
+  footer { padding: 0 28px 28px; color: var(--muted); font-size: .85rem; text-align: center; }
+  footer a { color: var(--paper-edge); text-decoration-color: rgba(196,183,157,.4); text-underline-offset: 3px; }
+  footer a:hover { color: var(--gaslight); }
 
   footer p { margin-bottom: .9rem; line-height: 1.9; }
 
@@ -104,7 +110,7 @@
     .buy { width: 100%; }
     .copies ul, .game, .game .steps, .questions dl { grid-template-columns: 1fr; }
   }
-  .foot-name { font-family: "Special Elite", monospace; color: var(--gaslight, #d8b46a); letter-spacing: .06em; }
+  .foot-name { font-family: var(--type); color: var(--gaslight); letter-spacing: .03em; }
   footer .fp:nth-child(4), footer .fp:nth-child(5) { white-space: nowrap; }
 </style>
 </head>
