@@ -102,6 +102,7 @@
   .side.left { grid-area: left; justify-self: end; text-align: right; }
   .side.right { grid-area: right; justify-self: start; text-align: left; }
   .side .description:first-child { margin-top: 0; }
+  .side.left .description { margin-left: auto; }
   .side .kicker { color: var(--gaslight); font-family: "Special Elite", monospace; letter-spacing: .06em; }
   .bottom { grid-area: bottom; align-self: start; text-align: center; padding-top: clamp(.8rem, 2.4vh, 1.4rem); max-width: 800px; justify-self: center; }
   .bottom .description { margin-top: .7rem; }
@@ -306,7 +307,7 @@
              alt="Lee Harvey Oswald's New Orleans police booking photograph, August 9, 1963" fetchpriority="high">
       </figure>
       <div class="side right" id="story-r">
-        <p class="description">Now imagine that a diary he kept during his time in New Orleans has fallen into your hands. Within its pages are clues, unanswered questions and a phone number belonging to a man named Jack Martin.</p>
+        <p class="description">Now imagine that a diary he kept during his time in New Orleans has fallen into your hands. Within its worn pages are clues, coded messages, unanswered questions and the scribbled case notes of private investigator Jack Martin.</p>
         <p class="description kicker">Take the diary to New Orleans.<br>Jack needs your help.</p>
       </div>
       <div class="bottom">
@@ -446,6 +447,32 @@
         input.select();
       }
     });
+  })();
+  </script>
+  <script>
+  /* Keep the two story paragraphs beside the photo the same number of lines:
+     whichever runs shorter is narrowed just enough to wrap onto as many lines. */
+  (function () {
+    var L = document.querySelector("#story-l .description"), Rt = document.querySelector("#story-r .description");
+    if (!L || !Rt) return;
+    function lines(p) { return Math.round(p.getBoundingClientRect().height / parseFloat(getComputedStyle(p).lineHeight)); }
+    function even() {
+      L.style.maxWidth = Rt.style.maxWidth = "";
+      if (!L.offsetParent || !Rt.offsetParent || window.innerWidth <= 900) return;
+      var nl = lines(L), nr = lines(Rt);
+      if (nl === nr) return;
+      var p = nl < nr ? L : Rt, want = Math.max(nl, nr), hi = p.getBoundingClientRect().width, lo = hi * 0.6;
+      p.style.maxWidth = lo + "px";
+      if (lines(p) < want) { p.style.maxWidth = ""; return; }
+      for (var i = 0; i < 14; i++) {
+        var mid = (lo + hi) / 2; p.style.maxWidth = mid + "px";
+        if (lines(p) >= want) lo = mid; else hi = mid;
+      }
+      p.style.maxWidth = Math.floor(lo) + "px";
+    }
+    even();
+    window.addEventListener("resize", even);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(even);
   })();
   </script>
   <script>
