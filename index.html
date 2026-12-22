@@ -242,6 +242,11 @@
   html.intro-out main, html.intro-out footer { opacity: 1; transition: opacity 1.4s ease; }
   .intro-screen { position: fixed; inset: 0; z-index: 50; background: #050403; overflow: hidden;
     display: flex; align-items: center; transition: opacity 1.2s ease; cursor: pointer; }
+  /* Failsafe: if the intro never finishes, the page shows anyway. */
+  html.intro main, html.intro footer { animation: intro-failsafe 1s 16s forwards; }
+  .intro-screen { animation: intro-failsafe-out 1s 16s forwards; text-decoration: none; }
+  @keyframes intro-failsafe { to { opacity: 1; } }
+  @keyframes intro-failsafe-out { to { opacity: 0; visibility: hidden; } }
   .intro-screen.gone { opacity: 0; pointer-events: none; }
   /* The carriage: a strip of paper that moves left one letter-width per keystroke,
      so the typing point stays fixed in the middle of the screen. */
@@ -318,9 +323,12 @@
   (function () {
     var root = document.documentElement;
     if (!root.classList.contains("intro")) return;
-    var screen = document.createElement("div");
+    // The whole screen is a real link to the home page, so a click always gets the
+    // visitor through, even if the animation stalls.
+    var screen = document.createElement("a");
     screen.className = "intro-screen";
-    screen.setAttribute("aria-hidden", "true");
+    screen.href = "/?nointro";
+    screen.setAttribute("aria-label", "The truth lies in New Orleans. Enter the site");
     screen.innerHTML = '<div class="intro-carriage"><div class="intro-paper"><p class="intro-line">The truth <em>lies</em> in New Orleans.</p></div></div>';
     document.body.appendChild(screen);
     var carriage = screen.querySelector(".intro-carriage"), line = screen.querySelector(".intro-line");
@@ -370,7 +378,7 @@
         // Carriage return: the finished line slides back to center, holds, then the page appears.
         timer = setTimeout(function () {
           carriage.classList.add("return"); moveTo(width / 2);
-          timer = setTimeout(finish, 1300);
+          timer = setTimeout(finish, 2300);
         }, 450);
         return;
       }
@@ -388,7 +396,9 @@
     Promise.race([fontsReady, new Promise(function (r) { setTimeout(r, 1500); })]).then(function () {
       if (done) return; measure(); timer = setTimeout(strike, 500);
     });
-    screen.addEventListener("click", finish);
+    screen.addEventListener("click", function (e) {
+      try { finish(); e.preventDefault(); } catch (err) { /* let the link do its job */ }
+    });
     document.addEventListener("keydown", finish, { once: true });
   })();
   </script>
