@@ -256,6 +256,12 @@
   .intro-line { font-family: "Special Elite", "Courier New", monospace; color: #e6dcc3; white-space: nowrap; text-shadow: 0 0 1px #e6dcc366;
     font-size: clamp(1rem, 4.4vw, 2.6rem); line-height: 1.2; }
   .intro-line em { font-style: normal; color: #d9473b; }
+  .intro-screen.stacked .intro-carriage { left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center; }
+  .intro-screen.stacked .intro-paper { display: block; margin-top: 0; }
+  .intro-screen.stacked .intro-line { white-space: normal; font-size: clamp(1.7rem, 10vw, 3rem); line-height: 1.3; }
+  .intro-screen.stacked .ln { display: block; }
+  .intro-screen.stacked .ln.feed { animation: feed .22s ease-out; }
+  @keyframes feed { from { transform: translateY(.25em); } to { transform: none; } }
   .intro-line .k { display: inline-block; white-space: pre; visibility: hidden; }
   .intro-line .k.hit { visibility: visible; animation: strike .09s ease-out; }
   @keyframes strike { from { transform: var(--j) scale(1.18); filter: blur(.6px); opacity: .5; } to { transform: var(--j); } }
@@ -295,8 +301,7 @@
         <p class="description kicker">Jack needs your help.</p>
       </div>
       <div class="bottom">
-        <p class="where">Oswald&rsquo;s Diary is a real-life game in book form, played on the streets of <strong>New Orleans, Louisiana, USA</strong>.<br>
-          Part guidebook, part walking tour, part scavenger hunt. The book won&rsquo;t work anywhere else.</p>
+        <p class="where">Oswald&rsquo;s Diary is a real-life game in book form: part guidebook, part walking tour, part scavenger hunt, played on the streets of <strong>New Orleans, Louisiana, USA</strong>. The game won&rsquo;t play anywhere else on planet Earth.</p>
         <form class="lock" id="lock" autocomplete="off" novalidate>
           <label for="combo" class="lock-q">His diary is locked with a six-digit combination.</label>
           <div class="lock-row">
@@ -329,7 +334,13 @@
     screen.className = "intro-screen";
     screen.href = "/?nointro";
     screen.setAttribute("aria-label", "The truth lies in New Orleans. Enter the site");
-    screen.innerHTML = '<div class="intro-carriage"><div class="intro-paper"><p class="intro-line">The truth <em>lies</em> in New Orleans.</p></div></div>';
+    // On phones the line is set in three large stacked lines, typed in place with a
+    // carriage return between them, instead of one small line on a moving carriage.
+    var stacked = window.matchMedia("(max-width: 700px)").matches;
+    if (stacked) screen.classList.add("stacked");
+    screen.innerHTML = '<div class="intro-carriage"><div class="intro-paper"><p class="intro-line">' +
+      (stacked ? '<span class="ln">The truth</span><span class="ln"><em>lies</em></span><span class="ln">in New Orleans.</span>'
+               : 'The truth <em>lies</em> in New Orleans.') + '</p></div></div>';
     document.body.appendChild(screen);
     var carriage = screen.querySelector(".intro-carriage"), line = screen.querySelector(".intro-line");
 
@@ -363,7 +374,7 @@
       moveTo(keys[0].getBoundingClientRect().left - p0);
     }
     var paper = screen.querySelector(".intro-paper");
-    function moveTo(x) { carriage.style.transform = "translateX(" + (-x) + "px)"; }
+    function moveTo(x) { if (!stacked) carriage.style.transform = "translateX(" + (-x) + "px)"; }
     measure();
     var timer, done = false, i = 0;
     function finish() {
@@ -388,7 +399,14 @@
       if (k.textContent !== " ") { screen.classList.remove("jolt"); void screen.offsetWidth; screen.classList.add("jolt"); }
       var d = 70 + Math.random() * 90;
       if (k.textContent === " ") d += 60 + Math.random() * 90;
-      if (i === 9 || i === 14) d += 260;     // a beat before and after "lies"
+      if (stacked) {
+        var ln = k.closest(".ln");
+        if (i < keys.length && keys[i].closest(".ln") !== ln) {
+          d += 480;                          // carriage return to the next line
+          var next = ln.nextElementSibling;
+          if (next) setTimeout(function () { next.classList.add("feed"); }, d - 120);
+        }
+      } else if (i === 9 || i === 14) d += 260;     // a beat before and after "lies"
       if (k.textContent === ".") d += 200;
       timer = setTimeout(strike, d);
     }
