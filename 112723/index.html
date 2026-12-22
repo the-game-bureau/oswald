@@ -104,9 +104,8 @@
 <p class="home"><a href="/">Oswald&rsquo;s <span>Diary</span></a></p>
 <main>
   <section class="notice" aria-labelledby="title">
-    <p class="tag">Combination accepted.</p>
-    <h1 id="title">Unlocked. Not ready.</h1>
-    <p class="what">The diary is not yet released. Leave an email address. One notice will be sent when <em>Oswald&rsquo;s Diary</em> is ready.</p>
+    <h1 id="title">You unlocked the diary.</h1>
+    <p class="what">The book isn&rsquo;t out yet. Leave your email and we&rsquo;ll tell you when it is.</p>
     <!-- data-endpoint: the signup Worker (tools/signup-worker/worker.js). -->
     <form id="signup" data-endpoint="https://oswald-signup.kevinmkolb.workers.dev/signup" novalidate>
       <label for="email" class="sr-only">Email address</label>
@@ -131,13 +130,13 @@
       e.preventDefault();
       var v = email.value.trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { say("Address not valid.", "bad"); email.focus(); return; }
-      if (form.company.value) { say("Received. One notice on release.", "ok"); return; }
+      if (form.company.value) { say("Got it. We’ll email you.", "ok"); return; }
       var url = form.dataset.endpoint;
       if (!url) { say("Not received. Signups not open.", "bad"); return; }
       btn.disabled = true;
       fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: v, company: form.company.value }) })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) {
-          if (r.ok) { say("Received. One notice on release.", "ok"); }
+          if (r.ok) { say("Got it. We’ll email you.", "ok"); }
           else say(r.status == 400 ? "Address not valid." : r.status == 429 ? "Too many tries. Wait an hour." : "Not received. Try again.", "bad"); }); })
         .catch(function () { say("Not received. Try again.", "bad"); })
         .then(function () { btn.disabled = false; });
