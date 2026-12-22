@@ -233,7 +233,9 @@
     .top { order: 1; align-self: center; padding-bottom: 0; }
     .top h1 { font-size: clamp(2.3rem, 11vw, 3.2rem); }
     .side { order: 2; display: block; max-width: 34rem; margin: 2.2rem auto 0; }
-    .side.right { order: 3; margin-top: 2rem; }
+    .side.right { order: 3; margin-top: 0; }
+    /* A short centered line between the two stories */
+    .side.right::before { content: ""; display: block; width: 4.5rem; height: 1px; margin: 2.4rem auto; background: var(--gaslight); opacity: .55; }
     .side, .side.left, .side.right { text-align: left; }
     .side.left .description { margin-left: 0; }
     .side .kicker::before, .side.left .kicker::before { left: 0; right: auto; }
