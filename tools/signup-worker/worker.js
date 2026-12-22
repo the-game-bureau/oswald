@@ -91,9 +91,9 @@ async function signup(env, req) {
     if (!r.ok && r.status !== 409) await note(env, 'contact ' + r.status + ': ' + (await r.text()).slice(0, 300));
   } catch (e) { await note(env, 'contact: ' + String(e.message || e).slice(0, 300)); }
   try {
-    await sendMail(env, email, "Oswald's Diary: address received",
-      "Address received.\n\nOne notice will be sent when Oswald's Diary is released. Nothing else.\n\nhttps://oswaldsdiary.com\n\nQuestions: missioncontrol@thegamebureau.com",
-      "<p>Address received.</p><p>One notice will be sent when <em>Oswald&rsquo;s Diary</em> is released. Nothing else.</p><p><a href=\"https://oswaldsdiary.com\">oswaldsdiary.com</a></p><p>Questions: missioncontrol@thegamebureau.com</p>");
+    await sendMail(env, email, "You're on the list: Oswald's Diary",
+      "You're on the list\n\nThanks for signing up. We'll email you once, when Oswald's Diary is out.\n\nhttps://oswaldsdiary.com\n\nQuestions: missioncontrol@thegamebureau.com",
+      "<h1 style=\"font-size:22px;margin:0 0 12px\">You&rsquo;re on the list</h1><p>Thanks for signing up. We&rsquo;ll email you once, when <em>Oswald&rsquo;s Diary</em> is out.</p><p><a href=\"https://oswaldsdiary.com\">oswaldsdiary.com</a></p><p>Questions: missioncontrol@thegamebureau.com</p>");
   } catch (e) { await note(env, 'confirmation: ' + String(e.message || e).slice(0, 300)); }
   try {
     await sendMail(env, env.NOTIFY_TO || 'missioncontrol@thegamebureau.com', "Oswald's Diary signup: " + email,
