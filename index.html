@@ -301,7 +301,7 @@
         </div>
       </figure>
       <div class="side right" id="story-r">
-        <p class="description">Now imagine that a diary he kept during his time in New Orleans has fallen into your hands. Within its worn pages are clues, coded messages, unanswered questions and the scribbled case notes of private investigator Jack&nbsp;Martin.</p>
+        <p class="description">Now imagine that a diary Oswald kept has fallen into your hands. Within its worn pages are clues, coded messages, unanswered questions and the scribbled case notes of a private investigator named Jack&nbsp;Martin.</p>
         <p class="description kicker">Take the diary to New Orleans.<br>Jack needs your help.</p>
       </div>
       <div class="bottom">
@@ -461,16 +461,19 @@
     function even() {
       L.style.maxWidth = Rt.style.maxWidth = "";
       if (!L.offsetParent || !Rt.offsetParent || window.innerWidth <= 900) return;
-      var nl = lines(L), nr = lines(Rt);
-      if (nl === nr) return;
-      var p = nl < nr ? L : Rt, want = Math.max(nl, nr), hi = p.getBoundingClientRect().width, lo = hi * 0.6;
-      p.style.maxWidth = lo + "px";
-      if (lines(p) < want) { p.style.maxWidth = ""; return; }
-      for (var i = 0; i < 14; i++) {
-        var mid = (lo + hi) / 2; p.style.maxWidth = mid + "px";
-        if (lines(p) >= want) lo = mid; else hi = mid;
+      /* Narrowing one side can reflow the other, so check again a few times. */
+      for (var pass = 0; pass < 4; pass++) {
+        var nl = lines(L), nr = lines(Rt);
+        if (nl === nr) return;
+        var p = nl < nr ? L : Rt, want = Math.max(nl, nr), hi = p.getBoundingClientRect().width, lo = hi * 0.6, keep = p.style.maxWidth;
+        p.style.maxWidth = lo + "px";
+        if (lines(p) < want) { p.style.maxWidth = keep; return; }
+        for (var i = 0; i < 14; i++) {
+          var mid = (lo + hi) / 2; p.style.maxWidth = mid + "px";
+          if (lines(p) >= want) lo = mid; else hi = mid;
+        }
+        p.style.maxWidth = Math.floor(lo) + "px";
       }
-      p.style.maxWidth = Math.floor(lo) + "px";
     }
     even();
     window.addEventListener("resize", even);
