@@ -52,8 +52,8 @@
     display: flex; flex-direction: column; align-items: center; text-align: center;
   }
   .dateline {
-    letter-spacing: .45em; text-transform: uppercase; font-size: .8rem;
-    color: var(--gaslight); opacity: .85; margin-bottom: 1.4rem;
+    letter-spacing: .3em; text-transform: uppercase; font-size: clamp(.8rem, 1.1vw, 1rem);
+    color: var(--gaslight); margin-bottom: 1.2rem; text-shadow: 0 1px 8px #000;
   }
   h1 {
     font-family: "Playfair Display", Georgia, serif; font-weight: 700;
@@ -84,6 +84,7 @@
     column-gap: clamp(1.75rem, 4vw, 3.5rem);
     padding: 24px 0;
   }
+  .nowrap { white-space: nowrap; }
   .top { grid-area: top; align-self: end; text-align: center; padding-bottom: clamp(1rem, 3vh, 1.8rem); }
   .top h1 { font-size: clamp(2.8rem, 6vw, 5.2rem); line-height: .98; white-space: nowrap; }
   .top .tagline { margin-top: .6rem; color: var(--gaslight); }
@@ -133,7 +134,9 @@
     .mug img { width: min(72vw, 340px); height: auto; }
     .side, .side.left, .side.right { justify-self: center; text-align: center; max-width: 520px; }
     .bottom { padding-top: 0; }
-    .dateline { letter-spacing: .24em; margin-bottom: .9rem; }
+    .dateline { letter-spacing: .16em; margin-bottom: .9rem; }
+    .dateline .yr { display: block; margin-top: .3rem; }
+    .dateline .sep { display: none; }
     .steps { grid-template-columns: 1fr; gap: 1.5rem; }
     .start { width: 100%; max-width: 320px; }
   }
@@ -144,7 +147,7 @@
 <main>
     <section class="hero" aria-labelledby="title">
       <header class="top">
-        <p class="dateline">New Orleans &middot; 1963</p>
+        <p class="dateline">A New Orleans Walking Adventure <span class="nowrap yr"><span class="sep">&middot; </span>1963</span></p>
         <h1 id="title">Oswald&rsquo;s <em>Diary</em></h1>
         <p class="tagline">Follow the diary. Unravel the conspiracy.</p>
       </header>
