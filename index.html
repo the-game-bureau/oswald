@@ -348,7 +348,7 @@
         <form class="lock" id="lock" autocomplete="off" novalidate>
           <label for="combo" class="sr-only">Six-digit combination</label>
           <div class="lock-row">
-            <input id="combo" name="combo" inputmode="numeric" pattern="[0-9]*" placeholder="The truth is in the negative." aria-describedby="lock-msg">
+            <input id="combo" name="combo" inputmode="numeric" placeholder="The truth is in the negative." aria-describedby="lock-msg">
             <button class="start" type="submit"><strong>Unlock Diary</strong></button>
           </div>
           <p class="sr-only" id="lock-msg" aria-live="polite"></p>
@@ -468,15 +468,22 @@
   (function () {
     var form = document.getElementById("lock"), input = document.getElementById("combo"),
         msg = document.getElementById("lock-msg"), clue = input.placeholder;
-    // Digits only, six at most. Spaces and anything else drop out first, so "112 723" pasted in still counts.
+    // Anything can be typed, but the box holds six characters, or seven when one is a space ("112 723").
     input.addEventListener("input", function () {
-      var d = input.value.replace(/\D/g, "").slice(0, 6);
-      if (input.value !== d) input.value = d;
+      var max = input.value.indexOf(" ") >= 0 ? 7 : 6;
+      if (input.value.length > max) input.value = input.value.slice(0, max);
       if (!form.classList.contains("open")) { input.placeholder = clue; input.classList.remove("bad"); msg.textContent = ""; }
     });
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var v = input.value.replace(/\D/g, "");
+      var raw = input.value.trim(), v = raw.replace(/ /g, "");
+      if (/[^0-9 ]/.test(raw)) {
+        // Letters or other marks: not a real guess, so no flashes, just the note.
+        msg.textContent = "Numbers only."; input.value = ""; input.placeholder = "Numbers only."; input.classList.add("bad");
+        form.classList.remove("shake"); void form.offsetWidth; form.classList.add("shake");
+        input.focus();
+        return;
+      }
       if (v === "112723") {
         form.classList.add("open");
         msg.textContent = "Correct.";
