@@ -10,7 +10,7 @@
 <meta name="description" content="Explore New Orleans through a fictional diary, real history and clues hidden in plain sight. A self-guided walking adventure from The Game Bureau.">
 <meta property="og:title" content="Oswald's Diary">
 <meta property="og:description" content="Follow the diary. Unravel the conspiracy. New Orleans, 1963.">
-<meta name="theme-color" content="#0c0d0e">
+<meta name="theme-color" content="#060a07">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Playfair+Display:ital,wght@0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
@@ -20,16 +20,16 @@
      Special Elite (the typewriter) for Jack's lines, labels and the lock.
      Four colors: night, paper, gaslight amber, and one blood red for "lies". */
   :root {
-    --night: #0c0d0e;
-    --night-2: #141617;
-    --paper: #f1f1ee;
-    --paper-dim: #c6c9cb;
-    --muted: #a4a8ab;
-    --gaslight: #c9cdd0;
-    --gaslight-hi: #e6e8ea;
-    --blood: #e0452f;
-    --ink: #8db9e8;   /* ballpoint blue: the highlight color */
-    --rule: rgba(201,205,208,.45);
+    --night: #060a07;
+    --night-2: #0d130e;
+    --paper: #cfd2c6;
+    --paper-dim: #a9ae9f;
+    --muted: #8d9384;
+    --gaslight: #a3aa92;
+    --gaslight-hi: #c4cab3;
+    --blood: #d13a28;
+    --ink: #8c9b6e;   /* swamp lamp green: the highlight color */
+    --rule: rgba(140,155,110,.45);
     --display: "Playfair Display", Georgia, serif;
     --serif: "Source Serif 4", "Source Serif Pro", Georgia, serif;
     --type: "Special Elite", "Courier New", monospace;
@@ -50,12 +50,12 @@
   .sky {
     position: fixed; inset: 0; z-index: 0; pointer-events: none;
     background:
-      radial-gradient(ellipse 26% 38% at 22% 50%, rgba(12,13,14,.5), rgba(12,13,14,0) 100%),
-      radial-gradient(ellipse 26% 38% at 78% 50%, rgba(12,13,14,.62), rgba(12,13,14,0) 100%),
-      radial-gradient(ellipse 70% 60% at 50% 46%, rgba(12,13,14,.1), rgba(12,13,14,.42) 75%),
-      linear-gradient(180deg, rgba(12,13,14,.5), rgba(12,13,14,.32) 45%, rgba(12,13,14,.72) 88%, rgba(12,13,14,.9)),
+      radial-gradient(ellipse 26% 38% at 22% 50%, rgba(6,10,7,.5), rgba(6,10,7,0) 100%),
+      radial-gradient(ellipse 26% 38% at 78% 50%, rgba(6,10,7,.62), rgba(6,10,7,0) 100%),
+      radial-gradient(ellipse 70% 60% at 50% 46%, rgba(6,10,7,.1), rgba(6,10,7,.42) 75%),
+      linear-gradient(180deg, rgba(6,10,7,.5), rgba(6,10,7,.32) 45%, rgba(6,10,7,.72) 88%, rgba(6,10,7,.9)),
       url("assets/pirates-alley-night.jpg") center 78% / cover no-repeat;
-    filter: saturate(.85);
+    filter: grayscale(.75) sepia(.45) hue-rotate(40deg) brightness(.8);
   }
 
   /* --- Layout: the arrest photo sits dead center, everything else around it --- */
@@ -96,7 +96,7 @@
   .mug-photo.negative { transform: rotate(-3deg); }
   .mug-photo.negative img { filter: invert(100%); }
   .pupil { display: none; position: absolute; width: 1.8%; aspect-ratio: 1; border-radius: 50%;
-    background: var(--blood); transform: translate(-50%, -50%); box-shadow: 0 0 3px 1px rgba(224,69,47,.55); }
+    background: var(--blood); transform: translate(-50%, -50%); box-shadow: 0 0 3px 1px rgba(209,58,40,.55); }
   .pupil.l { left: 41.8%; top: 27.6%; }
   .pupil.r { left: 60.6%; top: 26.8%; }
   .mug-photo.negative .pupil { display: block; }
@@ -131,10 +131,10 @@
 
   /* The lock sits in its own panel, directly under the photo */
   .lock { display: inline-block; margin: 0 auto; padding: 12px 24px 4px;
-    background: rgba(12,13,14,.74); border: 1px solid rgba(201,205,208,.32); border-radius: 3px;
+    background: rgba(6,10,7,.74); border: 1px solid rgba(140,155,110,.32); border-radius: 3px;
     box-shadow: 0 18px 40px rgba(0,0,0,.45); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
   .bottom .where { margin-top: clamp(.7rem, 1.8vh, 1rem); }
-  .wrong-flash { position: fixed; inset: 0; z-index: 60; pointer-events: none; background: #e0452f;
+  .wrong-flash { position: fixed; inset: 0; z-index: 60; pointer-events: none; background: #d13a28;
     animation: wrong-flash .6s ease-out forwards; }
   @keyframes wrong-flash { 0% { opacity: .55; } 100% { opacity: 0; } }
   @media (prefers-reduced-motion: reduce) {
@@ -147,23 +147,23 @@
   .lock-row { display: flex; justify-content: center; align-items: stretch; gap: 10px; margin-top: .65rem; }
   .lock input {
     width: 10.5ch; min-height: 54px; padding: 0 14px;
-    background: rgba(12,13,14,.82); color: var(--gaslight);
-    border: 1px solid rgba(201,205,208,.7); border-radius: 2px;
+    background: rgba(6,10,7,.82); color: var(--gaslight);
+    border: 1px solid rgba(140,155,110,.7); border-radius: 2px;
     font-family: var(--type); font-size: 1.6rem; letter-spacing: .26em; text-align: center;
     box-shadow: inset 0 2px 10px rgba(0,0,0,.6);
   }
   .lock input::placeholder { color: var(--muted); letter-spacing: .12em; }
-  .lock input:focus { outline: none; border-color: var(--gaslight); box-shadow: inset 0 2px 10px rgba(0,0,0,.6), 0 0 0 3px rgba(201,205,208,.28); }
+  .lock input:focus { outline: none; border-color: var(--gaslight); box-shadow: inset 0 2px 10px rgba(0,0,0,.6), 0 0 0 3px rgba(140,155,110,.28); }
   .start {
     display: inline-flex; align-items: center; justify-content: center;
     min-height: 54px; padding: 10px 28px; cursor: pointer;
-    background: var(--paper); color: #0c0d0e; border: 1px solid var(--paper); border-radius: 2px;
+    background: var(--ink); color: #060a07; border: 1px solid var(--ink); border-radius: 2px;
     font-family: var(--type); font-size: 1.125rem; letter-spacing: .2em; text-transform: uppercase;
     box-shadow: 0 8px 24px rgba(0,0,0,.45);
     transition: background .15s ease, transform .1s ease;
   }
   .start strong { font-weight: 400; }
-  .start:hover { background: #ffffff; }
+  .start:hover { background: #a1ae86; border-color: #a1ae86; }
   .start:active { transform: translateY(1px); }
   .start:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
   .lock-foot { min-height: 1.4em; margin-top: .3rem; font-family: var(--type); font-size: 1.0625rem; color: var(--paper); }
@@ -177,7 +177,7 @@
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 4; margin: 0; padding: 8px 24px 11px;
     font-family: var(--serif); font-size: .875rem; line-height: 1.55; color: var(--muted); text-align: center;
   }
-  footer a { color: var(--paper-dim); text-decoration-color: rgba(198,201,203,.4); text-underline-offset: 3px; }
+  footer a { color: var(--paper-dim); text-decoration-color: rgba(169,174,159,.4); text-underline-offset: 3px; }
   footer a:hover { color: var(--gaslight); text-decoration-color: currentColor; }
   footer .fp:nth-child(4), footer .fp:nth-child(5) { white-space: nowrap; }
   .foot-name { font-family: var(--type); color: var(--ink); letter-spacing: .03em; }
@@ -242,7 +242,7 @@
   /* --- Typewriter intro (only when JS decides to play it) --- */
   html.intro main, html.intro footer { opacity: 0; }
   html.intro-out main, html.intro-out footer { opacity: 1; transition: opacity 1.4s ease; }
-  .intro-screen { position: fixed; inset: 0; z-index: 50; background: #060708; overflow: hidden;
+  .intro-screen { position: fixed; inset: 0; z-index: 50; background: #040705; overflow: hidden;
     display: flex; align-items: center; transition: opacity 1.2s ease; cursor: pointer; }
   /* Failsafe: if the intro never finishes, the page shows anyway. */
   html.intro main, html.intro footer { animation: intro-failsafe 1s 16s forwards; }
@@ -255,7 +255,7 @@
   .intro-carriage { position: absolute; left: 50%; top: 50%; will-change: transform; }
   .intro-carriage.return { transition: transform .55s cubic-bezier(.3,.7,.2,1); }
   .intro-paper { display: inline-block; margin-top: -.6em; }
-  .intro-line { font-family: var(--type); color: var(--paper); white-space: nowrap; text-shadow: 0 0 1px #f1f1ee66;
+  .intro-line { font-family: var(--type); color: var(--paper); white-space: nowrap; text-shadow: 0 0 1px #cfd2c666;
     font-size: clamp(1rem, 4.4vw, 2.6rem); line-height: 1.2; }
   .intro-line em { font-style: normal; color: var(--blood); }
   .intro-screen.stacked .intro-carriage { left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center; }
