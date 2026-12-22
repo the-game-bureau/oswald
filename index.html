@@ -10,7 +10,7 @@
 <meta name="description" content="Explore New Orleans through a fictional diary, real history and clues hidden in plain sight. A self-guided walking adventure from The Game Bureau.">
 <meta property="og:title" content="Oswald's Diary">
 <meta property="og:description" content="Follow the diary. Unravel the conspiracy. New Orleans, 1963.">
-<meta name="theme-color" content="#0a0908">
+<meta name="theme-color" content="#0c0d0e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Playfair+Display:ital,wght@0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
@@ -20,22 +20,22 @@
      Special Elite (the typewriter) for Jack's lines, labels and the lock.
      Four colors: night, paper, gaslight amber, and one blood red for "lies". */
   :root {
-    --night: #0a0908;
-    --night-2: #14100c;
-    --paper: #eee5d1;
-    --paper-dim: #c4b79d;
-    --muted: #9a8d76;
-    --gaslight: #e6ad55;
-    --gaslight-hi: #f3c57f;
-    --blood: #cf4433;
-    --rule: rgba(230,173,85,.45);
+    --night: #0c0d0e;
+    --night-2: #141617;
+    --paper: #f1f1ee;
+    --paper-dim: #c6c9cb;
+    --muted: #a4a8ab;
+    --gaslight: #c9cdd0;
+    --gaslight-hi: #e6e8ea;
+    --blood: #e0452f;
+    --rule: rgba(201,205,208,.45);
     --display: "Playfair Display", Georgia, serif;
     --serif: "Source Serif 4", "Source Serif Pro", Georgia, serif;
     --type: "Special Elite", "Courier New", monospace;
     --foot: 34px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { -webkit-text-size-adjust: 100%; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   body {
     min-height: 100svh; background: var(--night); color: var(--paper);
     font-family: var(--serif); font-optical-sizing: auto;
@@ -49,14 +49,16 @@
   .sky {
     position: fixed; inset: 0; z-index: 0; pointer-events: none;
     background:
-      radial-gradient(ellipse 70% 60% at 50% 46%, rgba(10,9,8,.1), rgba(10,9,8,.42) 75%),
-      linear-gradient(180deg, rgba(10,9,8,.5), rgba(10,9,8,.32) 45%, rgba(10,9,8,.72) 88%, rgba(10,9,8,.9)),
+      radial-gradient(ellipse 26% 38% at 22% 50%, rgba(12,13,14,.5), rgba(12,13,14,0) 100%),
+      radial-gradient(ellipse 26% 38% at 78% 50%, rgba(12,13,14,.62), rgba(12,13,14,0) 100%),
+      radial-gradient(ellipse 70% 60% at 50% 46%, rgba(12,13,14,.1), rgba(12,13,14,.42) 75%),
+      linear-gradient(180deg, rgba(12,13,14,.5), rgba(12,13,14,.32) 45%, rgba(12,13,14,.72) 88%, rgba(12,13,14,.9)),
       url("assets/pirates-alley-night.jpg") center 78% / cover no-repeat;
     filter: saturate(.85);
   }
 
   /* --- Layout: the arrest photo sits dead center, everything else around it --- */
-  main { position: relative; z-index: 4; width: 100%; max-width: 1320px; padding: 0 32px; flex: 1; display: flex; }
+  main { position: relative; z-index: 4; width: 100%; max-width: 1480px; padding: 0 32px; flex: 1; display: flex; }
   .hero {
     width: 100%; min-height: 100svh;
     display: grid;
@@ -86,78 +88,86 @@
   /* The photograph: a police print, slim border */
   .mug {
     grid-area: mug; justify-self: center; margin: 0;
-    background: #d7ccb1; padding: 9px;
+    background: #dcdcd8; padding: 9px;
     box-shadow: 0 0 0 1px rgba(0,0,0,.5), 0 28px 70px rgba(0,0,0,.8), 0 6px 18px rgba(0,0,0,.5);
   }
   .mug img { display: block; width: auto; height: clamp(130px, calc(100svh - 630px), 620px); filter: contrast(1.04); }
-  .mug img.negative { filter: invert(100%); transform: rotate(-3deg); }
+  /* The negative flash: the print inverts and tilts, and his pupils show the red of "lies". */
+  .mug-photo { position: relative; }
+  .mug-photo.negative { transform: rotate(-3deg); }
+  .mug-photo.negative img { filter: invert(100%); }
+  .pupil { display: none; position: absolute; width: 1.8%; aspect-ratio: 1; border-radius: 50%;
+    background: var(--blood); transform: translate(-50%, -50%); box-shadow: 0 0 3px 1px rgba(224,69,47,.55); }
+  .pupil.l { left: 41.8%; top: 27.6%; }
+  .pupil.r { left: 60.6%; top: 26.8%; }
+  .mug-photo.negative .pupil { display: block; }
 
   /* The two stories */
-  .side { align-self: center; max-width: 430px; }
+  .side { align-self: center; max-width: 540px; }
   .side.left { grid-area: left; justify-self: end; text-align: right; }
   .side.right { grid-area: right; justify-self: start; text-align: left; }
   .side.left .description { margin-left: auto; }
   .description {
     font-family: var(--serif); font-weight: 400; color: var(--paper);
-    font-size: clamp(1.12rem, 1.38vw, 1.42rem); line-height: 1.55;
+    font-size: clamp(1.125rem, .875rem + .5vw, 1.375rem); line-height: 1.55;
     text-shadow: 0 1px 12px rgba(0,0,0,.85);
     hanging-punctuation: first; text-wrap: pretty;
   }
   .side .kicker {
     position: relative; margin-top: 1.15rem; padding-top: 1.05rem;
-    font-family: var(--type); font-size: .94em; line-height: 1.45; letter-spacing: .03em; color: var(--gaslight);
+    font-family: var(--type); line-height: 1.45; letter-spacing: .02em; color: var(--gaslight);
   }
   .side .kicker::before { content: ""; position: absolute; top: 0; width: 2.75rem; height: 1px; background: var(--rule); }
   .side.left .kicker::before { right: 0; }
   .side.right .kicker::before { left: 0; }
 
   /* Under the photo: what it is, then the lock */
-  .bottom { grid-area: bottom; align-self: start; justify-self: center; text-align: center; max-width: 760px;
+  .bottom { grid-area: bottom; align-self: start; justify-self: center; text-align: center; max-width: 880px;
     padding-top: clamp(.9rem, 2.6vh, 1.5rem); }
   .where {
-    font-family: var(--serif); font-size: clamp(.95rem, 1.1vw, 1.06rem); line-height: 1.55;
-    color: var(--paper-dim); text-shadow: 0 1px 10px rgba(0,0,0,.9); text-wrap: balance;
+    font-family: var(--serif); font-size: 1.125rem; line-height: 1.55;
+    color: var(--paper); text-shadow: 0 1px 10px rgba(0,0,0,.9); text-wrap: balance;
   }
   .where strong { color: var(--gaslight); font-weight: 600; }
 
   /* The lock sits in its own panel, directly under the photo */
   .lock { display: inline-block; margin: 0 auto; padding: 12px 24px 4px;
-    background: rgba(10,9,8,.74); border: 1px solid rgba(230,173,85,.32); border-radius: 3px;
+    background: rgba(12,13,14,.74); border: 1px solid rgba(201,205,208,.32); border-radius: 3px;
     box-shadow: 0 18px 40px rgba(0,0,0,.45); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
   .bottom .where { margin-top: clamp(.7rem, 1.8vh, 1rem); }
-  .wrong-flash { position: fixed; inset: 0; z-index: 60; pointer-events: none; background: #c0281b;
+  .wrong-flash { position: fixed; inset: 0; z-index: 60; pointer-events: none; background: #e0452f;
     animation: wrong-flash .6s ease-out forwards; }
   @keyframes wrong-flash { 0% { opacity: .55; } 100% { opacity: 0; } }
   @media (prefers-reduced-motion: reduce) {
     .wrong-flash { animation: none; opacity: .14; }
     .lock.shake .lock-row { animation: none; }
-    .mug img.negative { transform: none; }
+    .mug-photo.negative { transform: none; }
   }
-  .lock-q { display: block; font-family: var(--type); font-size: clamp(.9rem, 1vw, 1rem); letter-spacing: .04em;
+  .lock-q { display: block; font-family: var(--type); font-size: 1.125rem; letter-spacing: .03em;
     color: var(--paper); text-shadow: 0 1px 10px #000; text-wrap: balance; }
   .lock-row { display: flex; justify-content: center; align-items: stretch; gap: 10px; margin-top: .65rem; }
   .lock input {
     width: 10.5ch; min-height: 54px; padding: 0 14px;
-    background: rgba(10,9,8,.82); color: var(--gaslight);
-    border: 1px solid rgba(230,173,85,.7); border-radius: 2px;
-    font-family: var(--type); font-size: 1.55rem; letter-spacing: .26em; text-align: center;
+    background: rgba(12,13,14,.82); color: var(--gaslight);
+    border: 1px solid rgba(201,205,208,.7); border-radius: 2px;
+    font-family: var(--type); font-size: 1.6rem; letter-spacing: .26em; text-align: center;
     box-shadow: inset 0 2px 10px rgba(0,0,0,.6);
   }
   .lock input::placeholder { color: var(--muted); letter-spacing: .12em; }
-  .lock input:focus { outline: none; border-color: var(--gaslight); box-shadow: inset 0 2px 10px rgba(0,0,0,.6), 0 0 0 3px rgba(230,173,85,.28); }
+  .lock input:focus { outline: none; border-color: var(--gaslight); box-shadow: inset 0 2px 10px rgba(0,0,0,.6), 0 0 0 3px rgba(201,205,208,.28); }
   .start {
     display: inline-flex; align-items: center; justify-content: center;
     min-height: 54px; padding: 10px 28px; cursor: pointer;
-    background: var(--gaslight); color: #16100a; border: 1px solid var(--gaslight); border-radius: 2px;
-    font-family: var(--type); font-size: 1.12rem; letter-spacing: .2em; text-transform: uppercase;
+    background: var(--paper); color: #0c0d0e; border: 1px solid var(--paper); border-radius: 2px;
+    font-family: var(--type); font-size: 1.125rem; letter-spacing: .2em; text-transform: uppercase;
     box-shadow: 0 8px 24px rgba(0,0,0,.45);
     transition: background .15s ease, transform .1s ease;
   }
   .start strong { font-weight: 400; }
-  .start:hover { background: var(--gaslight-hi); }
+  .start:hover { background: #ffffff; }
   .start:active { transform: translateY(1px); }
   .start:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
-  .lock-foot { min-height: 1.4em; margin-top: .3rem; font-family: var(--type); font-size: .92rem; color: var(--paper-dim); }
+  .lock-foot { min-height: 1.4em; margin-top: .3rem; font-family: var(--type); font-size: 1.0625rem; color: var(--paper); }
   .lock-msg.ok { color: var(--gaslight); }
   .lock.shake .lock-row { animation: shake .4s; }
   @keyframes shake { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
@@ -166,9 +176,9 @@
   /* Footer: quiet, one run of text */
   footer {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 4; margin: 0; padding: 8px 24px 11px;
-    font-family: var(--serif); font-size: .78rem; line-height: 1.55; color: var(--muted); text-align: center;
+    font-family: var(--serif); font-size: .875rem; line-height: 1.55; color: var(--muted); text-align: center;
   }
-  footer a { color: var(--paper-dim); text-decoration-color: rgba(196,183,157,.4); text-underline-offset: 3px; }
+  footer a { color: var(--paper-dim); text-decoration-color: rgba(198,201,203,.4); text-underline-offset: 3px; }
   footer a:hover { color: var(--gaslight); text-decoration-color: currentColor; }
   footer .fp:nth-child(4), footer .fp:nth-child(5) { white-space: nowrap; }
   .foot-name { font-family: var(--type); color: var(--gaslight); letter-spacing: .03em; }
@@ -183,17 +193,12 @@
   html.tall .lock-row > * { max-width: 100%; }
 
   /* --- Screen sizes --- */
-  @media (min-width: 901px) and (max-width: 1100px) { .description { font-size: 1.04rem; line-height: 1.5; } }
   @media (min-width: 901px) and (max-height: 820px) {
     .top h1 { font-size: clamp(2.3rem, 4.2vw, 3.4rem); }
     .eyebrow { margin-bottom: .4rem; }
-    .where { font-size: .95rem; }
-    .mug img { height: clamp(130px, calc(100svh - 535px), 620px); }
-    .side .description { font-size: 1.12rem; line-height: 1.5; }
+    .mug img { height: clamp(130px, calc(100svh - 585px), 620px); }
     .side .kicker { margin-top: .85rem; padding-top: .8rem; }
-    .lock-q { font-size: .92rem; }
     .lock input, .start { min-height: 48px; }
-    .lock input { font-size: 1.35rem; }
   }
   /* Short laptop screens: keep the photo a readable size; it may sit a little above dead center. */
   @media (min-width: 901px) and (max-height: 700px) {
@@ -201,8 +206,6 @@
     .mug img { height: clamp(150px, calc(100svh - 430px), 620px); }
   }
   @media (min-width: 901px) and (max-height: 640px) {
-    .side .description { font-size: 1.02rem; line-height: 1.42; }
-    .where { font-size: .88rem; }
     .top { padding-bottom: .6rem; }
     .bottom { padding-top: .6rem; }
   }
@@ -223,24 +226,24 @@
     .side, .side.left, .side.right { text-align: left; }
     .side.left .description { margin-left: 0; }
     .side .kicker::before, .side.left .kicker::before { left: 0; right: auto; }
-    .description { font-size: 1.14rem; line-height: 1.6; text-wrap: wrap; }
+    .description { font-size: 1.1875rem; line-height: 1.6; text-wrap: wrap; }
     .mug { order: 4; align-self: center; margin-top: 2.6rem; padding: 8px; }
     .mug img { width: min(76vw, 340px); height: auto; }
     .bottom { order: 5; align-self: stretch; padding-top: 1.2rem; }
     .lock { display: block; max-width: 26rem; padding: 14px 16px 4px; }
-    .lock-q { font-size: 1rem; }
+    .lock-q { font-size: 1.125rem; }
     .lock-row { margin-top: .6rem; }
     .lock input { flex: 1 1 auto; min-width: 0; }
     .lock input, .start { min-height: 50px; }
     .start { padding: 8px 22px; }
-    .bottom .where { margin-top: 1.4rem; font-size: 1rem; line-height: 1.55; }
-    footer { position: static; font-size: .74rem; padding: 0 22px 26px; line-height: 1.55; }
+    .bottom .where { margin-top: 1.4rem; font-size: 1.125rem; line-height: 1.6; }
+    footer { position: static; font-size: .875rem; padding: 0 22px 26px; line-height: 1.6; }
   }
 
   /* --- Typewriter intro (only when JS decides to play it) --- */
   html.intro main, html.intro footer { opacity: 0; }
   html.intro-out main, html.intro-out footer { opacity: 1; transition: opacity 1.4s ease; }
-  .intro-screen { position: fixed; inset: 0; z-index: 50; background: #050403; overflow: hidden;
+  .intro-screen { position: fixed; inset: 0; z-index: 50; background: #060708; overflow: hidden;
     display: flex; align-items: center; transition: opacity 1.2s ease; cursor: pointer; }
   /* Failsafe: if the intro never finishes, the page shows anyway. */
   html.intro main, html.intro footer { animation: intro-failsafe 1s 16s forwards; }
@@ -253,7 +256,7 @@
   .intro-carriage { position: absolute; left: 50%; top: 50%; will-change: transform; }
   .intro-carriage.return { transition: transform .55s cubic-bezier(.3,.7,.2,1); }
   .intro-paper { display: inline-block; margin-top: -.6em; }
-  .intro-line { font-family: var(--type); color: var(--paper); white-space: nowrap; text-shadow: 0 0 1px #e6dcc366;
+  .intro-line { font-family: var(--type); color: var(--paper); white-space: nowrap; text-shadow: 0 0 1px #f1f1ee66;
     font-size: clamp(1rem, 4.4vw, 2.6rem); line-height: 1.2; }
   .intro-line em { font-style: normal; color: var(--blood); }
   .intro-screen.stacked .intro-carriage { left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center; }
@@ -292,8 +295,11 @@
         <p class="description kicker">That young man was New Orleans native Lee&nbsp;Oswald.</p>
       </div>
       <figure class="mug">
-        <img src="assets/mugshot-new-orleans-1963.jpg" width="520" height="671"
+        <div class="mug-photo">
+          <img src="assets/mugshot-new-orleans-1963.jpg" width="520" height="671"
              alt="Lee Harvey Oswald's New Orleans police booking photograph, August 9, 1963" fetchpriority="high">
+          <span class="pupil l" aria-hidden="true"></span><span class="pupil r" aria-hidden="true"></span>
+        </div>
       </figure>
       <div class="side right" id="story-r">
         <p class="description">Now imagine that a diary he kept during his time in New Orleans has fallen into your hands. Within its worn pages are clues, coded messages, unanswered questions and the scribbled case notes of private investigator Jack&nbsp;Martin.</p>
@@ -430,7 +436,7 @@
         msg.textContent = "Correct.";
         input.blur();
         // The photo turns to its negative for one second, then the diary opens.
-        var img = document.querySelector(".mug img");
+        var img = document.querySelector(".mug-photo");
         if (img) img.classList.add("negative");
         setTimeout(function () { location.href = "/112723/"; }, 1000);
       } else {
@@ -476,13 +482,13 @@
   /* Fallback: when the page can't fit one screen (very short window, enlarged text),
      the footer stops floating over the content and drops to the end, and the page scrolls. */
   (function () {
-    var root = document.documentElement, foot = document.querySelector("footer"), lock = document.getElementById("lock");
+    var root = document.documentElement, foot = document.querySelector("footer"), bottom = document.querySelector(".bottom");
     function check() {
       root.classList.remove("tall");
       // On phones the footer wraps to several lines: reserve exactly its height.
       if (window.innerWidth <= 900) return;   // phones scroll by design
       var over = root.scrollHeight > window.innerHeight + 1 ||
-                 (lock && foot && lock.getBoundingClientRect().bottom > foot.getBoundingClientRect().top);
+                 (bottom && foot && bottom.getBoundingClientRect().bottom > foot.getBoundingClientRect().top + 2);
       if (over) root.classList.add("tall");
     }
     check();
@@ -493,7 +499,7 @@
   <script>
   /* Every 12 to 60 seconds, the mugshot flips to its negative for one second. */
   (function () {
-    var img = document.querySelector(".mug img");
+    var img = document.querySelector(".mug-photo");
     if (!img) return;
     // No flashing for visitors who ask their device for reduced motion.
     if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
