@@ -104,6 +104,7 @@
     .buy { width: 100%; }
     .copies ul, .game, .game .steps, .questions dl { grid-template-columns: 1fr; }
   }
+  .foot-name { font-family: "Special Elite", monospace; color: var(--gaslight, #d8b46a); letter-spacing: .06em; }
 </style>
 </head>
 <body>
@@ -182,8 +183,8 @@
     </section>
   </main>
 </div>
-<footer><p>Stuck in the game? <a href="mailto:jack@thegamebureau.com">jack@thegamebureau.com</a><br>Orders and business: <a href="mailto:director@thegamebureau.com">director@thegamebureau.com</a></p>
-    &copy; <span id="yr">2026</span> <a href="https://thegamebureau.com">The Game Bureau</a> &middot; A work of fiction inspired by historical events.</footer>
+<footer><p>Stuck in the game? Write to Jack: <a href="mailto:jack@thegamebureau.com">jack@thegamebureau.com</a><br>Anything else? Ask the Director: <a href="mailto:director@thegamebureau.com">director@thegamebureau.com</a></p>
+    <span class="foot-name">Oswald&rsquo;s Diary</span> &middot; &copy; <span id="yr">2026</span> <a href="https://thegamebureau.com">The Game Bureau</a> &middot; A work of fiction inspired by historical events.</footer>
 <script>
   document.getElementById("yr").textContent = new Date().getFullYear();
   // One checkout address, set on the first button, opens both.
