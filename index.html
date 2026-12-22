@@ -78,9 +78,9 @@
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     grid-template-rows: 1fr auto 1fr;
     grid-template-areas:
-      ".    top   ."
+      "top  top   top"
       "left mug   right"
-      ".    bottom .";
+      "bottom bottom bottom";
     column-gap: clamp(1.75rem, 4vw, 3.5rem);
     padding: 24px 0;
   }
@@ -89,14 +89,17 @@
   .top .tagline { margin-top: .6rem; color: var(--gaslight); }
   .mug { grid-area: mug; justify-self: center; margin: 0; background: #d9d0bb;
     padding: 12px; box-shadow: 0 24px 65px #000b; }
-  .mug img { display: block; height: min(52svh, 620px); width: auto; }
+  .mug img { display: block; height: clamp(300px, calc(100svh - 450px), 620px); width: auto; }
   .side { align-self: center; max-width: 330px; }
   .side.left { grid-area: left; justify-self: end; text-align: right; }
   .side.right { grid-area: right; justify-self: start; text-align: left; }
   .side .description:first-child { margin-top: 0; }
   .side .kicker { color: var(--gaslight); font-family: "Special Elite", monospace; letter-spacing: .06em; }
-  .bottom { grid-area: bottom; align-self: start; text-align: center; padding-top: clamp(1rem, 3vh, 1.8rem); max-width: 520px; justify-self: center; }
-  .bottom .description { margin-top: 0; }
+  .bottom { grid-area: bottom; align-self: start; text-align: center; padding-top: clamp(.8rem, 2.4vh, 1.4rem); max-width: 800px; justify-self: center; }
+  .bottom .description { margin-top: .7rem; }
+  .truth { font-family: "Playfair Display", Georgia, serif; font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+    line-height: 1.15; color: var(--paper); text-shadow: 0 2px 10px #000; }
+  .truth em { font-style: italic; color: #d9473b; }
   .description { margin-top: 1.1rem; font-family: Georgia, serif; font-size: clamp(1rem, 1.35vw, 1.15rem); line-height: 1.6; color: var(--paper); text-shadow: 0 1px 8px #000; }
   .start { display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
     gap: 7px; margin-top: 1.2rem; min-width: 210px; min-height: 64px; padding: 12px 32px;
@@ -116,8 +119,10 @@
   @media (min-width: 901px) and (max-height: 820px) {
     .dateline { margin-bottom: .5rem; }
     .top h1 { font-size: clamp(2.6rem, 4.6vw, 3.8rem); }
-    .mug img { height: max(300px, calc(100svh - 380px)); }
+    .mug img { height: max(300px, calc(100svh - 430px)); }
     .start { min-height: 56px; margin-top: .9rem; }
+    .truth { font-size: 1.5rem; }
+    .bottom .description { margin-top: .4rem; }
   }
   @media (max-width: 900px) {
     main { padding: 0 20px 3rem; }
@@ -156,6 +161,7 @@
         <p class="description kicker">He needs your help.</p>
       </div>
       <div class="bottom">
+        <p class="truth">The truth <em>lies</em> in New Orleans.</p>
         <p class="description">Part walking tour. Part scavenger hunt. Part escape room. The streets of New Orleans are your game board.</p>
         <button class="start" type="button" disabled><strong>Start</strong><small>Coming soon</small></button>
       </div>
