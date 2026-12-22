@@ -123,8 +123,9 @@
   .side.right .kicker::before { left: 0; }
 
   /* Under the photo: what it is, then the lock */
-  .bottom { grid-area: bottom; align-self: start; justify-self: center; text-align: center; max-width: 880px;
-    padding-top: clamp(.9rem, 2.6vh, 1.5rem); }
+  /* One rhythm under the photo: photo, gap, lock panel, gap, text. The lock's message sits in the lower gap. */
+  .bottom { --gap: 2.25rem; grid-area: bottom; align-self: start; justify-self: center; text-align: center; max-width: 880px;
+    padding-top: var(--gap); }
   .where {
     font-family: var(--serif); font-size: 1.125rem; line-height: 1.55;
     color: var(--paper); text-shadow: 0 1px 10px rgba(0,0,0,.9); text-wrap: balance;
@@ -132,10 +133,10 @@
   .where strong { color: var(--ink); font-weight: 600; }
 
   /* The lock sits in its own panel, directly under the photo */
-  .lock { display: inline-block; margin: 0 auto; padding: 16px 20px 4px;
+  .lock { position: relative; display: inline-block; margin: 0 auto; padding: 18px;
     background: rgba(6,10,7,.74); border: 1px solid rgba(143,165,150,.32); border-radius: 3px;
     box-shadow: 0 18px 40px rgba(0,0,0,.45); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
-  .bottom .where { margin-top: clamp(.7rem, 1.8vh, 1rem); }
+  .bottom .where { margin-top: var(--gap); }
   .wrong-flash { position: fixed; inset: 0; z-index: 60; pointer-events: none; background: #d13a28;
     animation: wrong-flash .6s ease-out forwards; }
   @keyframes wrong-flash { 0% { opacity: .55; } 100% { opacity: 0; } }
@@ -156,6 +157,9 @@
     box-shadow: inset 0 2px 10px rgba(0,0,0,.6);
   }
   .lock input::placeholder { color: var(--gaslight); opacity: 1; letter-spacing: .3em; }
+  /* Letter spacing trails the last character: pad the left by the same amount so the code sits centered. */
+  .lock input { padding-left: calc(14px + .26em); }
+  .lock input:placeholder-shown { padding-left: calc(14px + .3em); padding-top: .4em; }
   .lock input:focus { outline: none; border-color: var(--gaslight); box-shadow: inset 0 2px 10px rgba(0,0,0,.6), 0 0 0 3px rgba(143,165,150,.28); }
   .start {
     display: inline-flex; align-items: center; justify-content: center;
@@ -169,7 +173,8 @@
   .start:hover { background: #9a4722; border-color: #b05a30; }
   .start:active { transform: translateY(1px); }
   .start:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
-  .lock-foot { min-height: 1.4em; margin-top: .3rem; font-family: var(--type); font-size: 1.0625rem; color: var(--paper); }
+  .lock-foot { position: absolute; left: 0; right: 0; top: calc(100% + .3rem); font-family: var(--type); font-size: 1.0625rem; line-height: 1.4;
+    color: var(--paper); text-shadow: 0 1px 8px #000; pointer-events: none; }
   .lock-msg.ok { color: var(--gaslight); }
   .lock.shake .lock-row { animation: shake .4s; }
   @keyframes shake { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
@@ -209,7 +214,7 @@
   }
   @media (min-width: 901px) and (max-height: 640px) {
     .top { padding-bottom: .6rem; }
-    .bottom { padding-top: .6rem; }
+    .bottom { --gap: 1.9rem; }
   }
   /* Phones: the combination box and the button stack, each full width. */
   @media (max-width: 440px) { .lock-row { flex-wrap: wrap; } .lock input, .start { flex: 1 1 100%; } }
@@ -233,13 +238,14 @@
     .description { font-size: 1.1875rem; line-height: 1.6; text-wrap: wrap; }
     .mug { order: 4; align-self: center; margin-top: 2.6rem; padding: 0; }
     .mug img { width: min(76vw, 340px); height: auto; }
-    .bottom { order: 5; align-self: stretch; padding-top: 1.2rem; }
-    .lock { display: block; max-width: 26rem; padding: 16px 16px 4px; }
-    .lock input { flex: 1 1 auto; min-width: 0; padding: 0 6px; letter-spacing: .14em; }
+    .bottom { order: 5; align-self: stretch; }
+    .lock { display: block; max-width: 26rem; padding: 16px; }
+    .lock input { flex: 1 1 auto; min-width: 0; padding: 0 6px 0 calc(6px + .14em); letter-spacing: .14em; }
+    .lock input:placeholder-shown { padding-left: calc(6px + .18em); padding-top: .4em; }
     .lock input::placeholder { letter-spacing: .18em; }
     .lock input, .start { min-height: 50px; }
     .start { padding: 8px 16px; letter-spacing: .1em; white-space: nowrap; }
-    .bottom .where { margin-top: 1.4rem; font-size: 1.125rem; line-height: 1.6; }
+    .bottom .where { font-size: 1.125rem; line-height: 1.6; }
     footer { position: static; font-size: .875rem; padding: 0 22px 26px; line-height: 1.6; }
   }
 
