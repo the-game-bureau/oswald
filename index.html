@@ -89,7 +89,7 @@
     background: #d7ccb1; padding: 9px;
     box-shadow: 0 0 0 1px rgba(0,0,0,.5), 0 28px 70px rgba(0,0,0,.8), 0 6px 18px rgba(0,0,0,.5);
   }
-  .mug img { display: block; width: auto; height: clamp(130px, calc(100svh - 595px), 620px); filter: contrast(1.04); }
+  .mug img { display: block; width: auto; height: clamp(130px, calc(100svh - 630px), 620px); filter: contrast(1.04); }
   .mug img.negative { filter: invert(100%); transform: rotate(-3deg); }
 
   /* The two stories */
@@ -120,7 +120,19 @@
   }
   .where strong { color: var(--gaslight); font-weight: 600; }
 
-  .lock { margin-top: clamp(.8rem, 2vh, 1.15rem); }
+  /* The lock sits in its own panel, directly under the photo */
+  .lock { display: inline-block; margin: 0 auto; padding: 12px 24px 4px;
+    background: rgba(10,9,8,.74); border: 1px solid rgba(230,173,85,.32); border-radius: 3px;
+    box-shadow: 0 18px 40px rgba(0,0,0,.45); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+  .bottom .where { margin-top: clamp(.7rem, 1.8vh, 1rem); }
+  .wrong-flash { position: fixed; inset: 0; z-index: 60; pointer-events: none; background: #c0281b;
+    animation: wrong-flash .6s ease-out forwards; }
+  @keyframes wrong-flash { 0% { opacity: .55; } 100% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .wrong-flash { animation: none; opacity: .14; }
+    .lock.shake .lock-row { animation: none; }
+    .mug img.negative { transform: none; }
+  }
   .lock-q { display: block; font-family: var(--type); font-size: clamp(.9rem, 1vw, 1rem); letter-spacing: .04em;
     color: var(--paper); text-shadow: 0 1px 10px #000; text-wrap: balance; }
   .lock-row { display: flex; justify-content: center; align-items: stretch; gap: 10px; margin-top: .65rem; }
@@ -145,7 +157,7 @@
   .start:hover { background: var(--gaslight-hi); }
   .start:active { transform: translateY(1px); }
   .start:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
-  .lock-foot { min-height: 1.5em; margin-top: .45rem; font-family: var(--type); font-size: .92rem; color: var(--paper-dim); }
+  .lock-foot { min-height: 1.4em; margin-top: .3rem; font-family: var(--type); font-size: .92rem; color: var(--paper-dim); }
   .lock-msg.ok { color: var(--gaslight); }
   .lock.shake .lock-row { animation: shake .4s; }
   @keyframes shake { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
@@ -177,7 +189,7 @@
     .top h1 { font-size: clamp(2.3rem, 4.2vw, 3.4rem); }
     .eyebrow { margin-bottom: .4rem; }
     .where { font-size: .95rem; }
-    .mug img { height: clamp(130px, calc(100svh - 495px), 620px); }
+    .mug img { height: clamp(130px, calc(100svh - 535px), 620px); }
     .side .description { font-size: 1.12rem; line-height: 1.5; }
     .side .kicker { margin-top: .85rem; padding-top: .8rem; }
     .lock-q { font-size: .92rem; }
@@ -187,7 +199,7 @@
   /* Short laptop screens: keep the photo a readable size; it may sit a little above dead center. */
   @media (min-width: 901px) and (max-height: 700px) {
     .hero { grid-template-rows: auto auto auto; align-content: center; padding-top: 10px; }
-    .mug img { height: clamp(150px, calc(100svh - 375px), 620px); }
+    .mug img { height: clamp(150px, calc(100svh - 430px), 620px); }
   }
   @media (min-width: 901px) and (max-height: 640px) {
     .side .description { font-size: 1.02rem; line-height: 1.42; }
@@ -207,7 +219,7 @@
     .top { order: 1; align-self: center; padding-bottom: 0; }
     .top h1 { font-size: clamp(2.2rem, 10vw, 3rem); }
     .mug { order: 2; padding: 7px; }
-    .mug img { height: clamp(140px, calc(100svh - 500px), 340px); }
+    .mug img { height: clamp(140px, calc(100svh - 520px), 340px); }
     .story-toggle {
       display: inline-block; order: 3; padding: 4px; cursor: pointer;
       background: none; border: 0; color: var(--gaslight);
@@ -225,7 +237,7 @@
     .hero.story-open .side { display: block; }
     .hero.story-open .story-toggle { order: 9; }
     .where { font-size: .92rem; line-height: 1.45; }
-    .lock { margin-top: .7rem; }
+    .lock { padding: 10px 16px 0; }
     .lock-q { font-size: .9rem; }
     .lock-row { margin-top: .5rem; }
     .lock input, .start { min-height: 48px; }
@@ -237,11 +249,11 @@
     .hero { gap: .55rem; }
     .top h1 { font-size: 2rem; }
     .where { font-size: .8rem; }
-    .mug img { height: clamp(110px, calc(100svh - 440px), 340px); }
+    .mug img { height: clamp(100px, calc(100svh - 490px), 340px); }
     .lock-q { font-size: .84rem; }
     .lock input, .start { min-height: 44px; }
   }
-  @media (max-width: 360px) { footer { font-size: .62rem; } .mug img { height: clamp(110px, calc(100svh - 470px), 340px); } }
+  @media (max-width: 360px) { footer { font-size: .62rem; } .mug img { height: clamp(90px, calc(100svh - 515px), 340px); } }
 
   /* --- Typewriter intro (only when JS decides to play it) --- */
   html.intro main, html.intro footer { opacity: 0; }
@@ -307,7 +319,6 @@
         <p class="description kicker">Take the diary to New Orleans.<br>Jack needs your help.</p>
       </div>
       <div class="bottom">
-        <p class="where">Oswald&rsquo;s Diary is a real-life game in book form: part guidebook, part walking tour, part scavenger hunt, played on the streets of <strong>New Orleans, Louisiana, USA</strong>. The game won&rsquo;t play anywhere else on planet Earth.</p>
         <form class="lock" id="lock" autocomplete="off" novalidate>
           <label for="combo" class="lock-q">His diary is locked with a six-digit combination.</label>
           <div class="lock-row">
@@ -316,6 +327,7 @@
           </div>
           <p class="lock-foot"><span class="lock-msg" id="lock-msg" aria-live="polite"></span></p>
         </form>
+        <p class="where">Oswald&rsquo;s Diary is a real-life game in book form: part guidebook, part walking tour, part scavenger hunt, played on the streets of <strong>New Orleans, Louisiana, USA</strong>. The game won&rsquo;t play anywhere else on planet Earth.</p>
       </div>
     </section>
   </main>
@@ -435,11 +447,19 @@
       if (v === "112723") {
         form.classList.add("open"); msg.className = "lock-msg ok";
         msg.textContent = "Click. The diary falls open.";
-        setTimeout(function () { location.href = "/112723/"; }, 1100);
+        input.blur();
+        // The photo turns to its negative for one second, then the diary opens.
+        var img = document.querySelector(".mug img");
+        if (img) img.classList.add("negative");
+        setTimeout(function () { location.href = "/112723/"; }, 1000);
       } else {
         msg.className = "lock-msg";
         msg.textContent = v.length < 6 ? "The combination has six digits." : "It doesn’t budge.";
         form.classList.remove("shake"); void form.offsetWidth; form.classList.add("shake");
+        // The whole screen flashes red (a softer, steady tint for reduced motion).
+        var red = document.createElement("div"); red.className = "wrong-flash"; red.setAttribute("aria-hidden", "true");
+        document.body.appendChild(red);
+        setTimeout(function () { red.remove(); }, 700);
         input.select();
       }
     });
