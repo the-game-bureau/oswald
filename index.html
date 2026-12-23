@@ -105,10 +105,9 @@
   /* The photograph: a police print with a thin, even white edge */
   .mug { --edge: clamp(4px, .4vw, 7px); grid-area: mug; justify-self: center; margin: var(--edge); background: none; padding: 0; }
   .mug img { display: block; width: auto; height: clamp(130px, calc(100svh - 538px), 760px); filter: contrast(1.04); }
-  /* The negative flash: the print inverts and tilts, and his pupils show the red of "lies". */
+  /* The negative flash: the print inverts, and his pupils show the red of "lies". */
   .mug-photo { position: relative;
     box-shadow: 0 0 0 var(--edge) #fff, 0 28px 70px rgba(0,0,0,.8), 0 6px 18px rgba(0,0,0,.5); }
-  .mug-photo.negative { transform: rotate(-3deg); }
   .mug-photo.negative img { filter: invert(100%); }
   .pupil { display: none; position: absolute; width: 1.8%; aspect-ratio: 1; border-radius: 50%;
     background: var(--blood); transform: translate(-50%, -50%); box-shadow: 0 0 3px 1px rgba(209,58,40,.55); }
@@ -160,7 +159,6 @@
   @media (prefers-reduced-motion: reduce) {
     .wrong-flash { animation: none; opacity: .14; }
     .lock.shake .lock-row { animation: none; }
-    .mug-photo.negative { transform: none; }
   }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
   .lock-q { display: block; font-family: var(--type); font-size: 1.125rem; letter-spacing: .03em;
@@ -467,6 +465,22 @@
   })();
   </script>
   <script>
+  /* The negative stutters like a failing bulb: a quick flash, a short dark gap, then a longer flash,
+     with every length random. Two flashes a burst, well under three a second. One burst at a time. */
+  window.negStutter = function (img) {
+    if (!img || img.dataset.busy) return;
+    img.dataset.busy = "1";
+    var r = function (a, b) { return a + Math.random() * (b - a); };
+    var quick = r(90, 200), gap = r(160, 320), long = r(550, 1500);
+    img.classList.add("negative");
+    setTimeout(function () {
+      img.classList.remove("negative");
+      setTimeout(function () {
+        img.classList.add("negative");
+        setTimeout(function () { if (!img.dataset.keep) img.classList.remove("negative"); delete img.dataset.busy; }, long);
+      }, gap);
+    }, quick);
+  };
   /* The lock: the combination is the booking number on his placard (112 723). */
   (function () {
     var form = document.getElementById("lock"), input = document.getElementById("combo"),
@@ -497,7 +511,7 @@
         input.blur();
         // The photo turns to its negative for one second, then the diary opens.
         var img = document.querySelector(".mug-photo");
-        if (img) img.classList.add("negative");
+        if (img) { img.dataset.keep = "1"; img.classList.add("negative"); }
         // The whole screen flashes once in gaslight green (a softer, steady tint for reduced motion).
         var green = document.createElement("div"); green.className = "wrong-flash right"; green.setAttribute("aria-hidden", "true");
         document.body.appendChild(green);
@@ -505,12 +519,8 @@
         setTimeout(function () { location.href = "/112723/"; }, 1000);
       } else {
         say(v.length < 6 ? "Six digits required." : "Incorrect.", "bad");
-        // The photo flashes its negative too, at most once a second however fast the tries come.
-        var photo = document.querySelector(".mug-photo");
-        if (photo && !photo.classList.contains("negative")) {
-          photo.classList.add("negative");
-          setTimeout(function () { if (!form.classList.contains("open")) photo.classList.remove("negative"); }, 1000);
-        }
+        // The photo stutters to its negative too; a burst already running is left to finish.
+        window.negStutter(document.querySelector(".mug-photo"));
         form.classList.remove("shake"); void form.offsetWidth; form.classList.add("shake");
         // The whole screen flashes red (a softer, steady tint for reduced motion).
         var red = document.createElement("div"); red.className = "wrong-flash"; red.setAttribute("aria-hidden", "true");
@@ -569,18 +579,15 @@
   })();
   </script>
   <script>
-  /* Every 12 to 60 seconds, the mugshot flips to its negative for one second. */
+  /* Every 12 to 60 seconds, the mugshot stutters to its negative. */
   (function () {
     var img = document.querySelector(".mug-photo");
     if (!img) return;
     // No flashing for visitors who ask their device for reduced motion.
     if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     function flash() {
-      img.classList.add("negative");
-      setTimeout(function () {
-        img.classList.remove("negative");
-        setTimeout(flash, 12000 + Math.random() * 48000);
-      }, 1000);
+      window.negStutter(img);
+      setTimeout(flash, 12000 + Math.random() * 48000);
     }
     setTimeout(flash, 12000 + Math.random() * 48000);
   })();
