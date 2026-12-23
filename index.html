@@ -109,6 +109,9 @@
   .mug-photo { position: relative;
     box-shadow: 0 0 0 var(--edge) #fff, 0 28px 70px rgba(0,0,0,.8), 0 6px 18px rgba(0,0,0,.5); }
   .mug-photo.negative img { filter: invert(100%); }
+  /* Press and hold the photo to see the negative; no save-image menu or drag on a long press. */
+  .mug-photo { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; cursor: pointer; }
+  .mug-photo img { -webkit-user-drag: none; }
   .pupil { display: none; position: absolute; width: 1.8%; aspect-ratio: 1; border-radius: 50%;
     background: var(--blood); transform: translate(-50%, -50%); box-shadow: 0 0 3px 1px rgba(209,58,40,.55); }
   .pupil.l { left: 41.8%; top: 27.6%; }
@@ -474,13 +477,30 @@
     var quick = r(90, 200), gap = r(160, 320), long = r(550, 1500);
     img.classList.add("negative");
     setTimeout(function () {
-      img.classList.remove("negative");
+      if (!img.dataset.keep) img.classList.remove("negative");
       setTimeout(function () {
         img.classList.add("negative");
         setTimeout(function () { if (!img.dataset.keep) img.classList.remove("negative"); delete img.dataset.busy; }, long);
       }, gap);
     }, quick);
   };
+  /* Press and hold the photo: the negative shows until the press ends (or a scroll takes over). */
+  (function () {
+    var img = document.querySelector(".mug-photo");
+    if (!img) return;
+    function on(e) { if (e.button > 0) return; img.dataset.hold = "1"; img.dataset.keep = "1"; img.classList.add("negative"); }
+    function off() {
+      if (!img.dataset.hold) return;
+      delete img.dataset.hold;
+      if (document.getElementById("lock").classList.contains("open")) return;
+      delete img.dataset.keep;
+      if (!img.dataset.busy) img.classList.remove("negative");
+    }
+    img.addEventListener("pointerdown", on);
+    ["pointerup", "pointercancel", "pointerleave", "blur"].forEach(function (t) { (t === "blur" ? window : img).addEventListener(t, off); });
+    img.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+    img.addEventListener("dragstart", function (e) { e.preventDefault(); });
+  })();
   /* The lock: the combination is the booking number on his placard (112 723). */
   (function () {
     var form = document.getElementById("lock"), input = document.getElementById("combo"),
