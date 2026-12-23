@@ -9,14 +9,14 @@
 //   2. is added to Resend Contacts (the sending list; the release notice goes out from Resend as a Broadcast,
 //      which handles the unsubscribe link),
 //   3. gets one short confirmation email,
-//   4. sends a notice to NOTIFY_TO (missioncontrol@thegamebureau.com).
+//   4. sends a notice to NOTIFY_TO (jack@oswaldsdiary.com).
 // Signing up again with the same address changes nothing and sends nothing.
 //
 // Settings on the Worker (Settings > Variables and Secrets), nothing of this is in the repo:
 //   Binding  SIGNUPS     R2 bucket  oswald-signups (private)
 //   Secret   RESEND_KEY  Resend API key (re_...)
-//   Variable MAIL_FROM   optional, default  Oswald's Diary <notice@oswaldsdiary.com>  (the domain must be verified in Resend)
-//   Variable NOTIFY_TO   optional, default  missioncontrol@thegamebureau.com
+//   Variable MAIL_FROM   optional, default  Oswald's Diary <jack@oswaldsdiary.com>  (the domain must be verified in Resend)
+//   Variable NOTIFY_TO   optional, default  jack@oswaldsdiary.com
 
 const ORIGINS = /^https:\/\/(www\.)?oswaldsdiary\.com$|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
 const PER_HOUR = 30; // signups accepted from one network address per hour (a family on one Wi-Fi fits)
@@ -43,7 +43,7 @@ function cleanEmail(v) {
 async function readJson(req) { try { return await req.json(); } catch (e) { return {}; } }
 
 async function sendMail(env, to, subject, text, html) {
-  const from = env.MAIL_FROM || "Oswald's Diary <notice@oswaldsdiary.com>";
+  const from = env.MAIL_FROM || "Oswald's Diary <jack@oswaldsdiary.com>";
   const r = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { authorization: `Bearer ${env.RESEND_KEY}`, 'content-type': 'application/json' },
@@ -92,11 +92,11 @@ async function signup(env, req) {
   } catch (e) { await note(env, 'contact: ' + String(e.message || e).slice(0, 300)); }
   try {
     await sendMail(env, email, "You're on the list: Oswald's Diary",
-      "You're on the list\n\nThanks for signing up. We'll email you once, when Oswald's Diary is out.\n\nhttps://oswaldsdiary.com\n\nQuestions: missioncontrol@thegamebureau.com",
-      "<h1 style=\"font-size:22px;margin:0 0 12px\">You&rsquo;re on the list</h1><p>Thanks for signing up. We&rsquo;ll email you once, when <em>Oswald&rsquo;s Diary</em> is out.</p><p><a href=\"https://oswaldsdiary.com\">oswaldsdiary.com</a></p><p>Questions: missioncontrol@thegamebureau.com</p>");
+      "You're on the list\n\nThanks for signing up. We'll email you once, when Oswald's Diary is out.\n\nhttps://oswaldsdiary.com\n\nQuestions: jack@oswaldsdiary.com",
+      "<h1 style=\"font-size:22px;margin:0 0 12px\">You&rsquo;re on the list</h1><p>Thanks for signing up. We&rsquo;ll email you once, when <em>Oswald&rsquo;s Diary</em> is out.</p><p><a href=\"https://oswaldsdiary.com\">oswaldsdiary.com</a></p><p>Questions: jack@oswaldsdiary.com</p>");
   } catch (e) { await note(env, 'confirmation: ' + String(e.message || e).slice(0, 300)); }
   try {
-    await sendMail(env, env.NOTIFY_TO || 'missioncontrol@thegamebureau.com', "Oswald's Diary signup: " + email,
+    await sendMail(env, env.NOTIFY_TO || 'jack@oswaldsdiary.com', "Oswald's Diary signup: " + email,
       'New release signup on oswaldsdiary.com\n\nEmail: ' + email + '\nTime: ' + rec.at + '\nCountry: ' + (rec.country || 'unknown'),
       '<p>New release signup on oswaldsdiary.com</p><p>Email: ' + email.replace(/[<>&"]/g, '') + '<br>Time: ' + rec.at + '<br>Country: ' + (rec.country || 'unknown') + '</p>');
   } catch (e) { await note(env, 'notice: ' + String(e.message || e).slice(0, 300)); }
