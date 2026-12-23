@@ -67,7 +67,7 @@
     column-gap: clamp(2.5rem, 5vw, 4.5rem); align-items: start;
     padding: clamp(1.25rem, 3.5vh, 2.5rem) 0 clamp(3.5rem, 8vh, 5.5rem); }
   .cover-wrap { grid-area: cover; justify-self: center; }
-  .cover { display: block; width: auto; height: clamp(230px, calc(100svh - 500px), 520px); max-width: 100%;
+  .cover { display: block; width: auto; height: clamp(230px, calc(100svh - 565px), 520px); max-width: 100%;
     filter: drop-shadow(0 26px 40px rgba(0,0,0,.75)) drop-shadow(0 4px 10px rgba(0,0,0,.5)); }
   .purchase { grid-area: buy; justify-self: center; text-align: center; padding-top: 1.6rem; }
   .offer-text { grid-area: text; }
@@ -85,6 +85,8 @@
   .gets li span:first-child { color: var(--paper); }
   .price { margin-top: 1rem; font-family: var(--type); font-size: 2.4rem; line-height: 1.1; color: var(--paper); }
   .price small { display: block; font-size: 1rem; color: var(--paper-edge); margin-top: .2rem; }
+
+  .year { max-width: 320px; margin: .7rem auto 0; font-size: 1rem; line-height: 1.45; color: var(--paper-edge); text-wrap: balance; }
 
   /* The button: same as UNLOCK DIARY on the home page */
   .buy { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
@@ -131,6 +133,16 @@
   footer a:hover { color: var(--gaslight); }
   footer p { line-height: 1.9; }
   .foot-name { font-family: var(--type); color: var(--ink); letter-spacing: .03em; }
+
+  /* Short laptop screens: keep the button in view */
+  @media (min-width: 761px) and (max-height: 800px) {
+    .purchase { padding-top: 1rem; }
+    .gets { margin-top: .4rem; }
+    .gets li { padding: .3rem 2px .2rem; }
+    .price { margin-top: .7rem; }
+    .year { margin-top: .4rem; }
+    .buy { margin-top: .8rem; }
+  }
 
   /* --- Phones: one column, the case first, then the price --- */
   @media (max-width: 760px) {
@@ -181,6 +193,7 @@
           <li><span>PDF</span><span>Download now</span></li>
         </ul>
         <p class="price">$24.99 <small>For all three. US shipping included.</small></p>
+        <p class="year">Comes with a code for the online half of the game, good for one year from first use.</p>
         <!-- To open sales: put the checkout address in data-checkout. While it is empty the button says "Coming soon". -->
         <span class="buy" data-checkout="">Buy the book<small>Coming soon</small></span>
       </div>
@@ -231,6 +244,7 @@
         <div><dt class="typed">Do I need to know the history?</dt><dd>No. You don&rsquo;t need to know a thing about 1963 to play.</dd></div>
         <div><dt class="typed">Is this really his diary?</dt><dd>No. The places and many of the people are real, but every word in Oswald&rsquo;s hand is invented.</dd></div>
         <div><dt class="typed">Can I buy just one format?</dt><dd>No. It&rsquo;s one price for all three. The EPUB and PDF come with the paperback.</dd></div>
+        <div><dt class="typed">Does it expire?</dt><dd>Part of it does. Your order comes with one code for all three formats. It turns on the online half: answer checks, hints, Jack&rsquo;s texts and your downloads. It works for one year, starting the first time you use it. The printed pages, and any files you&rsquo;ve already downloaded, are yours to keep.</dd></div>
         <div><dt class="typed">Where do you ship?</dt><dd>To addresses in the United States only.</dd></div>
       </dl>
     </section>
