@@ -87,6 +87,7 @@
   .book p.desc { margin-top: .55rem; }
   .book .go { display: inline-block; margin-top: .7rem; font-family: var(--type); color: var(--paper); text-decoration-color: var(--rust); text-underline-offset: 5px; }
   .book .go small { color: var(--muted); font-size: .8125rem; }
+  main h2 { margin-top: 3rem; }
   .disclose { margin-top: 1.6rem; color: var(--muted); font-size: .9375rem; }
   @media (max-width: 480px) { .book { grid-template-columns: 72px 1fr; gap: 1rem; } .cover, .spine { width: 72px; } .spine { height: 108px; font-size: .6875rem; } }
 </style>
@@ -107,6 +108,9 @@
           <a class="go" href="/">Find the diary</a>
         </div>
       </article>
+    </div>
+    <h2>Kennedy and Oswald</h2>
+    <div class="shelf">
       <!-- Amazon books. To add one, copy a whole <article class="book"> below and change the title, author, line and the link.
            Link format: https://www.amazon.com/dp/ISBN10?tag=nolanatives-20 . Keep "(paid link)". No prices. Covers: only images Kevin supplies, in /assets/store/, as <img class="cover">; without one, keep the <div class="spine"> placeholder. -->
       <article class="book">
@@ -128,6 +132,63 @@
         </div>
       </article>
       <article class="book">
+        <img class="cover" src="/assets/store/on-the-trail-of-the-assassins.jpg" alt="On the Trail of the Assassins cover" width="320" height="480" loading="lazy">
+        <div>
+          <h3>On the Trail of the Assassins</h3>
+          <p class="by">Jim Garrison &middot; Skyhorse</p>
+          <p class="desc">The New Orleans district attorney&rsquo;s own account of his investigation into the Kennedy assassination, and of his 1969 trial of Clay Shaw, who was acquitted.</p>
+          <a class="go" href="https://www.amazon.com/dp/1620872994?tag=nolanatives-20" rel="sponsored noopener" target="_blank">On Amazon <small>(paid link)</small></a>
+        </div>
+      </article>
+      <article class="book">
+        <img class="cover" src="/assets/store/crossfire.jpg" alt="Crossfire cover" width="320" height="483" loading="lazy">
+        <div>
+          <h3>Crossfire</h3>
+          <p class="by">Jim Marrs &middot; Basic Books</p>
+          <p class="desc">A wide survey of the case that more than one gunman was involved, and a source for Oliver Stone&rsquo;s film <i>JFK</i>. Its conclusions are disputed.</p>
+          <a class="go" href="https://www.amazon.com/dp/0465031803?tag=nolanatives-20" rel="sponsored noopener" target="_blank">On Amazon <small>(paid link)</small></a>
+        </div>
+      </article>
+      <article class="book">
+        <div class="spine" aria-hidden="true">JFK<br>The Book of the Film</div>
+        <div>
+          <h3>JFK: The Book of the Film</h3>
+          <p class="by">Oliver Stone and Zachary Sklar &middot; Applause</p>
+          <p class="desc">The screenplay of Stone&rsquo;s 1991 film, with the research notes behind its scenes and the reactions it drew.</p>
+          <a class="go" href="https://www.amazon.com/dp/1557831270?tag=nolanatives-20" rel="sponsored noopener" target="_blank">On Amazon <small>(paid link)</small></a>
+        </div>
+      </article>
+      <article class="book">
+        <div class="spine" aria-hidden="true">JFK<br>1991</div>
+        <div>
+          <h3>JFK (1991 film)</h3>
+          <p class="by">Oliver Stone &middot; 4K Ultra HD + Blu-ray</p>
+          <p class="desc">Stone&rsquo;s film of Jim Garrison&rsquo;s New Orleans investigation, in the Director&rsquo;s Cut.</p>
+          <a class="go" href="https://www.amazon.com/dp/B0F1NKG2MN?tag=nolanatives-20" rel="sponsored noopener" target="_blank">On Amazon <small>(paid link)</small></a>
+        </div>
+      </article>
+      <article class="book">
+        <img class="cover" src="/assets/store/jfk-revisited.jpg" alt="JFK Revisited cover" width="320" height="480" loading="lazy">
+        <div>
+          <h3>JFK Revisited</h3>
+          <p class="by">James DiEugenio &middot; Skyhorse</p>
+          <p class="desc">The scripts of Oliver Stone&rsquo;s 2021 documentary, with its sources. Its claims are disputed.</p>
+          <a class="go" href="https://www.amazon.com/dp/1510772871?tag=nolanatives-20" rel="sponsored noopener" target="_blank">On Amazon <small>(paid link)</small></a>
+        </div>
+      </article>
+      <article class="book">
+        <img class="cover" src="/assets/store/they-killed-our-president.jpg" alt="They Killed Our President cover" width="320" height="480" loading="lazy">
+        <div>
+          <h3>They Killed Our President</h3>
+          <p class="by">Jesse Ventura, with Dick Russell and David Wayne &middot; Skyhorse</p>
+          <p class="desc">Sixty-three reasons the authors believe the assassination was a conspiracy. Their case is disputed.</p>
+          <a class="go" href="https://www.amazon.com/dp/1629144886?tag=nolanatives-20" rel="sponsored noopener" target="_blank">On Amazon <small>(paid link)</small></a>
+        </div>
+      </article>
+    </div>
+    <h2>New Orleans</h2>
+    <div class="shelf">
+      <article class="book">
         <img class="cover" src="/assets/store/mr-new-orleans.jpg" alt="Mr. New Orleans cover" width="320" height="480" loading="lazy">
         <div>
           <h3>Mr. New Orleans</h3>
@@ -137,12 +198,30 @@
         </div>
       </article>
       <article class="book">
-        <img class="cover" src="/assets/store/on-the-trail-of-the-assassins.jpg" alt="On the Trail of the Assassins cover" width="320" height="480" loading="lazy">
+        <img class="cover" src="/assets/store/a-confederacy-of-dunces.jpg" alt="A Confederacy of Dunces cover" width="320" height="479" loading="lazy">
         <div>
-          <h3>On the Trail of the Assassins</h3>
-          <p class="by">Jim Garrison &middot; Skyhorse</p>
-          <p class="desc">The New Orleans district attorney&rsquo;s own account of his investigation into the Kennedy assassination, and of his 1969 trial of Clay Shaw, who was acquitted.</p>
-          <a class="go" href="https://www.amazon.com/dp/1620872994?tag=nolanatives-20" rel="sponsored noopener" target="_blank">On Amazon <small>(paid link)</small></a>
+          <h3>A Confederacy of Dunces</h3>
+          <p class="by">John Kennedy Toole &middot; Grove</p>
+          <p class="desc">The comic novel of Ignatius J. Reilly loose in 1960s New Orleans. Winner of the 1981 Pulitzer Prize.</p>
+          <a class="go" href="https://www.amazon.com/dp/0802130208?tag=nolanatives-20" rel="sponsored noopener" target="_blank">On Amazon <small>(paid link)</small></a>
+        </div>
+      </article>
+      <article class="book">
+        <img class="cover" src="/assets/store/new-orleans-cemeteries.jpg" alt="New Orleans Cemeteries cover" width="320" height="458" loading="lazy">
+        <div>
+          <h3>New Orleans Cemeteries</h3>
+          <p class="by">Eric J. Brock &middot; Arcadia</p>
+          <p class="desc">A photo history of the city&rsquo;s above-ground cemeteries.</p>
+          <a class="go" href="https://www.amazon.com/dp/0738501263?tag=nolanatives-20" rel="sponsored noopener" target="_blank">On Amazon <small>(paid link)</small></a>
+        </div>
+      </article>
+      <article class="book">
+        <img class="cover" src="/assets/store/wicked-new-orleans.jpg" alt="Wicked New Orleans cover" width="320" height="480" loading="lazy">
+        <div>
+          <h3>Wicked New Orleans</h3>
+          <p class="by">Troy Taylor &middot; The History Press</p>
+          <p class="desc">The city&rsquo;s long history of vice, crime and corruption.</p>
+          <a class="go" href="https://www.amazon.com/dp/1596299452?tag=nolanatives-20" rel="sponsored noopener" target="_blank">On Amazon <small>(paid link)</small></a>
         </div>
       </article>
     </div>
