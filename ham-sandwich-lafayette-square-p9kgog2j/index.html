@@ -159,11 +159,11 @@
             <li><span>EPUB</span><span>Download now</span></li>
             <li><span>PDF</span><span>Download now</span></li>
           </ul>
-          <label class="add" for="paperback"><input type="checkbox" id="paperback"><span>Add the paperback</span><span>Mailed</span></label>
+          <label class="add" for="paperback"><input type="checkbox" id="paperback"><span>Add the paperback</span><span>+ $22.99</span></label>
         </div>
         <!-- Prices and checkout addresses live here, one for the downloads and one with the paperback added.
-             data-price-paperback is the total for both; while it is empty the page says the paperback price is to come. While a checkout address is empty the button says "Coming soon". -->
-        <div class="pay" id="pay" data-price="$24.99" data-checkout="" data-price-paperback="" data-checkout-paperback="">
+             data-price-paperback is the total for both ($24.99 + $22.99); the add-on price is also in the checkbox row. While a checkout address is empty the button says "Coming soon". -->
+        <div class="pay" id="pay" data-price="$24.99" data-checkout="" data-price-paperback="$47.98" data-checkout-paperback="">
           <p class="price" aria-live="polite"><span id="amount">$24.99</span> <small id="covers">EPUB and PDF</small></p>
           <a class="buy off" id="buy">Buy the diary<small>Coming soon</small></a>
         </div>
@@ -185,7 +185,7 @@
       <dl>
         <div><dt class="typed">Does it expire?</dt><dd>The online half does: answer checks, hints, Jack&rsquo;s texts and downloads stop one year after you first use your code. Any files you&rsquo;ve downloaded are yours to keep, and so is the paperback.</dd></div>
         <div><dt class="typed">Is this really his diary?</dt><dd>No. The places and many of the people are real, but every word in Oswald&rsquo;s hand is invented.</dd></div>
-        <div><dt class="typed">Can I get it in print?</dt><dd>Yes. Add the paperback to your order. We mail to US addresses only.</dd></div>
+        <div><dt class="typed">Can I get it in print?</dt><dd>Yes. Add the paperback to your order for $22.99, US shipping included. We mail to US addresses only.</dd></div>
         <div><dt class="typed">Can I buy only the paperback?</dt><dd>No. It&rsquo;s an add-on to the EPUB and PDF.</dd></div>
       </dl>
     </section>
@@ -203,8 +203,8 @@
         buy = document.getElementById("buy"), amount = document.getElementById("amount"), covers = document.getElementById("covers");
     function show() {
       var on = box.checked, url = on ? pay.checkoutPaperback : pay.checkout, open = /^https:\/\//.test(url);
-      amount.textContent = (on && pay.pricePaperback) || pay.price;
-      covers.textContent = !on ? "EPUB and PDF" : pay.pricePaperback ? "EPUB, PDF and paperback" : "plus the paperback, price to come";
+      amount.textContent = on ? pay.pricePaperback : pay.price;
+      covers.textContent = on ? "EPUB, PDF and paperback, US shipping included" : "EPUB and PDF";
       buy.classList.toggle("off", !open);
       buy.querySelector("small").hidden = open;
       if (open) buy.href = url; else buy.removeAttribute("href");
