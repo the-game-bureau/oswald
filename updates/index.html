@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oswald's Diary</title>
+<meta name="description" content="Street updates for Oswald's Diary: anything on the walk that has changed, by case card number.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://oswaldsdiary.com/updates/">
+<meta name="theme-color" content="#060a07">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" href="/favicon-32.png?v=2" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Playfair+Display:wght@700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Shared with the home page */
+    --night: #060a07;
+    --night-2: #0d130e;
+    --gaslight: #a7b2a8;
+    --paper: #cfd2c6;
+    --paper-edge: #a9ae9f;
+    --muted: #8d9384;
+    --ink: #8fa596;
+    --rust: #c8743f;
+    --rust-deep: #8a3f1c;
+    --rule: rgba(143,165,150,.35);
+    --serif: "Playfair Display", Georgia, serif;
+    --body: "Source Serif 4", "Source Serif Pro", Georgia, serif;
+    --type: "Special Elite", "Courier New", monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--night); color: var(--paper); font-family: var(--body); font-optical-sizing: auto;
+    font-size: clamp(1.125rem, 1rem + .25vw, 1.25rem); line-height: 1.6;
+    -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration-color: rgba(169,174,159,.5); text-underline-offset: 3px; }
+  a:hover { color: var(--ink); text-decoration-color: currentColor; }
+  :focus-visible { outline: 2px solid var(--gaslight); outline-offset: 4px; }
+
+  .wrap { width: 100%; max-width: 820px; margin: 0 auto; padding: 0 28px; }
+  .home { padding-top: 28px; font-family: var(--type); }
+  .home a { display: inline-block; padding: 8px 0; text-decoration: none; color: var(--ink); }
+  h1 { margin: 2.2rem 0 .5rem; font-family: var(--serif); font-weight: 700; font-size: clamp(2.2rem, 1.6rem + 2.4vw, 3.4rem); line-height: 1.05; }
+  .lead { color: var(--paper-edge); margin-bottom: 2.4rem; }
+  h2 { margin: 2.6rem 0 1rem; font-family: var(--type); font-weight: 400; font-size: 1.0625rem; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--ink); }
+
+  /* One credit. Copy an <article class="credit"> block to add another. */
+  .credit { display: grid; grid-template-columns: 132px 1fr; gap: 1.4rem; align-items: start;
+    padding: 1.4rem 0; border-top: 1px solid var(--rule); }
+  .credit:last-of-type { border-bottom: 1px solid var(--rule); }
+  .credit.no-thumb { grid-template-columns: 1fr; }
+  .credit img { display: block; width: 124px; height: auto; margin: 4px; box-shadow: 0 0 0 4px #fff, 0 12px 30px rgba(0,0,0,.7); }
+  .credit h3 { font-family: var(--body); font-weight: 600; font-size: 1.125rem; line-height: 1.4; }
+  .credit dl { display: grid; grid-template-columns: max-content 1fr; gap: .15rem 1rem; margin-top: .5rem; font-size: 1rem; }
+  .credit dt { color: var(--muted); }
+  .credit dd { overflow-wrap: anywhere; }
+
+  footer { margin-top: 4rem; padding: 0 28px 28px; color: var(--muted); font-size: .9375rem; text-align: center; line-height: 1.9; }
+  footer a { color: var(--paper-edge); }
+  .foot-name { font-family: var(--type); color: var(--ink); letter-spacing: .03em; }
+
+  @media (max-width: 560px) {
+    .credit { grid-template-columns: 1fr; }
+    .credit dl { grid-template-columns: 1fr; gap: 0; }
+    .credit dd { margin-bottom: .4rem; }
+  }
+  /* Footer: three lines; on narrow screens the middle line breaks at the dot */
+  footer p { margin: 0; }
+  footer .legal { white-space: nowrap; font-size: min(1em, 3.6vw); }
+  footer .fp { white-space: nowrap; }
+  @media (max-width: 760px) { footer p { line-height: 1.5; } footer p + p { margin-top: .6rem; } footer .fp { display: block; white-space: normal; } footer .dot { display: none; } }
+
+
+  .log { margin-top: 1rem; border-top: 1px solid var(--rule); }
+  .log article { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; padding: 1.1rem 0; border-bottom: 1px solid var(--rule); }
+  .log .card { font-family: var(--type); color: var(--ink); letter-spacing: .02em; }
+  .log time { display: block; color: var(--muted); font-size: .9375rem; }
+  .none { padding: 1.4rem 0; border-bottom: 1px solid var(--rule); font-family: var(--type); color: var(--ink); letter-spacing: .02em; }
+  .note { margin-top: 2rem; color: var(--paper-edge); }
+  @media (max-width: 560px) { .log article { grid-template-columns: 1fr; gap: .3rem; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="home"><a href="/">Oswald&rsquo;s Diary</a></p>
+  <main>
+    <h1>Street updates</h1>
+    <p class="lead">New Orleans changes. Signs come down, doors get painted, shops close. If something a case card sends you to has changed, it is listed here by card number.</p>
+    <h2>Changes</h2>
+    <div class="log">
+      <!-- To add a change, copy this block, remove the comment marks, and delete the "No changes" line below.
+      <article>
+        <p class="card">Card 00<time datetime="2027-01-01">Jan 1, 2027</time></p>
+        <p>What changed, and what to look for instead. No answers.</p>
+      </article>
+      -->
+      <p class="none">No changes. Every card plays as printed.</p>
+    </div>
+    <p class="note">Found something missing or different? Write to <a href="mailto:jack@oswaldsdiary.com">jack@oswaldsdiary.com</a> with the card number.</p>
+  </main>
+</div>
+<footer>
+    <p><span class="foot-name">Oswald&rsquo;s Diary</span> is a work of fiction inspired by historical events.</p>
+    <p class="legal"><a href="/attributions/">Attributions</a> &middot; <a href="/contact/">Contact</a> &middot; &copy; <span id="yr">2026</span> <a href="https://thegamebureau.com">The Game Bureau</a></p>
+  </footer>
+<script>document.getElementById("yr").textContent = new Date().getFullYear();</script>
+</body>
+</html>

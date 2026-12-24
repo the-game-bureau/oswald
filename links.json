@@ -12,6 +12,10 @@
     "test": {
       "to": "https://vimeo.com/359623895",
       "note": "Fill-in-the-blocks QR prototype (HTTPS://OSWALDSDIARY.COM/L/TEST)"
+    },
+    "clue-photos": {
+      "to": "https://oswaldsdiary.com/clue-photos/",
+      "note": "Book: clue photo page, one photo per street clue by case card number"
     }
   }
 }
