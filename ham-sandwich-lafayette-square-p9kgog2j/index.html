@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oswald's Diary</title>
-<meta name="description" content="Oswald's Diary is a game in book form. The EPUB and PDF to download, with an optional paperback.">
+<meta name="description" content="Oswald's Diary is a game in book form. The PDF and EPUB to download, with an optional paperback.">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Oswald's Diary: a game in book form">
-<meta property="og:description" content="The EPUB and PDF to download, with an optional paperback.">
+<meta property="og:description" content="The PDF and EPUB to download, with an optional paperback.">
 <meta property="og:image" content="https://oswaldsdiary.com/assets/diary-cover.jpg">
 <meta name="theme-color" content="#060a07">
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
@@ -74,16 +74,16 @@
   .offer-text p { margin-top: 1rem; max-width: 34em; text-wrap: pretty; }
   .offer .lead { font-size: 1.25rem; }
 
-  .purchase { grid-area: buy; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; align-items: center;
+  .purchase { grid-area: buy; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); column-gap: 1.75rem; align-items: center;
     margin-top: 1.6rem; }
   .gets { font-size: 1.0625rem; border-top: 1px solid var(--rule); }
-  .gets ul { list-style: none; }
-  .gets li, .add { display: flex; justify-content: space-between; gap: .7rem; padding: .55rem 2px .45rem; border-bottom: 1px solid var(--rule); }
-  .gets li span:first-child, .add span:first-of-type { color: var(--paper); }
+  .add { display: flex; justify-content: space-between; gap: .7rem; padding: .55rem 2px .45rem; border-bottom: 1px solid var(--rule); }
+  .add span:first-of-type { color: var(--paper); }
   .add { align-items: center; min-height: 48px; cursor: pointer; }
   .add span:first-of-type { flex: 1; white-space: nowrap; }
   .add input { flex: none; appearance: none; width: 22px; height: 22px; margin: -2px 0 0; display: grid; place-content: center; cursor: pointer;
     background: rgba(6,10,7,.82); border: 1px solid var(--gaslight); border-radius: 2px; }
+  .add.in, .add.in input { cursor: default; }
   .add input:checked { background: var(--rust-deep); border-color: #b05a30; }
   .add input:checked::after { content: ""; width: 6px; height: 11px; margin-top: -3px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
   .pay { text-align: center; }
@@ -155,16 +155,15 @@
       </div>
       <div class="purchase">
         <div class="gets typed">
-          <ul aria-label="What you get">
-            <li><span>EPUB</span><span>Download now</span></li>
-            <li><span>PDF</span><span>Download now</span></li>
-          </ul>
+          <!-- The PDF and EPUB are always included: checked, and locked on. -->
+          <label class="add in" for="pdf"><input type="checkbox" id="pdf" checked disabled><span>PDF (printable)</span><span>Download now</span></label>
+          <label class="add in" for="epub"><input type="checkbox" id="epub" checked disabled><span>EPUB (ebook)</span><span>Download now</span></label>
           <label class="add" for="paperback"><input type="checkbox" id="paperback"><span>Add the paperback</span><span>+ $22.99</span></label>
         </div>
         <!-- Prices and checkout addresses live here, one for the downloads and one with the paperback added.
              data-price-paperback is the total for both ($24.99 + $22.99); the add-on price is also in the checkbox row. While a checkout address is empty the button says "Coming soon". -->
         <div class="pay" id="pay" data-price="$24.99" data-checkout="" data-price-paperback="$47.98" data-checkout-paperback="">
-          <p class="price" aria-live="polite"><span id="amount">$24.99</span> <small id="covers">EPUB and PDF</small></p>
+          <p class="price" aria-live="polite"><span id="amount">$24.99</span> <small id="covers">PDF and EPUB</small></p>
           <a class="buy off" id="buy">Buy the diary<small>Coming soon</small></a>
         </div>
         <p class="year">Comes with a code for the online half of the game, good for one year from first use.</p>
@@ -186,7 +185,7 @@
         <div><dt class="typed">Does it expire?</dt><dd>The online half does: answer checks, hints, Jack&rsquo;s texts and downloads stop one year after you first use your code. Any files you&rsquo;ve downloaded are yours to keep, and so is the paperback.</dd></div>
         <div><dt class="typed">Is this really his diary?</dt><dd>No. The places and many of the people are real, but every word in Oswald&rsquo;s hand is invented.</dd></div>
         <div><dt class="typed">Can I get it in print?</dt><dd>Yes. Add the paperback to your order for $22.99, US shipping included. We mail to US addresses only.</dd></div>
-        <div><dt class="typed">Can I buy only the paperback?</dt><dd>No. It&rsquo;s an add-on to the EPUB and PDF.</dd></div>
+        <div><dt class="typed">Can I buy only the paperback?</dt><dd>No. It&rsquo;s an add-on to the PDF and EPUB.</dd></div>
       </dl>
     </section>
   </main>
@@ -204,7 +203,7 @@
     function show() {
       var on = box.checked, url = on ? pay.checkoutPaperback : pay.checkout, open = /^https:\/\//.test(url);
       amount.textContent = on ? pay.pricePaperback : pay.price;
-      covers.textContent = on ? "EPUB, PDF and paperback, US shipping included" : "EPUB and PDF";
+      covers.textContent = on ? "PDF, EPUB and paperback, US shipping included" : "PDF and EPUB";
       buy.classList.toggle("off", !open);
       buy.querySelector("small").hidden = open;
       if (open) buy.href = url; else buy.removeAttribute("href");
