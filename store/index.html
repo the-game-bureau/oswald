@@ -76,8 +76,9 @@
 
 
   .shelf { margin-top: 1rem; border-top: 1px solid var(--rule); }
-  .book { display: grid; grid-template-columns: 74px 1fr; gap: 1.3rem; padding: 1.5rem 0; border-bottom: 1px solid var(--rule); }
-  .spine { width: 66px; height: 96px; margin-top: 4px; border-radius: 2px 4px 4px 2px; background: #1b221c;
+  .book { display: grid; grid-template-columns: 104px 1fr; gap: 1.4rem; padding: 1.5rem 0; border-bottom: 1px solid var(--rule); }
+  .cover { display: block; width: 96px; height: auto; margin-top: 4px; border-radius: 1px 3px 3px 1px; box-shadow: 0 10px 22px rgba(0,0,0,.6); }
+  .spine { width: 96px; height: 144px; margin-top: 4px; border-radius: 2px 4px 4px 2px; background: #1b221c;
     box-shadow: inset 6px 0 0 rgba(0,0,0,.35), 0 10px 22px rgba(0,0,0,.6); display: grid; place-items: center;
     font-family: var(--type); font-size: .75rem; color: var(--paper-edge); text-align: center; line-height: 1.2; padding: 6px; }
   .book.ours .spine { background: #4a2f1c; color: #e3c58a; }
@@ -87,7 +88,7 @@
   .book .go { display: inline-block; margin-top: .7rem; font-family: var(--type); color: var(--paper); text-decoration-color: var(--rust); text-underline-offset: 5px; }
   .book .go small { color: var(--muted); font-size: .8125rem; }
   .disclose { margin-top: 1.6rem; color: var(--muted); font-size: .9375rem; }
-  @media (max-width: 480px) { .book { grid-template-columns: 1fr; gap: .6rem; } .spine { display: none; } }
+  @media (max-width: 480px) { .book { grid-template-columns: 72px 1fr; gap: 1rem; } .cover, .spine { width: 72px; } .spine { height: 108px; font-size: .6875rem; } }
 </style>
 </head>
 <body>
@@ -98,7 +99,7 @@
     <p class="lead">A small shelf on 1963, Oswald and New Orleans. Mostly books. The diary comes first.</p>
     <div class="shelf">
       <article class="book ours">
-        <div class="spine" aria-hidden="true">DIARY<br>1963</div>
+        <img class="cover" src="/assets/store/oswalds-diary.jpg" alt="Oswald&rsquo;s Diary cover" width="300" height="400" loading="lazy">
         <div>
           <h3>Oswald&rsquo;s Diary</h3>
           <p class="by">The Game Bureau</p>
@@ -107,9 +108,9 @@
         </div>
       </article>
       <!-- Amazon books. To add one, copy a whole <article class="book"> below and change the title, author, line and the link.
-           Link format: https://www.amazon.com/dp/ISBN10?tag=nolanatives-20 . Keep "(paid link)". No prices or Amazon cover images. -->
+           Link format: https://www.amazon.com/dp/ISBN10?tag=nolanatives-20 . Keep "(paid link)". No prices. Covers: only images Kevin supplies, in /assets/store/, as <img class="cover">; without one, keep the <div class="spine"> placeholder. -->
       <article class="book">
-        <div class="spine" aria-hidden="true">Dr. Mary&rsquo;s Monkey</div>
+        <img class="cover" src="/assets/store/dr-marys-monkey.jpg" alt="Dr. Mary&rsquo;s Monkey cover" width="291" height="450" loading="lazy">
         <div>
           <h3>Dr. Mary&rsquo;s Monkey</h3>
           <p class="by">Edward T. Haslam &middot; Trine Day</p>
@@ -118,7 +119,7 @@
         </div>
       </article>
       <article class="book">
-        <div class="spine" aria-hidden="true">Me &amp; Lee</div>
+        <img class="cover" src="/assets/store/me-and-lee.jpg" alt="Me &amp; Lee cover" width="320" height="480" loading="lazy">
         <div>
           <h3>Me &amp; Lee</h3>
           <p class="by">Judyth Vary Baker &middot; Trine Day</p>
