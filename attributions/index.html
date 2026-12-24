@@ -56,6 +56,9 @@
   .credit dl { display: grid; grid-template-columns: max-content 1fr; gap: .15rem 1rem; margin-top: .5rem; font-size: 1rem; }
   .credit dt { color: var(--muted); }
   .credit dd { overflow-wrap: anywhere; }
+  .credit .original { margin-top: 1.2rem; }
+  .credit .original img { display: block; width: calc(100% - 8px); max-width: 640px; height: auto; margin: 4px; box-shadow: 0 0 0 4px #fff, 0 12px 30px rgba(0,0,0,.7); }
+  .credit .original figcaption { margin-top: .8rem; font-size: .9375rem; color: var(--muted); }
 
   footer { margin-top: 4rem; padding: 0 28px 28px; color: var(--muted); font-size: .9375rem; text-align: center; line-height: 1.9; }
   footer a { color: var(--paper-edge); }
@@ -93,9 +96,13 @@
           <dt>Used as</dt><dd>Home page mugshot (the front view)</dd>
           <dt>By</dt><dd>New Orleans Police Department</dd>
           <dt>Original</dt><dd>Three views on one print: right profile, front, and full length. Taken after his arrest for disturbing the peace while handing out &ldquo;Hands Off Cuba&rdquo; flyers.</dd>
-          <dt>Source</dt><dd><a href="https://emuseum.jfk.org/objects/38202/booking-photo-of-lee-harvey-oswald-taken-by-the-new-orleans">The Sixth Floor Museum at Dealey Plaza</a>, Jerry Lankford Collection</dd>
-          <dt>Changes</dt><dd>Front view only</dd>
+          <dt>Source</dt><dd>Jerry Lankford Collection / <a href="https://emuseum.jfk.org/objects/38202/booking-photo-of-lee-harvey-oswald-taken-by-the-new-orleans">The Sixth Floor Museum at Dealey Plaza</a></dd>
+          <dt>Changes</dt><dd>Home page uses the front view only</dd>
         </dl>
+        <figure class="original">
+          <img src="/assets/oswald-new-orleans-booking-photo-1963.jpg" width="800" height="478" alt="The original booking photo: Lee Harvey Oswald in right profile, from the front holding the police placard, and standing full length" loading="lazy">
+          <figcaption>The original print, three views. New Orleans Police Department, 1963. Jerry Lankford Collection / The Sixth Floor Museum at Dealey Plaza.</figcaption>
+        </figure>
       </div>
     </article>
     <article class="credit">
