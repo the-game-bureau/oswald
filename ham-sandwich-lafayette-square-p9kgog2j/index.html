@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oswald's Diary</title>
-<meta name="description" content="Oswald's Diary is a game in book form. One price for the paperback, the EPUB and the PDF.">
+<meta name="description" content="Oswald's Diary is a game in book form. The EPUB and PDF to download, with an optional paperback.">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Oswald's Diary: a game in book form">
-<meta property="og:description" content="One price for all three: the paperback, the EPUB and the PDF.">
+<meta property="og:description" content="The EPUB and PDF to download, with an optional paperback.">
 <meta property="og:image" content="https://oswaldsdiary.com/assets/diary-cover.jpg">
 <meta name="theme-color" content="#060a07">
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
@@ -76,11 +76,18 @@
 
   .purchase { grid-area: buy; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; align-items: center;
     margin-top: 1.6rem; }
-  .gets { list-style: none; font-size: 1.0625rem; border-top: 1px solid var(--rule); }
-  .gets li { display: flex; justify-content: space-between; gap: 1rem; padding: .55rem 2px .45rem; border-bottom: 1px solid var(--rule); }
-  .gets li span:first-child { color: var(--paper); }
+  .gets { font-size: 1.0625rem; border-top: 1px solid var(--rule); }
+  .gets ul { list-style: none; }
+  .gets li, .add { display: flex; justify-content: space-between; gap: .7rem; padding: .55rem 2px .45rem; border-bottom: 1px solid var(--rule); }
+  .gets li span:first-child, .add span:first-of-type { color: var(--paper); }
+  .add { align-items: center; min-height: 48px; cursor: pointer; }
+  .add span:first-of-type { flex: 1; white-space: nowrap; }
+  .add input { flex: none; appearance: none; width: 22px; height: 22px; margin: -2px 0 0; display: grid; place-content: center; cursor: pointer;
+    background: rgba(6,10,7,.82); border: 1px solid var(--gaslight); border-radius: 2px; }
+  .add input:checked { background: var(--rust-deep); border-color: #b05a30; }
+  .add input:checked::after { content: ""; width: 6px; height: 11px; margin-top: -3px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
   .pay { text-align: center; }
-  .price { font-family: var(--type); font-size: 2.4rem; line-height: 1.1; color: var(--paper); }
+  .price { font-family: var(--type); font-size: 2rem; line-height: 1.1; color: var(--paper); }
   .price small { display: block; font-size: 1rem; line-height: 1.35; color: var(--paper-edge); margin-top: .1rem; text-wrap: balance; }
   .year { grid-column: 1 / -1; margin-top: 1.1rem; font-size: 1rem; line-height: 1.45; color: var(--paper-edge); text-wrap: balance; }
 
@@ -91,8 +98,8 @@
     font-family: var(--type); font-size: 1.125rem; letter-spacing: .14em; text-transform: uppercase; text-decoration: none;
     box-shadow: 0 8px 24px rgba(0,0,0,.45); transition: background .15s ease; }
   .buy small { font-size: .875rem; letter-spacing: .1em; }
-  span.buy { background: rgba(6,10,7,.74); color: var(--gaslight); border-color: rgba(143,165,150,.55); box-shadow: none; }
-  a.buy:hover { background: #9a4722; border-color: #b05a30; }
+  .buy.off { background: rgba(6,10,7,.74); color: var(--gaslight); border-color: rgba(143,165,150,.55); box-shadow: none; }
+  .buy:not(.off):hover { background: #9a4722; border-color: #b05a30; }
 
   /* --- Panels on the night, like the home page's lock --- */
   .panel { margin-bottom: clamp(1.25rem, 2.5vw, 2rem); padding: clamp(1.75rem, 3.5vw, 2.75rem);
@@ -147,15 +154,18 @@
         <p>The puzzles are on the page. The answers are on the streets of New Orleans. The game won&rsquo;t play anywhere else on planet Earth.</p>
       </div>
       <div class="purchase">
-        <ul class="gets typed" aria-label="What you get for one price">
-          <li><span>Paperback</span><span>Mailed to you</span></li>
-          <li><span>EPUB</span><span>Download now</span></li>
-          <li><span>PDF</span><span>Download now</span></li>
-        </ul>
-        <div class="pay">
-          <p class="price">$24.99 <small>For all three, US shipping included</small></p>
-          <!-- To open sales: put the checkout address in data-checkout. While it is empty the button says "Coming soon". -->
-          <span class="buy" data-checkout="">Buy the book<small>Coming soon</small></span>
+        <div class="gets typed">
+          <ul aria-label="What you get">
+            <li><span>EPUB</span><span>Download now</span></li>
+            <li><span>PDF</span><span>Download now</span></li>
+          </ul>
+          <label class="add" for="paperback"><input type="checkbox" id="paperback"><span>Add the paperback</span><span>Mailed</span></label>
+        </div>
+        <!-- Prices and checkout addresses live here, one for the downloads and one with the paperback added.
+             An empty price shows "Price to come". While a checkout address is empty the button says "Coming soon". -->
+        <div class="pay" id="pay" data-price="" data-checkout="" data-price-paperback="" data-checkout-paperback="">
+          <p class="price" aria-live="polite"><span id="amount">Price to come</span> <small id="covers">EPUB and PDF</small></p>
+          <a class="buy off" id="buy">Buy the diary<small>Coming soon</small></a>
         </div>
         <p class="year">Comes with a code for the online half of the game, good for one year from first use.</p>
       </div>
@@ -173,10 +183,10 @@
     <section class="panel" aria-labelledby="q-title">
       <h2 id="q-title">Before you buy</h2>
       <dl>
-        <div><dt class="typed">Does it expire?</dt><dd>The online half does: answer checks, hints, Jack&rsquo;s texts and downloads stop one year after you first use your code. The paperback and any files you&rsquo;ve downloaded are yours to keep.</dd></div>
+        <div><dt class="typed">Does it expire?</dt><dd>The online half does: answer checks, hints, Jack&rsquo;s texts and downloads stop one year after you first use your code. Any files you&rsquo;ve downloaded are yours to keep, and so is the paperback.</dd></div>
         <div><dt class="typed">Is this really his diary?</dt><dd>No. The places and many of the people are real, but every word in Oswald&rsquo;s hand is invented.</dd></div>
-        <div><dt class="typed">Can I buy just one format?</dt><dd>No. It&rsquo;s one price for all three.</dd></div>
-        <div><dt class="typed">Where do you ship?</dt><dd>US addresses only.</dd></div>
+        <div><dt class="typed">Can I get it in print?</dt><dd>Yes. Add the paperback to your order. We mail to US addresses only.</dd></div>
+        <div><dt class="typed">Can I buy only the paperback?</dt><dd>No. It&rsquo;s an add-on to the EPUB and PDF.</dd></div>
       </dl>
     </section>
   </main>
@@ -187,13 +197,21 @@
   </footer>
 <script>
   document.getElementById("yr").textContent = new Date().getFullYear();
-  // Put the checkout address in data-checkout and the button goes live.
-  var url = document.querySelector("[data-checkout]").dataset.checkout;
-  if (/^https:\/\//.test(url)) document.querySelectorAll("[data-checkout]").forEach(function (el) {
-    var a = document.createElement("a");
-    a.className = "buy"; a.href = url; a.textContent = "Buy the book";
-    el.replaceWith(a);
-  });
+  // The paperback box switches the price and the checkout address.
+  (function () {
+    var box = document.getElementById("paperback"), pay = document.getElementById("pay").dataset,
+        buy = document.getElementById("buy"), amount = document.getElementById("amount"), covers = document.getElementById("covers");
+    function show() {
+      var on = box.checked, url = on ? pay.checkoutPaperback : pay.checkout, open = /^https:\/\//.test(url);
+      amount.textContent = (on ? pay.pricePaperback : pay.price) || "Price to come";
+      covers.textContent = on ? "EPUB, PDF and paperback" : "EPUB and PDF";
+      buy.classList.toggle("off", !open);
+      buy.querySelector("small").hidden = open;
+      if (open) buy.href = url; else buy.removeAttribute("href");
+    }
+    box.addEventListener("change", show);
+    show();
+  })();
 </script>
 </body>
 </html>
