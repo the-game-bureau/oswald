@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The 1963 File | Oswald's Diary</title>
+<meta name="description" content="A weekly letter from Jack Martin about what happened that week in 1963.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://oswaldsdiary.com/newsletter/">
+<meta name="theme-color" content="#060a07">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" href="/favicon-32.png?v=2" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Playfair+Display:wght@700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+  /* Signup for Jack's weekly newsletter. A separate list from the release signup at /112723/. */
+  :root {
+    --night: #060a07;
+    --gaslight: #a7b2a8;
+    --paper: #cfd2c6;
+    --paper-edge: #a9ae9f;
+    --muted: #8d9384;
+    --blood: #d13a28;
+    --ink: #8fa596;
+    --rust: #c8743f;
+    --rust-deep: #8a3f1c;
+    --serif: "Playfair Display", Georgia, serif;
+    --body: "Source Serif 4", "Source Serif Pro", Georgia, serif;
+    --type: "Special Elite", "Courier New", monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { min-height: 100svh; display: flex; flex-direction: column; background: var(--night); color: var(--paper);
+    font-family: var(--body); font-optical-sizing: auto; font-size: clamp(1.125rem, .875rem + .5vw, 1.3125rem); line-height: 1.6;
+    -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--gaslight); outline-offset: 4px; }
+
+  .sky { position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(ellipse 50% 60% at 50% 50%, rgba(6,10,7,.35), rgba(6,10,7,.75) 85%),
+      linear-gradient(180deg, rgba(6,10,7,.5), rgba(6,10,7,.38) 40%, rgba(6,10,7,.8) 92%),
+      url("/assets/pirates-alley-night.jpg") center 78% / cover no-repeat;
+    filter: saturate(.6) brightness(.8); }
+
+  .home { width: 100%; max-width: 1180px; margin: 0 auto; padding: 22px 32px 0; }
+  .home a { display: inline-flex; align-items: baseline; gap: .3em; padding: 6px 0; text-decoration: none;
+    font-family: var(--serif); font-weight: 700; font-size: 1.6rem; line-height: 1; color: var(--paper); }
+  .home a span { font-family: var(--type); font-weight: 400; font-size: .9em; color: var(--rust); -webkit-text-stroke: .025em var(--rust); }
+
+  main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 2rem 20px 3rem; }
+  .notice { width: 100%; max-width: 34rem; text-align: center; padding: clamp(1.75rem, 4vw, 2.75rem);
+    background: rgba(6,10,7,.74); border: 1px solid rgba(143,165,150,.3); border-radius: 3px;
+    box-shadow: 0 18px 40px rgba(0,0,0,.45); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+  .tag { font-family: var(--type); color: var(--ink); letter-spacing: .02em; font-size: 1.0625rem; }
+  h1 { margin-top: .6rem; font-family: var(--serif); font-size: clamp(1.9rem, 1.3rem + 2vw, 2.6rem); line-height: 1.1; text-wrap: balance; }
+  .what { margin-top: 1rem; color: var(--paper); text-wrap: pretty; }
+
+  form { margin-top: 1.6rem; display: flex; gap: 10px; }
+  input[type=email] { flex: 1 1 auto; min-width: 0; min-height: 56px; padding: 0 14px;
+    background: rgba(6,10,7,.82); color: var(--paper); border: 1px solid rgba(143,165,150,.7); border-radius: 2px;
+    font-family: var(--type); font-size: 1.0625rem; box-shadow: inset 0 2px 10px rgba(0,0,0,.6); transition: border-color .2s ease; }
+  input[type=email]::placeholder { color: var(--muted); opacity: 1; }
+  input[type=email]:focus { outline: none; border-color: var(--gaslight); }
+  button { min-height: 56px; padding: 10px 24px; cursor: pointer; white-space: nowrap;
+    background: var(--rust-deep); color: #fff; border: 1px solid #a04c26; border-radius: 2px;
+    font-family: var(--type); font-size: 1.0625rem; letter-spacing: .18em; text-transform: uppercase;
+    box-shadow: 0 8px 24px rgba(0,0,0,.45); transition: background .15s ease; }
+  button:hover { background: #9a4722; border-color: #b05a30; }
+  button[disabled] { cursor: default; }
+  form button:focus:not(:focus-visible) { outline: none; }
+  .msg { min-height: 1.5em; margin-top: .9rem; font-family: var(--type); font-size: min(1.0625rem, 3.9vw); white-space: nowrap; height: 1.5em; line-height: 1.5; }
+  .msg.bad { color: var(--blood); }
+  .msg.ok { color: var(--ink); }
+  .msg.in { animation: msg-in .35s ease both; }
+  @keyframes msg-in { from { opacity: 0; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .msg.in { animation: none; } }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+
+  footer { padding: 0 24px 26px; color: var(--muted); font-size: .9375rem; text-align: center; line-height: 1.6; }
+  footer p { margin: 0; }
+  footer .legal { white-space: nowrap; font-size: min(1em, 3.6vw); }
+  footer a { color: var(--paper-edge); text-decoration-color: rgba(169,174,159,.4); text-underline-offset: 3px; }
+  footer a:hover { color: var(--gaslight); }
+  .foot-name { font-family: var(--type); color: var(--ink); letter-spacing: .03em; }
+  footer .fp { white-space: nowrap; }
+
+  @media (max-width: 560px) {
+    .home { padding: 14px 18px 0; }
+    .home a { font-size: 1.4rem; }
+    form { flex-direction: column; }
+    button { width: 100%; }
+    footer p + p { margin-top: .6rem; }
+    footer .fp { display: block; white-space: normal; }
+    footer .dot { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div>
+<p class="home"><a href="/">Oswald&rsquo;s <span>Diary</span></a></p>
+<main>
+  <section class="notice" aria-labelledby="title">
+    <h1 id="title">Get a letter from Jack.</h1>
+    <p class="what">Once a week, Jack Martin writes about what happened that week in 1963. Kennedy, Oswald and New Orleans. The history is real.</p>
+    <!-- data-endpoint: the signup Worker (tools/signup-worker/worker.js). -->
+    <form id="signup" data-endpoint="https://oswald-signup.kevinmkolb.workers.dev/newsletter" novalidate>
+      <label for="email" class="sr-only">Email address</label>
+      <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="Email address" required aria-describedby="msg">
+      <label class="hp" aria-hidden="true">Leave empty <input name="company" tabindex="-1" autocomplete="off"></label>
+      <button type="submit">Sign up</button>
+    </form>
+    <p class="msg" id="msg" aria-live="polite"></p>
+  </section>
+</main>
+<footer>
+    <p><span class="foot-name">Oswald&rsquo;s Diary</span> is a work of fiction inspired by historical events.</p>
+    <p class="legal"><a href="/attributions/">Attributions</a> &middot; <a href="/contact/">Contact</a> &middot; &copy; <span id="yr">2026</span> <a href="https://thegamebureau.com">The Game Bureau</a></p>
+</footer>
+<script>
+  document.getElementById("yr").textContent = new Date().getFullYear();
+  (function () {
+    var form = document.getElementById("signup"), email = document.getElementById("email"),
+        msg = document.getElementById("msg"), btn = form.querySelector("button");
+    function say(text, kind) { msg.className = "msg"; void msg.offsetWidth; msg.textContent = text; msg.className = "msg in" + (kind ? " " + kind : ""); }
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var v = email.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { say("Address not valid.", "bad"); email.focus(); return; }
+      if (form.company.value) { say("Got it. Check your email.", "ok"); return; }
+      var url = form.dataset.endpoint;
+      if (!url) { say("Not received. Signups not open.", "bad"); return; }
+      btn.disabled = true;
+      fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: v, company: form.company.value }) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) {
+          if (r.ok) { say("Got it. Check your email.", "ok"); }
+          else say(r.status == 400 ? "Address not valid." : r.status == 429 ? "Too many tries. Wait an hour." : "Not received. Try again.", "bad"); }); })
+        .catch(function () { say("Not received. Try again.", "bad"); })
+        .then(function () { btn.disabled = false; });
+    });
+  })();
+</script>
+</body>
+</html>
