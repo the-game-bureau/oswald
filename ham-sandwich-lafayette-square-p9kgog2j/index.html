@@ -87,7 +87,7 @@
   .add input:checked { background: var(--rust-deep); border-color: #b05a30; }
   .add input:checked::after { content: ""; width: 6px; height: 11px; margin-top: -3px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
   .pay { text-align: center; }
-  .price { font-family: var(--type); font-size: 2rem; line-height: 1.1; color: var(--paper); }
+  .price { font-family: var(--type); font-size: 2.4rem; line-height: 1.1; color: var(--paper); }
   .price small { display: block; font-size: 1rem; line-height: 1.35; color: var(--paper-edge); margin-top: .1rem; text-wrap: balance; }
   .year { grid-column: 1 / -1; margin-top: 1.1rem; font-size: 1rem; line-height: 1.45; color: var(--paper-edge); text-wrap: balance; }
 
@@ -162,9 +162,9 @@
           <label class="add" for="paperback"><input type="checkbox" id="paperback"><span>Add the paperback</span><span>Mailed</span></label>
         </div>
         <!-- Prices and checkout addresses live here, one for the downloads and one with the paperback added.
-             An empty price shows "Price to come". While a checkout address is empty the button says "Coming soon". -->
-        <div class="pay" id="pay" data-price="" data-checkout="" data-price-paperback="" data-checkout-paperback="">
-          <p class="price" aria-live="polite"><span id="amount">Price to come</span> <small id="covers">EPUB and PDF</small></p>
+             data-price-paperback is the total for both; while it is empty the page says the paperback price is to come. While a checkout address is empty the button says "Coming soon". -->
+        <div class="pay" id="pay" data-price="$24.99" data-checkout="" data-price-paperback="" data-checkout-paperback="">
+          <p class="price" aria-live="polite"><span id="amount">$24.99</span> <small id="covers">EPUB and PDF</small></p>
           <a class="buy off" id="buy">Buy the diary<small>Coming soon</small></a>
         </div>
         <p class="year">Comes with a code for the online half of the game, good for one year from first use.</p>
@@ -203,8 +203,8 @@
         buy = document.getElementById("buy"), amount = document.getElementById("amount"), covers = document.getElementById("covers");
     function show() {
       var on = box.checked, url = on ? pay.checkoutPaperback : pay.checkout, open = /^https:\/\//.test(url);
-      amount.textContent = (on ? pay.pricePaperback : pay.price) || "Price to come";
-      covers.textContent = on ? "EPUB, PDF and paperback" : "EPUB and PDF";
+      amount.textContent = (on && pay.pricePaperback) || pay.price;
+      covers.textContent = !on ? "EPUB and PDF" : pay.pricePaperback ? "EPUB, PDF and paperback" : "plus the paperback, price to come";
       buy.classList.toggle("off", !open);
       buy.querySelector("small").hidden = open;
       if (open) buy.href = url; else buy.removeAttribute("href");
