@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oswald's Diary</title>
-<meta name="description" content="Banquette Books &amp; Sundries: Oswald&rsquo;s Diary first, then books on 1963, Oswald and New Orleans.">
+<meta name="description" content="Banquette Books &amp; Sundries: Oswald&rsquo;s Diary, plus books and films about Kennedy, Oswald and New Orleans.">
 <link rel="canonical" href="https://oswaldsdiary.com/store/">
 <meta name="theme-color" content="#060a07">
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
@@ -43,6 +43,9 @@
   .home a { display: inline-block; padding: 8px 0; text-decoration: none; color: var(--ink); }
   h1 { margin: 2.2rem 0 .5rem; font-family: var(--serif); font-weight: 700; font-size: clamp(2.2rem, 1.6rem + 2.4vw, 3.4rem); line-height: 1.05; }
   .lead { color: var(--paper-edge); margin-bottom: 2.4rem; }
+  .jack { margin: 1rem 0 2.4rem; max-width: 36rem; font-family: var(--type); color: var(--ink); letter-spacing: .02em; line-height: 1.55; }
+  .jack .sig { margin-top: .6rem; }
+  .jack .sig::before { content: "\2014\00a0"; }
   h2 { margin: 2.6rem 0 1rem; font-family: var(--type); font-weight: 400; font-size: 1.0625rem; letter-spacing: .14em;
     text-transform: uppercase; color: var(--ink); }
 
@@ -97,7 +100,10 @@
   <p class="home"><a href="/">Oswald&rsquo;s Diary</a></p>
   <main>
     <h1>Banquette Books &amp; Sundries</h1>
-    <p class="lead">A small shelf on 1963, Oswald and New Orleans. Mostly books. The diary comes first.</p>
+    <div class="jack">
+      <p>Read the diary first. I need the help. The rest are books I keep by the desk. They don&rsquo;t agree with each other, and I don&rsquo;t agree with all of them. Read them anyway.</p>
+      <p class="sig">Jack Martin</p>
+    </div>
     <div class="shelf">
       <article class="book ours">
         <img class="cover" src="/assets/store/oswalds-diary.jpg" alt="Oswald&rsquo;s Diary cover" width="300" height="400" loading="lazy">
@@ -159,7 +165,7 @@
         </div>
       </article>
       <article class="book">
-        <div class="spine" aria-hidden="true">JFK<br>1991</div>
+        <img class="cover" src="/assets/store/jfk-film.jpg" alt="JFK 1991 film poster" width="183" height="275" loading="lazy">
         <div>
           <h3>JFK (1991 film)</h3>
           <p class="by">Oliver Stone &middot; 4K Ultra HD + Blu-ray</p>
