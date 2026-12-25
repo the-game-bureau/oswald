@@ -186,7 +186,7 @@
     <section class="panel" aria-labelledby="q-title">
       <h2 id="q-title">Before you buy</h2>
       <dl>
-        <div><dt class="typed">Does it expire?</dt><dd>The online half does: answer checks, hints, Jack&rsquo;s texts and downloads stop one year after you first use your code. Any files you&rsquo;ve downloaded are yours to keep, and so is the paperback.</dd></div>
+        <div><dt class="typed">Does it expire?</dt><dd>The online half does: answer checks, hints, Jack&rsquo;s texts, and downloads stop one year after you first use your code. Any files you&rsquo;ve downloaded are yours to keep, and so is the paperback.</dd></div>
         <div><dt class="typed">Is this really his diary?</dt><dd>No. The places and many of the people are real, but every word in Oswald&rsquo;s hand is invented.</dd></div>
         <div><dt class="typed">Can I get it in print?</dt><dd>Yes. Add the paperback to your order for $22.99, US shipping included. We mail to US addresses only, and the paperback isn&rsquo;t sold on its own.</dd></div>
         <div><dt class="typed">Can I give it as a gift?</dt><dd>Yes. Check &ldquo;Make it a gift&rdquo; and we&rsquo;ll email you a gift link. Send it or print it whenever you&rsquo;re ready. It opens their downloads and their code.</dd></div>
@@ -209,7 +209,7 @@
     function show() {
       var on = box.checked, url = on ? pay.checkoutPaperback : pay.checkout, open = /^https:\/\//.test(url);
       amount.textContent = on ? pay.pricePaperback : pay.price;
-      covers.textContent = on ? "PDF, EPUB and paperback, US shipping included" : "PDF and EPUB";
+      covers.textContent = on ? "PDF, EPUB, and paperback, US shipping included" : "PDF and EPUB";
       how.forEach(function (h) { h.textContent = gift.checked ? "By gift link" : "Download now"; });
       note.textContent = !gift.checked ? plain :
         "We\u2019ll email you a gift link to send or print whenever you\u2019re ready. Their year starts when they first use the code." +
