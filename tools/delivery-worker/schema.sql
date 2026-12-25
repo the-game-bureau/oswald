@@ -7,6 +7,7 @@ CREATE TABLE IF NOT EXISTS orders (
   email          TEXT NOT NULL,
   name           TEXT NOT NULL DEFAULT '',
   paperback      INTEGER NOT NULL DEFAULT 0,
+  gift           INTEGER NOT NULL DEFAULT 0, -- 1 = the buyer got a gift link; token is the short one in it
   address        TEXT NOT NULL DEFAULT '',  -- mailing address, one line per row, paperback orders only
   amount         INTEGER NOT NULL,          -- cents
   livemode       INTEGER NOT NULL,          -- 0 = Stripe test order

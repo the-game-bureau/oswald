@@ -5,6 +5,10 @@ private page with the PDF, the EPUB and their code. The same link and code are e
 jack@oswaldsdiary.com, and a notice with the mailing address (paperback orders) goes to jack@oswaldsdiary.com.
 All orders are listed at `/orders`.
 
+Gifts (`gift=1`, same price): the buyer gets a gift link and a card to print, by email and on screen, instead of the
+files and code. The link opens a page for the other person with the PDF, the EPUB and the code, and shows no price or
+buyer details.
+
 `worker.js` is one Cloudflare Worker. The book files, orders and keys are never in this public repo.
 
 ## Set up (test mode)
@@ -34,7 +38,7 @@ already exist, both created 2026-12-24.
 1. Upload the finished `oswalds-diary.pdf` and `oswalds-diary.epub` to the bucket.
 2. Repeat steps 5 and 6 in Stripe's live mode, replacing both secrets. Test orders and codes stop working by themselves.
 3. On the buy page set `data-checkout="https://buy.oswaldsdiary.com/buy"` and
-   `data-checkout-paperback="https://buy.oswaldsdiary.com/buy?paperback=1"`.
+   `data-checkout-paperback="https://buy.oswaldsdiary.com/buy?paperback=1"`. The page adds `gift=1` itself.
 
 ## Rules in the code
 
