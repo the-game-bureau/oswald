@@ -158,17 +158,19 @@
       <div class="purchase">
         <div class="gets typed">
           <!-- The PDF and EPUB are always included: checked, and locked on. -->
-          <label class="add in" for="pdf"><input type="checkbox" id="pdf" checked disabled><span>PDF (printable)</span><span>Download now</span></label>
-          <label class="add in" for="epub"><input type="checkbox" id="epub" checked disabled><span>EPUB (ebook)</span><span>Download now</span></label>
+          <label class="add in" for="pdf"><input type="checkbox" id="pdf" checked disabled><span>PDF (printable)</span><span class="how">Download now</span></label>
+          <label class="add in" for="epub"><input type="checkbox" id="epub" checked disabled><span>EPUB (ebook)</span><span class="how">Download now</span></label>
           <label class="add" for="paperback"><input type="checkbox" id="paperback"><span>Add the paperback</span><span>+ $22.99</span></label>
+          <label class="add" for="gift"><input type="checkbox" id="gift"><span>Make it a gift</span><span>No extra cost</span></label>
         </div>
         <!-- Prices and checkout addresses live here, one for the downloads and one with the paperback added.
-             data-price-paperback is the total for both ($24.99 + $22.99); the add-on price is also in the checkbox row. While a checkout address is empty the button says "Coming soon". -->
+             data-price-paperback is the total for both ($24.99 + $22.99); the add-on price is also in the checkbox row. While a checkout address is empty the button says "Coming soon".
+             The gift box adds gift=1 to whichever address is used. -->
         <div class="pay" id="pay" data-price="$24.99" data-checkout="" data-price-paperback="$47.98" data-checkout-paperback="">
           <p class="price" aria-live="polite"><span id="amount">$24.99</span> <small id="covers">PDF and EPUB</small></p>
           <a class="buy off" id="buy">Buy the diary<small>Coming soon</small></a>
         </div>
-        <p class="year">Comes with a code for the online half of the game, good for one year from first use.</p>
+        <p class="year" id="note" aria-live="polite">Comes with a code for the online half of the game, good for one year from first use.</p>
       </div>
     </section>
 
@@ -186,8 +188,8 @@
       <dl>
         <div><dt class="typed">Does it expire?</dt><dd>The online half does: answer checks, hints, Jack&rsquo;s texts and downloads stop one year after you first use your code. Any files you&rsquo;ve downloaded are yours to keep, and so is the paperback.</dd></div>
         <div><dt class="typed">Is this really his diary?</dt><dd>No. The places and many of the people are real, but every word in Oswald&rsquo;s hand is invented.</dd></div>
-        <div><dt class="typed">Can I get it in print?</dt><dd>Yes. Add the paperback to your order for $22.99, US shipping included. We mail to US addresses only.</dd></div>
-        <div><dt class="typed">Can I buy only the paperback?</dt><dd>No. It&rsquo;s an add-on to the PDF and EPUB.</dd></div>
+        <div><dt class="typed">Can I get it in print?</dt><dd>Yes. Add the paperback to your order for $22.99, US shipping included. We mail to US addresses only, and the paperback isn&rsquo;t sold on its own.</dd></div>
+        <div><dt class="typed">Can I give it as a gift?</dt><dd>Yes. Check &ldquo;Make it a gift&rdquo; and we&rsquo;ll email you a gift link. Send it or print it whenever you&rsquo;re ready. It opens their downloads and their code.</dd></div>
       </dl>
     </section>
   </main>
@@ -199,19 +201,25 @@
   </footer>
 <script>
   document.getElementById("yr").textContent = new Date().getFullYear();
-  // The paperback box switches the price and the checkout address.
+  // The paperback box switches the price and the checkout address. The gift box changes the wording and marks the order as a gift.
   (function () {
     var box = document.getElementById("paperback"), pay = document.getElementById("pay").dataset,
-        buy = document.getElementById("buy"), amount = document.getElementById("amount"), covers = document.getElementById("covers");
+        buy = document.getElementById("buy"), amount = document.getElementById("amount"), covers = document.getElementById("covers"),
+        gift = document.getElementById("gift"), note = document.getElementById("note"), plain = note.textContent, how = document.querySelectorAll(".how");
     function show() {
       var on = box.checked, url = on ? pay.checkoutPaperback : pay.checkout, open = /^https:\/\//.test(url);
       amount.textContent = on ? pay.pricePaperback : pay.price;
       covers.textContent = on ? "PDF, EPUB and paperback, US shipping included" : "PDF and EPUB";
+      how.forEach(function (h) { h.textContent = gift.checked ? "By gift link" : "Download now"; });
+      note.textContent = !gift.checked ? plain :
+        "We\u2019ll email you a gift link to send or print whenever you\u2019re ready. Their year starts when they first use the code." +
+        (on ? " The paperback goes to the US address you enter at checkout." : "");
       buy.classList.toggle("off", !open);
       buy.querySelector("small").hidden = open;
-      if (open) buy.href = url; else buy.removeAttribute("href");
+      if (open) buy.href = url + (gift.checked ? (url.indexOf("?") < 0 ? "?" : "&") + "gift=1" : ""); else buy.removeAttribute("href");
     }
     box.addEventListener("change", show);
+    gift.addEventListener("change", show);
     show();
   })();
 </script>
