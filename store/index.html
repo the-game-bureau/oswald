@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oswald's Diary</title>
+<meta name="description" content="Jack Martin&rsquo;s Dossier: Oswald&rsquo;s Diary, plus books and films about Kennedy, Oswald and New Orleans.">
+<link rel="canonical" href="https://oswaldsdiary.com/store/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Oswald's Diary">
+<meta property="og:url" content="https://oswaldsdiary.com/store/">
+<meta property="og:title" content="Jack Martin&rsquo;s Dossier">
+<meta property="og:description" content="Read the diary first. Then the books I keep by the desk.">
+<meta property="og:image" content="https://oswaldsdiary.com/assets/og-store.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Oswald's Diary in front of books about Kennedy, Oswald and New Orleans, over a night alley. Jack Martin's Dossier.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Jack Martin&rsquo;s Dossier">
+<meta name="twitter:description" content="Read the diary first. Then the books I keep by the desk.">
+<meta name="twitter:image" content="https://oswaldsdiary.com/assets/og-store.jpg">
+<meta name="theme-color" content="#060a07">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" href="/favicon-32.png?v=2" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Playfair+Display:wght@700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Shared with the home page */
+    --night: #060a07;
+    --night-2: #0d130e;
+    --gaslight: #a7b2a8;
+    --paper: #cfd2c6;
+    --paper-edge: #a9ae9f;
+    --muted: #8d9384;
+    --ink: #8fa596;
+    --rust: #c8743f;
+    --rust-deep: #8a3f1c;
+    --rule: rgba(143,165,150,.35);
+    --serif: "Playfair Display", Georgia, serif;
+    --body: "Source Serif 4", "Source Serif Pro", Georgia, serif;
+    --type: "Special Elite", "Courier New", monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--night); color: var(--paper); font-family: var(--body); font-optical-sizing: auto;
+    font-size: clamp(1.125rem, 1rem + .25vw, 1.25rem); line-height: 1.6;
+    -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration-color: rgba(169,174,159,.5); text-underline-offset: 3px; }
+  a:hover { color: var(--ink); text-decoration-color: currentColor; }
+  :focus-visible { outline: 2px solid var(--gaslight); outline-offset: 4px; }
+
+  .wrap { width: 100%; max-width: 820px; margin: 0 auto; padding: 0 28px; }
+  .home { padding-top: 28px; font-family: var(--type); }
+  .home a { display: inline-block; padding: 8px 0; text-decoration: none; color: var(--ink); }
+  h1 { margin: 2.2rem 0 .5rem; font-family: var(--serif); font-weight: 700; font-size: clamp(2.2rem, 1.6rem + 2.4vw, 3.4rem); line-height: 1.05; }
+  .lead { color: var(--paper-edge); margin-bottom: 2.4rem; }
+  .jack { margin: 1rem 0 2.4rem; max-width: 36rem; font-family: var(--type); color: var(--ink); letter-spacing: .02em; line-height: 1.55; }
+  .jack .sig { margin-top: .6rem; }
+  .jack .sig::before { content: "\2014\00a0"; }
+  h2 { margin: 2.6rem 0 1rem; font-family: var(--type); font-weight: 400; font-size: 1.0625rem; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--ink); }
+
+  /* One credit. Copy an <article class="credit"> block to add another. */
+  .credit { display: grid; grid-template-columns: 132px 1fr; gap: 1.4rem; align-items: start;
+    padding: 1.4rem 0; border-top: 1px solid var(--rule); }
+  .credit:last-of-type { border-bottom: 1px solid var(--rule); }
+  .credit.no-thumb { grid-template-columns: 1fr; }
+  .credit img { display: block; width: 124px; height: auto; margin: 4px; box-shadow: 0 0 0 4px #fff, 0 12px 30px rgba(0,0,0,.7); }
+  .credit h3 { font-family: var(--body); font-weight: 600; font-size: 1.125rem; line-height: 1.4; }
+  .credit dl { display: grid; grid-template-columns: max-content 1fr; gap: .15rem 1rem; margin-top: .5rem; font-size: 1rem; }
+  .credit dt { color: var(--muted); }
+  .credit dd { overflow-wrap: anywhere; }
+
+  footer { margin-top: 4rem; padding: 0 28px 28px; color: var(--muted); font-size: .9375rem; text-align: center; line-height: 1.9; }
+  footer a { color: var(--paper-edge); }
+  .foot-name { font-family: var(--type); color: var(--ink); letter-spacing: .03em; }
+
+  @media (max-width: 560px) {
+    .credit { grid-template-columns: 1fr; }
+    .credit dl { grid-template-columns: 1fr; gap: 0; }
+    .credit dd { margin-bottom: .4rem; }
+  }
+  /* Footer: three lines; on narrow screens the middle line breaks at the dot */
+  footer p { margin: 0; }
+  footer .links, footer .legal { white-space: nowrap; font-size: min(1em, calc((100vw - 60px) / 19.5)); }
+  footer .links .fb { display: inline-block; vertical-align: -.12em; text-decoration: none; }
+  footer .links .fb svg { display: block; }
+  footer .fp { white-space: nowrap; }
+  @media (max-width: 760px) { footer p { line-height: 1.5; } footer p + p { margin-top: .6rem; } footer .fp { display: block; white-space: normal; } footer .dot { display: none; } }
+
+
+  .shelf { margin-top: 1rem; border-top: 1px solid var(--rule); }
+  .book { display: grid; grid-template-columns: 104px 1fr; gap: 1.4rem; padding: 1.5rem 0; border-bottom: 1px solid var(--rule); }
+  .cover { display: block; width: 96px; height: auto; margin-top: 4px; border-radius: 1px 3px 3px 1px; box-shadow: 0 10px 22px rgba(0,0,0,.6); }
+  .spine { width: 96px; height: 144px; margin-top: 4px; border-radius: 2px 4px 4px 2px; background: #1b221c;
+    box-shadow: inset 6px 0 0 rgba(0,0,0,.35), 0 10px 22px rgba(0,0,0,.6); display: grid; place-items: center;
+    font-family: var(--type); font-size: .75rem; color: var(--paper-edge); text-align: center; line-height: 1.2; padding: 6px; }
+  .book.ours .spine { background: #4a2f1c; color: #e3c58a; }
+  .book h3 { font-family: var(--serif); font-weight: 700; font-size: 1.35rem; line-height: 1.2; }
+  .book .by { margin-top: .2rem; font-family: var(--type); color: var(--ink); font-size: .9375rem; letter-spacing: .02em; }
+  .book p.desc { margin-top: .55rem; }
+  .book .go { display: inline-block; margin-top: .7rem; font-family: var(--type); color: var(--paper); text-decoration-color: var(--rust); text-underline-offset: 5px; }
+  .book .go small { color: var(--muted); font-size: .8125rem; }
+  main h2 { margin-top: 3rem; }
+  .disclose { margin-top: 1.6rem; color: var(--muted); font-size: .9375rem; }
+  @media (max-width: 480px) { .book { grid-template-columns: 72px 1fr; gap: 1rem; } .cover, .spine { width: 72px; } .spine { height: 108px; font-size: .6875rem; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="home"><a href="/">Oswald&rsquo;s Diary</a></p>
+  <main>
+    <h1>Jack Martin&rsquo;s Dossier</h1>
+    <div class="jack">
+      <p>Read the diary first. I need the help. The rest are books I keep by the desk. They don&rsquo;t agree with each other, and I don&rsquo;t agree with all of them. Read them anyway.</p>
+      <p class="sig">Jack Martin</p>
+    </div>
+    <div class="shelf">
+      <article class="book ours">
+        <img class="cover" src="/assets/store/oswalds-diary.jpg" alt="Oswald&rsquo;s Diary cover" width="300" height="400" loading="lazy">
+        <div>
+          <h3>Oswald&rsquo;s Diary</h3>
+          <p class="by">The Game Bureau</p>
+          <p class="desc">A puzzle book, and a walk through New Orleans. Not out yet.</p>
+          <a class="go" href="/">Find the diary</a>
+        </div>
+      </article>
+    </div>
+    <h2>Kennedy and Oswald</h2>
+    <div class="shelf">
+      <!-- Amazon books. To add one, copy a whole <article class="book"> below and change the title, author, line and the link.
+           Link format: https://www.amazon.com/dp/ISBN10?tag=nolanatives-20 . Keep "(paid link)". No prices. Covers: only images Kevin supplies, in /assets/store/, as <img class="cover">; without one, keep the <div class="spine"> placeholder. -->
+      <article class="book">
+        <img class="cover" src="/assets/store/dr-marys-monkey.jpg" alt="Dr. Mary&rsquo;s Monkey cover" width="291" height="450" loading="lazy">
+        <div>
+          <h3>Dr. Mary&rsquo;s Monkey</h3>
+          <p class="by">Edward T. Haslam &middot; Trine Day</p>
+          <p class="desc">The 1964 murder of a New Orleans doctor, and the author&rsquo;s case that it ties to secret cancer research and to Lee Harvey Oswald. His claims are disputed.</p>
+          <a class="go" href="https://www.amazon.com/dp/1634240308?tag=nolanatives-20" rel="sponsored noopener" target="_blank">On Amazon <small>(paid link)</small></a>
+        </div>
+      </article>
+      <article class="book">
+        <img class="cover" src="/assets/store/me-and-lee.jpg" alt="Me &amp; Lee cover" width="320" height="480" loading="lazy">
+        <div>
+          <h3>Me &amp; Lee</h3>
+          <p class="by">Judyth Vary Baker &middot; Trine Day</p>
+          <p class="desc">Baker&rsquo;s memoir of New Orleans in the summer of 1963, when she says she knew and loved Lee Harvey Oswald. Her account is disputed.</p>
+          <a class="go" href="https://www.amazon.com/dp/163424317X?tag=nolanatives-20" rel="sponsored noopener" target="_blank">On Amazon <small>(paid link)</small></a>
+        </div>
+      </article>
+      <article class="book">
+        <img class="cover" src="/assets/store/on-the-trail-of-the-assassins.jpg" alt="On the Trail of the Assassins cover" width="320" height="480" loading="lazy">
+        <div>
+          <h3>On the Trail of the Assassins</h3>
+          <p class="by">Jim Garrison &middot; Skyhorse</p>
+          <p class="desc">The New Orleans district attorney&rsquo;s own account of his investigation into the Kennedy assassination, and of his 1969 trial of Clay Shaw, who was acquitted.</p>
+          <a class="go" href="https://www.amazon.com/dp/1620872994?tag=nolanatives-20" rel="sponsored noopener" target="_blank">On Amazon <small>(paid link)</small></a>
+        </div>
+      </article>
+      <article class="book">
+        <img class="cover" src="/assets/store/crossfire.jpg" alt="Crossfire cover" width="320" height="483" loading="lazy">
+        <div>
+          <h3>Crossfire</h3>
+          <p class="by">Jim Marrs &middot; Basic Books</p>
+          <p class="desc">A wide survey of the case that more than one gunman was involved, and a source for Oliver Stone&rsquo;s film <i>JFK</i>. Its conclusions are disputed.</p>
+          <a class="go" href="https://www.amazon.com/dp/0465031803?tag=nolanatives-20" rel="sponsored noopener" target="_blank">On Amazon <small>(paid link)</small></a>
+        </div>
+      </article>
+      <article class="book">
+        <img class="cover" src="/assets/store/jfk-book.jpg" alt="JFK: The Book of the Film cover" width="320" height="489" loading="lazy">
+        <div>
+          <h3>JFK: The Book of the Film</h3>
+          <p class="by">Oliver Stone and Zachary Sklar &middot; Applause</p>
+          <p class="desc">The screenplay of Stone&rsquo;s 1991 film, with the research notes behind its scenes and the reactions it drew.</p>
+          <a class="go" href="https://www.amazon.com/dp/1557831270?tag=nolanatives-20" rel="sponsored noopener" target="_blank">On Amazon <small>(paid link)</small></a>
+        </div>
+      </article>
+      <article class="book">
+        <img class="cover" src="/assets/store/jfk-film.jpg" alt="JFK 1991 film poster" width="183" height="275" loading="lazy">
+        <div>
+          <h3>JFK (1991 film)</h3>
+          <p class="by">Oliver Stone &middot; 4K Ultra HD + Blu-ray</p>
+          <p class="desc">Stone&rsquo;s film of Jim Garrison&rsquo;s New Orleans investigation, in the Director&rsquo;s Cut.</p>
+          <a class="go" href="https://www.amazon.com/dp/B0F1NKG2MN?tag=nolanatives-20" rel="sponsored noopener" target="_blank">On Amazon <small>(paid link)</small></a>
+        </div>
+      </article>
+      <article class="book">
+        <img class="cover" src="/assets/store/jfk-revisited.jpg" alt="JFK Revisited cover" width="320" height="480" loading="lazy">
+        <div>
+          <h3>JFK Revisited</h3>
+          <p class="by">James DiEugenio &middot; Skyhorse</p>
+          <p class="desc">The scripts of Oliver Stone&rsquo;s 2021 documentary, with its sources. Its claims are disputed.</p>
+          <a class="go" href="https://www.amazon.com/dp/1510772871?tag=nolanatives-20" rel="sponsored noopener" target="_blank">On Amazon <small>(paid link)</small></a>
+        </div>
+      </article>
+      <article class="book">
+        <img class="cover" src="/assets/store/they-killed-our-president.jpg" alt="They Killed Our President cover" width="320" height="480" loading="lazy">
+        <div>
+          <h3>They Killed Our President</h3>
+          <p class="by">Jesse Ventura, with Dick Russell and David Wayne &middot; Skyhorse</p>
+          <p class="desc">Sixty-three reasons the authors believe the assassination was a conspiracy. Their case is disputed.</p>
+          <a class="go" href="https://www.amazon.com/dp/1629144886?tag=nolanatives-20" rel="sponsored noopener" target="_blank">On Amazon <small>(paid link)</small></a>
+        </div>
+      </article>
+    </div>
+    <h2>New Orleans</h2>
+    <div class="shelf">
+      <article class="book">
+        <img class="cover" src="/assets/store/mr-new-orleans.jpg" alt="Mr. New Orleans cover" width="320" height="480" loading="lazy">
+        <div>
+          <h3>Mr. New Orleans</h3>
+          <p class="by">Frenchy Brouillette and Matthew Randazzo V</p>
+          <p class="desc">The life of a Cajun fixer in the New Orleans underworld and Louisiana politics, told in his own words.</p>
+          <a class="go" href="https://www.amazon.com/dp/0692237488?tag=nolanatives-20" rel="sponsored noopener" target="_blank">On Amazon <small>(paid link)</small></a>
+        </div>
+      </article>
+      <article class="book">
+        <img class="cover" src="/assets/store/a-confederacy-of-dunces.jpg" alt="A Confederacy of Dunces cover" width="320" height="479" loading="lazy">
+        <div>
+          <h3>A Confederacy of Dunces</h3>
+          <p class="by">John Kennedy Toole &middot; Grove</p>
+          <p class="desc">The comic novel of Ignatius J. Reilly loose in 1960s New Orleans. Winner of the 1981 Pulitzer Prize.</p>
+          <a class="go" href="https://www.amazon.com/dp/0802130208?tag=nolanatives-20" rel="sponsored noopener" target="_blank">On Amazon <small>(paid link)</small></a>
+        </div>
+      </article>
+      <article class="book">
+        <img class="cover" src="/assets/store/new-orleans-cemeteries.jpg" alt="New Orleans Cemeteries cover" width="320" height="458" loading="lazy">
+        <div>
+          <h3>New Orleans Cemeteries</h3>
+          <p class="by">Eric J. Brock &middot; Arcadia</p>
+          <p class="desc">A photo history of the city&rsquo;s above-ground cemeteries.</p>
+          <a class="go" href="https://www.amazon.com/dp/0738501263?tag=nolanatives-20" rel="sponsored noopener" target="_blank">On Amazon <small>(paid link)</small></a>
+        </div>
+      </article>
+      <article class="book">
+        <img class="cover" src="/assets/store/wicked-new-orleans.jpg" alt="Wicked New Orleans cover" width="320" height="480" loading="lazy">
+        <div>
+          <h3>Wicked New Orleans</h3>
+          <p class="by">Troy Taylor &middot; The History Press</p>
+          <p class="desc">The city&rsquo;s long history of vice, crime and corruption.</p>
+          <a class="go" href="https://www.amazon.com/dp/1596299452?tag=nolanatives-20" rel="sponsored noopener" target="_blank">On Amazon <small>(paid link)</small></a>
+        </div>
+      </article>
+    </div>
+    <p class="disclose">As an Amazon Associate I earn from qualifying purchases.</p>
+  </main>
+</div>
+<footer>
+    <p><span class="foot-name">Oswald&rsquo;s Diary</span> is a work of fiction inspired by historical events.</p>
+    <p class="links"><a href="/store/">Store</a> &middot; <a href="/attributions/">Attributions</a> &middot; <a href="/contact/">Contact</a> &middot; <a class="fb" href="https://www.facebook.com/profile.php?id=61598159243998" rel="me noopener" aria-label="Oswald&rsquo;s Diary on Facebook" title="Facebook"><svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path fill="currentColor" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg></a> &middot; <a class="fb" href="https://www.instagram.com/jackmartinprivateinvestigator/" rel="me noopener" aria-label="Oswald&rsquo;s Diary on Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 5.8.1 4.9.3 4.1.6c-.8.3-1.5.7-2.1 1.4C1.3 2.6.9 3.3.6 4.1.3 4.9.1 5.8.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.1 1.3.3 2.2.6 2.9.3.8.7 1.5 1.4 2.1.6.7 1.3 1.1 2.1 1.4.8.3 1.6.5 2.9.6 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c1.3-.1 2.2-.3 2.9-.6.8-.3 1.5-.7 2.1-1.4.7-.6 1.1-1.3 1.4-2.1.3-.8.5-1.6.6-2.9.1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.1-1.3-.3-2.2-.6-2.9-.3-.8-.7-1.5-1.4-2.1C21.4 1.3 20.7.9 19.9.6 19.1.3 18.2.1 16.9.1 15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg></a></p>
+    <p class="legal">&copy; <span id="yr">2026</span> <a href="https://thegamebureau.com">The Game Bureau</a></p>
+  </footer>
+<script>document.getElementById("yr").textContent = new Date().getFullYear();</script>
+</body>
+</html>
