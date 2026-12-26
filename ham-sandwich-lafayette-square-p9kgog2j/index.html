@@ -68,13 +68,14 @@
   .cover-wrap { grid-area: cover; justify-self: center; }
   .cover { display: block; width: auto; height: clamp(400px, calc(100svh - 220px), 600px); max-width: 100%; object-fit: contain; object-position: top;
     filter: drop-shadow(0 26px 40px rgba(0,0,0,.75)) drop-shadow(0 4px 10px rgba(0,0,0,.5)); }
-  .offer-text { grid-area: text; }
+  /* position keeps the words in front of the cover's shadow */
+  .offer-text { grid-area: text; position: relative; }
   h1 { font-family: var(--serif); font-size: clamp(2.1rem, 1.2rem + 2.4vw, 3.2rem); line-height: 1.08; text-wrap: balance; }
   h1 em { font-weight: 400; color: var(--rust); }
   .offer-text p { margin-top: 1rem; max-width: 34em; text-wrap: pretty; }
   .offer .lead { font-size: 1.25rem; }
 
-  .purchase { grid-area: buy; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); column-gap: 1.75rem; align-items: center;
+  .purchase { grid-area: buy; position: relative; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); column-gap: 1.75rem; align-items: center;
     margin-top: 1.6rem; }
   .gets { font-size: 1.0625rem; border-top: 1px solid var(--rule); }
   .add { display: flex; justify-content: space-between; gap: .7rem; padding: .55rem 2px .45rem; border-bottom: 1px solid var(--rule); }
