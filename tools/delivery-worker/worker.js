@@ -1,6 +1,6 @@
 // Oswald's Diary checkout and delivery (Cloudflare Worker), served at https://buy.oswaldsdiary.com.
 //
-//   GET  /buy               starts a Stripe checkout for the PDF, EPUB and code. /buy?paperback=1 adds the paperback,
+//   GET  /buy               starts a Stripe checkout for the PDF, EPUB, and code. /buy?paperback=1 adds the paperback,
 //                       gift=1 makes it a gift (same price).
 //   GET  /thanks            where Stripe sends the buyer after paying; opens their download page.
 //                       For a gift it shows the buyer a gift link and a card to print; the files and code stay behind the link
@@ -245,7 +245,7 @@ ${mailed ? `<p>${esc(mailed).replace(/\n/g, '<br>')}</p>` : ''}
     await env.DB.prepare('UPDATE orders SET emailed_at = ? WHERE session_id = ?').bind(now(), order.session_id).run();
   }
   if (!order.notified_at) {
-    const lines = [order.gift && 'GIFT. The buyer has the gift link; the code and files are for whoever opens it.', `$${(order.amount / 100).toFixed(2)}, ${order.paperback ? 'PDF, EPUB and PAPERBACK TO MAIL' : 'PDF and EPUB'}`,
+    const lines = [order.gift && 'GIFT. The buyer has the gift link; the code and files are for whoever opens it.', `$${(order.amount / 100).toFixed(2)}, ${order.paperback ? 'PDF, EPUB, and PAPERBACK TO MAIL' : 'PDF and EPUB'}`,
       `Buyer: ${order.name} <${order.email}>`, `Code: ${order.code}`, order.address && `Mail the paperback to:\n${order.address}`,
       `${order.gift ? 'Gift link' : 'Their download page'}: ${link}`, `All orders: ${base(env)}/orders`].filter(Boolean).join('\n\n');
     await sendMail(env, 'notice-' + order.session_id, env.NOTIFY_TO || CONTACT,
@@ -261,7 +261,7 @@ async function sendGiftEmail(env, order, link, test) {
   const paid = `You paid $${(order.amount / 100).toFixed(2)}.`;
   await sendMail(env, 'buyer-' + order.session_id, order.email, test + "Your gift link for Oswald's Diary",
     [`Thank you for giving Oswald's Diary. ${paid}`, 'Send or print this gift link whenever you\'re ready:', link,
-      'The link opens a page with the PDF, the EPUB and their code. The page doesn\'t show your name or the price.',
+      'The link opens a page with the PDF, the EPUB, and their code. The page doesn\'t show your name or the price.',
       'The code is good for one year from the first time they use it. Opening the link does not start the year.',
       `To print it as a card, without the price: ${card}`,
       mailed, 'Forwarding this email would show the price, so copy the link into your own message.', `Questions: ${CONTACT}`].filter(Boolean).join('\n\n'),
@@ -271,7 +271,7 @@ async function sendGiftEmail(env, order, link, test) {
 <p>Send or print this gift link whenever you&rsquo;re ready:</p>
 <p style="margin:18px 0;padding:14px 16px;border:1px solid #8a3f1c;font-size:18px"><a href="${esc(link)}" style="color:#8a3f1c">${esc(link)}</a></p>
 <p><a href="${esc(card)}">Print it as a card</a>, without the price.</p>
-<p>The link opens a page with the PDF, the EPUB and their code. The page doesn&rsquo;t show your name or the price.</p>
+<p>The link opens a page with the PDF, the EPUB, and their code. The page doesn&rsquo;t show your name or the price.</p>
 <p>The code is good for one year from the first time they use it. Opening the link doesn&rsquo;t start the year.</p>
 ${mailed ? `<p>${esc(mailed).replace(/\n/g, '<br>')}</p>` : ''}
 <p>Forwarding this email would show the price, so copy the link into your own message.</p>
@@ -285,10 +285,10 @@ function giftReceipt(env, o) {
   const link = pageLink(env, o);
   return page('Your gift is ready', `${o.livemode ? '' : '<p class="test">Test order. The files are stand-ins.</p>'}
 <p>Thank you for giving <em>Oswald&rsquo;s Diary</em>. Send or print this card whenever you&rsquo;re ready. We also emailed the link to <strong>${esc(o.email)}</strong>.</p>
-<section class="card"><h2>A gift for you</h2><p class="gift-title">Oswald&rsquo;s Diary</p><p>A real-life game in book form, set in New Orleans. Open this address to get your copy:</p><p class="link">${esc(link.replace('https://', '')).replace(/([^/]+)$/, '<wbr><span>$1</span>')}</p></section>
+<section class="card"><h2>A gift for you</h2><p class="gift-title">Oswald&rsquo;s Diary</p><p>A real-world adventure in book form, set in New Orleans. Open this address to get your copy:</p><p class="link">${esc(link.replace('https://', '')).replace(/([^/]+)$/, '<wbr><span>$1</span>')}</p></section>
 <p><a class="button" id="copy" href="${esc(link)}">Copy the gift link</a></p>
 <p><button class="button" id="print" type="button">Print the card</button></p>
-<p>The link opens the PDF, the EPUB and their code. It doesn&rsquo;t show your name or the price. The code is good for one year from the first time they use it. Opening the link doesn&rsquo;t start the year.</p>
+<p>The link opens the PDF, the EPUB, and their code. It doesn&rsquo;t show your name or the price. The code is good for one year from the first time they use it. Opening the link doesn&rsquo;t start the year.</p>
 ${o.paperback ? `<section><h2>The paperback</h2><p>It will be mailed separately to:</p><p class="address">${esc(o.address).replace(/\n/g, '<br>')}</p><p>Wrong address? Write to <a href="mailto:${CONTACT}">${CONTACT}</a> right away.</p></section>` : ''}
 <p class="small">Questions: <a href="mailto:${CONTACT}">${CONTACT}</a></p>
 <script>
@@ -319,7 +319,7 @@ async function downloadPage(env, token) {
       : Object.entries(FILES).map(([k, f]) => `<div class="file"><a class="button" href="/d/${token}/${k}">${f.label}</a><p>${f.about}</p></div>`).join('')
         + `<p class="small">Save both files somewhere safe. This page allows ${left} more download${left === 1 ? '' : 's'}.</p>`;
   return page(o.gift ? 'Someone gave you Oswald&rsquo;s Diary' : 'Your diary is ready', `${o.livemode ? '' : '<p class="test">Test order. The files are stand-ins.</p>'}
-${o.gift ? '<p>It&rsquo;s a real-life game in book form: part guidebook, part walking tour, part scavenger hunt, set in New Orleans. This is your copy. Keep the address of this page so you can come back.</p>'
+${o.gift ? '<p>It&rsquo;s a real-world adventure in book form: part guidebook, part walking tour, part scavenger hunt, set in New Orleans. This is your copy. Keep the address of this page so you can come back.</p>'
     : `<p>Thank you for buying the book. We also emailed a link to this page to <strong>${esc(o.email)}</strong>.</p>`}
 <section>${files}</section>
 <section><h2>Your code</h2><p class="code">${esc(o.code)}</p><p>It opens the online half of the game. ${year}</p></section>

@@ -1,12 +1,12 @@
 # Checkout and delivery (buy.oswaldsdiary.com)
 
 What happens when someone buys: the buy page sends them to `/buy`, Stripe takes the payment, and they land on a
-private page with the PDF, the EPUB and their code. The same link and code are emailed to them from
+private page with the PDF, the EPUB, and their code. The same link and code are emailed to them from
 jack@oswaldsdiary.com, and a notice with the mailing address (paperback orders) goes to jack@oswaldsdiary.com.
 All orders are listed at `/orders`.
 
 Gifts (`gift=1`, same price): the buyer gets a gift link and a card to print, by email and on screen, instead of the
-files and code. The link opens a page for the other person with the PDF, the EPUB and the code, and shows no price or
+files and code. The link opens a page for the other person with the PDF, the EPUB, and the code, and shows no price or
 buyer details.
 
 `worker.js` is one Cloudflare Worker. The book files, orders and keys are never in this public repo.
