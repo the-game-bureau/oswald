@@ -9,6 +9,8 @@
 //   GET  /gift/<token>      the same download page, worded for the person who got the gift. Short enough to type from a card
 //   POST /stripe            Stripe webhook: delivers even if the buyer closes the browser after paying
 //   POST /code  {code}      for the online half of the game, from oswaldsdiary.com only. The first call starts the year.
+//   POST /answer {answer}   checks an answer typed at oswaldsdiary.com/answer. Any answer, any order, no buyer code needed.
+//                       The answers are only in the private database (table answers), never in this public repo
 //   GET  /orders            list of orders for The Game Bureau, behind a password
 //   GET  /status            which settings are in place (no values)
 //
@@ -350,12 +352,19 @@ async function download(env, req, token, kind) {
 
 // ---------- the code, for the online half of the game ----------
 
-async function useCode(env, req) {
+// Headers that let pages on oswaldsdiary.com, and no other site, call this from a browser. null = some other site.
+function siteHeaders(req) {
   const origin = req.headers.get('origin') || '';
-  if (!ORIGINS.test(origin)) return Response.json({ error: 'forbidden' }, { status: 403 });
-  const headers = { 'access-control-allow-origin': origin, 'access-control-allow-headers': 'content-type', vary: 'origin', 'cache-control': 'no-store' };
+  return ORIGINS.test(origin)
+    ? { 'access-control-allow-origin': origin, 'access-control-allow-headers': 'content-type', vary: 'origin', 'cache-control': 'no-store' } : null;
+}
+
+async function useCode(env, req) {
+  const headers = siteHeaders(req);
+  if (!headers) return Response.json({ error: 'forbidden' }, { status: 403 });
   if (req.method === 'OPTIONS') return new Response(null, { headers });
-  const code = tidyCode((await req.json().catch(() => ({}))).code);
+  const body = await req.json().catch(() => null);
+  const code = tidyCode(body && body.code);
   const find = () => env.DB.prepare('SELECT * FROM orders WHERE code = ?').bind(code).first();
   let o = code ? await find() : null;
   if (!usable(env, o)) {
@@ -370,6 +379,25 @@ async function useCode(env, req) {
   }
   if (expired(o)) return Response.json({ ok: false, reason: 'expired', expires: o.expires_at }, { status: 403, headers });
   return Response.json({ ok: true, expires: o.expires_at }, { headers });
+}
+
+// ---------- answers ----------
+
+// Upper case, letters and digits only: "Calle Real" = CALLEREAL, "done 12" = DONE12.
+const tidyAnswer = (v) => String(v || '').slice(0, 200).normalize('NFKD').toUpperCase().replace(/[^A-Z0-9]/g, '');
+
+async function checkAnswer(env, req) {
+  const headers = siteHeaders(req);
+  if (!headers) return Response.json({ error: 'forbidden' }, { status: 403 });
+  if (req.method === 'OPTIONS') return new Response(null, { headers });
+  const body = await req.json().catch(() => null);
+  const answer = tidyAnswer(body && body.answer);
+  if (!answer) return Response.json({ ok: false }, { headers });
+  const hit = await env.DB.prepare('SELECT card, reply FROM answers WHERE answer = ?').bind(answer).first();
+  if (hit) return Response.json({ ok: true, card: hit.card, reply: hit.reply || `That's it. Card ${hit.card} is done.` }, { headers });
+  // Only wrong tries count. The limit is high because a whole group, or strangers on one phone network, can share an address.
+  if (await tooMany(env, req, 'answer', 200)) return Response.json({ ok: false, wait: true }, { status: 429, headers });
+  return Response.json({ ok: false }, { headers });
 }
 
 // ---------- orders list ----------
@@ -451,6 +479,7 @@ export default {
       if (path === '/thanks' && req.method === 'GET') return await thanks(env, url, ctx);
       if (path === '/stripe' && req.method === 'POST') return await webhook(env, req);
       if (path === '/code' && (req.method === 'POST' || req.method === 'OPTIONS')) return await useCode(env, req);
+      if (path === '/answer' && (req.method === 'POST' || req.method === 'OPTIONS')) return await checkAnswer(env, req);
       if (path === '/orders' && req.method === 'GET') return await orders(env, req);
       if (path === '/status' && req.method === 'GET') {
         return Response.json({ mode: env.STRIPE_KEY ? (isLive(env) ? 'live' : 'test') : 'no Stripe key', webhook: !!env.STRIPE_WEBHOOK_SECRET,

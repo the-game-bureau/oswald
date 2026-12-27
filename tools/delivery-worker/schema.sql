@@ -21,5 +21,12 @@ CREATE TABLE IF NOT EXISTS orders (
 );
 CREATE INDEX IF NOT EXISTS orders_payment_intent ON orders (payment_intent);
 
+-- Accepted answers for oswaldsdiary.com/answer. The rows are private: never commit them here.
+CREATE TABLE IF NOT EXISTS answers (
+  answer TEXT PRIMARY KEY,          -- upper case, letters and digits only, e.g. DONE12
+  card   INTEGER NOT NULL,          -- a card can have more than one row
+  reply  TEXT NOT NULL DEFAULT ''   -- Jack's reply; empty = "That's it. Card N is done."
+);
+
 -- Request counts per network address per hour.
 CREATE TABLE IF NOT EXISTS hits (key TEXT PRIMARY KEY, n INTEGER NOT NULL);
