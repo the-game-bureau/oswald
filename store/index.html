@@ -105,8 +105,11 @@
   .book .go { display: inline-block; margin-top: .7rem; font-family: var(--type); color: var(--paper); text-decoration-color: var(--rust); text-underline-offset: 5px; }
   .book .go small { color: var(--muted); font-size: .8125rem; }
   main h2 { margin-top: 3rem; }
+  .book.featured { grid-template-columns: 184px 1fr; gap: 1.8rem; }
+  .book.featured .cover { width: 176px; }
+  .book.featured h3 { font-size: 1.75rem; }
   .disclose { margin-top: 1.6rem; color: var(--muted); font-size: .9375rem; }
-  @media (max-width: 480px) { .book { grid-template-columns: 72px 1fr; gap: 1rem; } .cover, .spine { width: 72px; } .spine { height: 108px; font-size: .6875rem; } }
+  @media (max-width: 480px) { .book { grid-template-columns: 72px 1fr; gap: 1rem; } .cover, .spine { width: 72px; } .spine { height: 108px; font-size: .6875rem; } .book.featured { grid-template-columns: 112px 1fr; } .book.featured .cover { width: 112px; } .book.featured h3 { font-size: 1.5rem; } }
 </style>
 </head>
 <body>
@@ -126,6 +129,18 @@
           <p class="by">The Game Bureau</p>
           <p class="desc">A puzzle book, and a walk through New Orleans. Not out yet.</p>
           <a class="go" href="/">Find the diary</a>
+        </div>
+      </article>
+    </div>
+    <h2>Featured</h2>
+    <div class="shelf">
+      <article class="book featured">
+        <img class="cover" src="/assets/store/oswalds-tale.jpg" alt="Oswald&rsquo;s Tale cover" width="454" height="700" loading="lazy">
+        <div>
+          <h3>Oswald&rsquo;s Tale</h3>
+          <p class="by">Norman Mailer &middot; Random House</p>
+          <p class="desc">Mailer&rsquo;s long portrait of Oswald, built from Soviet surveillance files and interviews in Minsk, and from the people who knew him in Dallas and New Orleans.</p>
+          <a class="go" href="https://www.amazon.com/dp/0345404378?tag=nolanatives-20" rel="sponsored noopener" target="_blank">On Amazon <small>(paid link)</small></a>
         </div>
       </article>
     </div>
@@ -205,6 +220,42 @@
           <a class="go" href="https://www.amazon.com/dp/1629144886?tag=nolanatives-20" rel="sponsored noopener" target="_blank">On Amazon <small>(paid link)</small></a>
         </div>
       </article>
+      <article class="book">
+        <div class="spine" aria-hidden="true">Oswald and the CIA</div>
+        <div>
+          <h3>Oswald and the CIA</h3>
+          <p class="by">John Newman &middot; Skyhorse</p>
+          <p class="desc">A former Army intelligence officer works through the CIA and FBI files on Oswald released in the 1990s, his New Orleans summer included.</p>
+          <a class="go" href="https://www.amazon.com/dp/1602392536?tag=nolanatives-20" rel="sponsored noopener" target="_blank">On Amazon <small>(paid link)</small></a>
+        </div>
+      </article>
+      <article class="book">
+        <div class="spine" aria-hidden="true">Destiny Betrayed</div>
+        <div>
+          <h3>Destiny Betrayed</h3>
+          <p class="by">James DiEugenio &middot; Skyhorse</p>
+          <p class="desc">Jim Garrison&rsquo;s New Orleans investigation of the assassination, retold from the released files. Its conclusions are disputed.</p>
+          <a class="go" href="https://www.amazon.com/dp/1620870568?tag=nolanatives-20" rel="sponsored noopener" target="_blank">On Amazon <small>(paid link)</small></a>
+        </div>
+      </article>
+      <article class="book">
+        <div class="spine" aria-hidden="true">A Farewell to Justice</div>
+        <div>
+          <h3>A Farewell to Justice</h3>
+          <p class="by">Joan Mellen &middot; Skyhorse</p>
+          <p class="desc">A biography of Jim Garrison and his case against Clay Shaw. Its conclusions are disputed.</p>
+          <a class="go" href="https://www.amazon.com/dp/1620871882?tag=nolanatives-20" rel="sponsored noopener" target="_blank">On Amazon <small>(paid link)</small></a>
+        </div>
+      </article>
+      <article class="book">
+        <img class="cover" src="/assets/store/case-closed.jpg" alt="Case Closed cover" width="293" height="450" loading="lazy">
+        <div>
+          <h3>Case Closed</h3>
+          <p class="by">Gerald Posner &middot; Anchor</p>
+          <p class="desc">The case that Oswald acted alone. Many of its findings are disputed.</p>
+          <a class="go" href="https://www.amazon.com/dp/1400034620?tag=nolanatives-20" rel="sponsored noopener" target="_blank">On Amazon <small>(paid link)</small></a>
+        </div>
+      </article>
     </div>
     <h2>New Orleans</h2>
     <div class="shelf">
@@ -251,6 +302,24 @@
           <p class="by">Scott Jordan Harris, ed. &middot; Intellect</p>
           <p class="desc">Scene by scene, the streets and buildings where films were shot in the city, with essays on how New Orleans looks on screen.</p>
           <a class="go" href="https://www.amazon.com/dp/1841505870?tag=nolanatives-20" rel="sponsored noopener" target="_blank">On Amazon <small>(paid link)</small></a>
+        </div>
+      </article>
+      <article class="book">
+        <img class="cover" src="/assets/store/unfathomable-city.jpg" alt="Unfathomable City cover" width="320" height="549" loading="lazy">
+        <div>
+          <h3>Unfathomable City</h3>
+          <p class="by">Rebecca Solnit &amp; Rebecca Snedeker &middot; University of California Press</p>
+          <p class="desc">An atlas of New Orleans in 22 maps and essays.</p>
+          <a class="go" href="https://www.amazon.com/dp/0520274040?tag=nolanatives-20" rel="sponsored noopener" target="_blank">On Amazon <small>(paid link)</small></a>
+        </div>
+      </article>
+      <article class="book">
+        <img class="cover" src="/assets/store/frenchmen-desire-good-children.jpg" alt="Frenchmen, Desire, Good Children cover" width="320" height="487" loading="lazy">
+        <div>
+          <h3>Frenchmen, Desire, Good Children</h3>
+          <p class="by">John Churchill Chase &middot; Pelican</p>
+          <p class="desc">Where the city&rsquo;s street names came from, in words and cartoons.</p>
+          <a class="go" href="https://www.amazon.com/dp/1565549317?tag=nolanatives-20" rel="sponsored noopener" target="_blank">On Amazon <small>(paid link)</small></a>
         </div>
       </article>
     </div>
