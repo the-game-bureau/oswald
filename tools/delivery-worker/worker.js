@@ -1,3 +1,4 @@
+// VERSION 3 (December 27, 2026): answers need the buyer's code.
 // Oswald's Diary checkout and delivery (Cloudflare Worker), served at https://buy.oswaldsdiary.com.
 //
 //   GET  /buy               starts a Stripe checkout for the PDF, EPUB, and code. /buy?paperback=1 adds the paperback,
@@ -489,7 +490,7 @@ export default {
       if (path === '/answer' && (req.method === 'POST' || req.method === 'OPTIONS')) return await checkAnswer(env, req);
       if (path === '/orders' && req.method === 'GET') return await orders(env, req);
       if (path === '/status' && req.method === 'GET') {
-        return Response.json({ mode: env.STRIPE_KEY ? (isLive(env) ? 'live' : 'test') : 'no Stripe key', webhook: !!env.STRIPE_WEBHOOK_SECRET,
+        return Response.json({ version: 3, mode: env.STRIPE_KEY ? (isLive(env) ? 'live' : 'test') : 'no Stripe key', webhook: !!env.STRIPE_WEBHOOK_SECRET,
           resend: !!env.RESEND_KEY, ordersPassword: !!env.ORDERS_PASSWORD, database: !!env.DB, files: !!env.FILES });
       }
       const m = path.match(/^\/d\/([A-Za-z0-9]{32}|[2-9A-Z]{12})(?:\/(pdf|epub))?$/);
