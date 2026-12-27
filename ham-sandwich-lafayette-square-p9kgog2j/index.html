@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oswald's Diary</title>
-<meta name="description" content="Oswald's Diary is a game in book form. One price for the paperback, the EPUB and the PDF.">
+<meta name="description" content="Oswald's Diary is a game in book form. The PDF and EPUB to download, with an optional paperback.">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Oswald's Diary: a game in book form">
-<meta property="og:description" content="One price for all three: the paperback, the EPUB and the PDF.">
-<meta property="og:image" content="https://oswaldsdiary.com/assets/diary-cover.jpg">
+<meta property="og:description" content="The PDF and EPUB to download, with an optional paperback.">
+<meta property="og:image" content="https://oswaldsdiary.com/assets/website-cover-share.jpg">
 <meta name="theme-color" content="#060a07">
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" href="/favicon-32.png?v=2" sizes="32x32">
@@ -61,72 +61,56 @@
   /* Typed lines: the home page's kicker style */
   .typed { font-family: var(--type); color: var(--ink); letter-spacing: .02em; line-height: 1.45; }
 
-  /* --- The offer: cover and price on the left, the case on the right --- */
-  .offer { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    grid-template-areas: "cover text" "buy text"; grid-template-rows: auto 1fr;
-    column-gap: clamp(2.5rem, 5vw, 4.5rem); align-items: start;
-    padding: clamp(1.25rem, 3.5vh, 2.5rem) 0 clamp(3.5rem, 8vh, 5.5rem); }
+  /* --- The offer: cover on the left, the case and the price on the right --- */
+  .offer { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-areas: "cover text" "cover buy";
+    grid-template-rows: auto 1fr; column-gap: clamp(2.5rem, 5vw, 4.5rem); align-items: start;
+    padding: clamp(1.25rem, 4vh, 3rem) 0 clamp(3rem, 7vh, 5rem); }
   .cover-wrap { grid-area: cover; justify-self: center; }
-  .cover { display: block; width: auto; height: clamp(230px, calc(100svh - 565px), 520px); max-width: 100%;
+  .cover { display: block; width: auto; height: clamp(400px, calc(100svh - 220px), 600px); max-width: 100%; object-fit: contain; object-position: top;
     filter: drop-shadow(0 26px 40px rgba(0,0,0,.75)) drop-shadow(0 4px 10px rgba(0,0,0,.5)); }
-  .purchase { grid-area: buy; justify-self: center; text-align: center; padding-top: 1.6rem; }
-  .offer-text { grid-area: text; }
-  .tag { font-size: 1.125rem; margin-bottom: .8rem; }
+  /* position keeps the words in front of the cover's shadow */
+  .offer-text { grid-area: text; position: relative; }
   h1 { font-family: var(--serif); font-size: clamp(2.1rem, 1.2rem + 2.4vw, 3.2rem); line-height: 1.08; text-wrap: balance; }
   h1 em { font-weight: 400; color: var(--rust); }
   .offer-text p { margin-top: 1rem; max-width: 34em; text-wrap: pretty; }
-  .offer .lead { margin-top: 1rem; font-size: 1.3rem; }
-  .offer .where { margin-top: 1.1rem; padding-top: .9rem; position: relative; }
-  .offer .where::before { content: ""; position: absolute; top: 0; left: 0; width: 2.75rem; height: 1px; background: var(--rule); }
-  .offer .where strong { color: var(--ink); font-weight: 600; }
-  .take { font-size: 1.125rem; }
-  .gets { list-style: none; width: 320px; max-width: 100%; margin: .7rem auto 0; font-size: 1.0625rem; border-top: 1px solid var(--rule); }
-  .gets li { display: flex; justify-content: space-between; gap: 1rem; padding: .5rem 2px .4rem; border-bottom: 1px solid var(--rule); }
-  .gets li span:first-child { color: var(--paper); }
-  .price { margin-top: 1rem; font-family: var(--type); font-size: 2.4rem; line-height: 1.1; color: var(--paper); }
-  .price small { display: block; font-size: 1rem; color: var(--paper-edge); margin-top: .2rem; }
+  .offer .lead { font-size: 1.25rem; }
 
-  .year { max-width: 320px; margin: .7rem auto 0; font-size: 1rem; line-height: 1.45; color: var(--paper-edge); text-wrap: balance; }
+  .purchase { grid-area: buy; position: relative; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); column-gap: 1.75rem; align-items: center;
+    margin-top: 1.6rem; }
+  .gets { font-size: 1.0625rem; border-top: 1px solid var(--rule); }
+  .add { display: flex; justify-content: space-between; gap: .7rem; padding: .55rem 2px .45rem; border-bottom: 1px solid var(--rule); }
+  .add span:first-of-type { color: var(--paper); }
+  .add { align-items: center; min-height: 48px; cursor: pointer; }
+  .add span:first-of-type { flex: 1; white-space: nowrap; }
+  .add input { flex: none; appearance: none; width: 22px; height: 22px; margin: -2px 0 0; display: grid; place-content: center; cursor: pointer;
+    background: rgba(6,10,7,.82); border: 1px solid var(--gaslight); border-radius: 2px; }
+  .add.in, .add.in input { cursor: default; }
+  .add input:checked { background: var(--rust-deep); border-color: #b05a30; }
+  .add input:checked::after { content: ""; width: 6px; height: 11px; margin-top: -3px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .pay { text-align: center; }
+  .price { font-family: var(--type); font-size: 2.4rem; line-height: 1.1; color: var(--paper); }
+  .price small { display: block; font-size: 1rem; line-height: 1.35; color: var(--paper-edge); margin-top: .1rem; text-wrap: balance; }
+  .year { grid-column: 1 / -1; margin-top: 1.1rem; font-size: 1rem; line-height: 1.45; color: var(--paper-edge); text-wrap: balance; }
 
   /* The button: same as UNLOCK DIARY on the home page */
-  .buy { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-    margin-top: 1.1rem; min-width: 280px; min-height: 60px; padding: 12px 30px;
+  .buy { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    width: 100%; margin-top: .8rem; min-height: 60px; padding: 11px 16px;
     background: var(--rust-deep); color: #fff; border: 1px solid #a04c26; border-radius: 2px;
-    font-family: var(--type); font-size: 1.125rem; letter-spacing: .2em; text-transform: uppercase; text-decoration: none;
+    font-family: var(--type); font-size: 1.125rem; letter-spacing: .14em; text-transform: uppercase; text-decoration: none;
     box-shadow: 0 8px 24px rgba(0,0,0,.45); transition: background .15s ease; }
-  .buy small { font-size: .875rem; letter-spacing: .12em; }
-  span.buy { background: rgba(6,10,7,.74); color: var(--gaslight); border-color: rgba(143,165,150,.55); box-shadow: none; }
-  a.buy:hover { background: #9a4722; border-color: #b05a30; }
+  .buy small { font-size: .875rem; letter-spacing: .1em; }
+  .buy.off { background: rgba(6,10,7,.74); color: var(--gaslight); border-color: rgba(143,165,150,.55); box-shadow: none; }
+  .buy:not(.off):hover { background: #9a4722; border-color: #b05a30; }
 
-  /* --- Sections below: panels on the night, like the home page's lock --- */
-  section h2 { font-family: var(--serif); font-size: clamp(1.8rem, 1.2rem + 1.8vw, 2.5rem); line-height: 1.15; text-wrap: balance; }
-  .copies, .game, .questions, .last { margin-bottom: clamp(1.5rem, 3vw, 2.25rem); padding: clamp(2rem, 4.5vw, 3.25rem);
+  /* --- Panels on the night, like the home page's lock --- */
+  .panel { margin-bottom: clamp(1.25rem, 2.5vw, 2rem); padding: clamp(1.75rem, 3.5vw, 2.75rem);
     background: rgba(6,10,7,.72); border: 1px solid rgba(143,165,150,.22); border-radius: 3px;
     -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
-  .copies ul { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2rem, 4vw, 3rem); margin-top: 2.25rem; }
-  .thing { height: 230px; display: flex; align-items: flex-end; margin-bottom: 1.4rem; }
-  .thing img { display: block; }
-  .book img { height: 230px; width: auto; filter: drop-shadow(6px 6px 0 #cdbf9f) drop-shadow(0 18px 24px #000); }
-  .phone span { display: flex; align-items: center; height: 230px; width: 118px; padding: 0 6px; background: #000; border: 3px solid #4a524c; border-radius: 18px; }
-  .phone img { width: 100%; height: auto; }
-  .sheets span { display: flex; align-items: center; justify-content: center; height: 214px; width: 166px; background: #e9e6da;
-    box-shadow: 6px -6px 0 -1px #c9c5b6, 12px -12px 0 -2px #9d9a8d; }
-  .sheets img { height: 150px; width: auto; filter: grayscale(1) contrast(.85) brightness(1.5); outline: 1px dashed #8d9384; outline-offset: 9px; }
-  .copies h3 { font-weight: 400; font-size: 1.2rem; }
-  .copies .when { color: var(--paper-edge); margin: .15rem 0 .6rem; font-size: 1rem; }
-
-  .game { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(1.5rem, 5vw, 4rem); row-gap: 1.2rem; }
-  .game p + p { margin-top: 1rem; }
-  .game .line { font-size: 1.15rem; }
-  .game .steps { grid-column: 1 / -1; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(1.5rem, 4vw, 3rem); margin-top: 1rem; padding-top: 1.8rem; border-top: 1px solid var(--rule); }
-  .game .steps h3 { font-weight: 400; font-size: 1.15rem; margin-bottom: .45rem; }
-  .questions dl { margin-top: 1.8rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.8rem clamp(2rem, 5vw, 4rem); }
-  .questions dt { margin-bottom: .35rem; }
-
-  .last { text-align: center; }
-  .last h2 em { font-weight: 400; color: var(--blood); }
-  .last .buy { margin-top: 1.5rem; }
+  h2 { font-family: var(--serif); font-size: clamp(1.6rem, 1.1rem + 1.4vw, 2.1rem); line-height: 1.15; }
+  .steps { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 3rem); margin-top: 1.3rem; }
+  .steps h3 { font-weight: 400; font-size: 1.15rem; margin-bottom: .35rem; }
+  dl { margin-top: 1.3rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem clamp(2rem, 5vw, 4rem); }
+  dt { margin-bottom: .25rem; }
 
   footer { padding: 1.5rem 28px 28px; color: var(--muted); font-size: .9375rem; text-align: center; }
   footer a { color: var(--paper-edge); text-decoration-color: rgba(169,174,159,.4); text-underline-offset: 3px; }
@@ -134,36 +118,25 @@
   footer p { line-height: 1.9; }
   .foot-name { font-family: var(--type); color: var(--ink); letter-spacing: .03em; }
 
-  /* Short laptop screens: keep the button in view */
-  @media (min-width: 761px) and (max-height: 800px) {
-    .purchase { padding-top: 1rem; }
-    .gets { margin-top: .4rem; }
-    .gets li { padding: .3rem 2px .2rem; }
-    .price { margin-top: .7rem; }
-    .year { margin-top: .4rem; }
-    .buy { margin-top: .8rem; }
-  }
-
-  /* --- Phones: one column, the case first, then the price --- */
+  /* --- Phones: one column --- */
   @media (max-width: 760px) {
     .wrap { padding: 0 18px; }
     .home { padding-top: 14px; }
     .home a { font-size: 1.4rem; }
-    .offer { grid-template-columns: 1fr; grid-template-areas: "cover" "text" "buy"; grid-template-rows: auto; padding-top: 1rem; }
-    .cover { height: auto; width: min(58vw, 250px); }
-    .offer-text { margin-top: 1.8rem; }
-    .purchase { justify-self: stretch; padding-top: 1.8rem; }
-    .buy { width: 100%; min-width: 0; letter-spacing: .12em; }
-    .copies, .game, .questions, .last { padding: 1.6rem 1.25rem; }
-    .copies ul, .game, .game .steps, .questions dl { grid-template-columns: 1fr; }
-    .copies ul { gap: 0; }
-    /* Short centered lines between the three editions and above the footer */
-    .copies li + li::before, footer::before { content: ""; display: block; width: 4.5rem; height: 1px; margin: 2.2rem auto; background: var(--gaslight); opacity: .55; }
-    footer::before { margin: 0 auto 2rem; }
+    .offer { grid-template-columns: minmax(0, 1fr); grid-template-areas: "cover" "text" "buy"; grid-template-rows: auto; padding-top: .9rem; }
+    .cover { height: auto; width: min(46vw, 200px); }
+    .offer-text { margin-top: 1.4rem; }
+    .purchase { grid-template-columns: minmax(0, 1fr); row-gap: 1.2rem; }
+    .year { margin-top: 0; text-align: center; text-wrap: balance; }
+    .panel { padding: 1.5rem 1.25rem; }
+    .steps, dl { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
   }
+  @media (min-width: 761px) and (max-width: 1000px) { .purchase { grid-template-columns: minmax(0, 1fr); row-gap: 1.2rem; } }
   /* Footer: three lines; on narrow screens the middle line breaks at the dot */
   footer p { margin: 0; }
-  footer .legal { white-space: nowrap; font-size: min(1em, 3.6vw); }
+  footer .links, footer .legal { white-space: nowrap; font-size: min(1em, calc((100vw - 60px) / 19.5)); }
+  footer .links .fb { display: inline-block; vertical-align: -.12em; text-decoration: none; }
+  footer .links .fb svg { display: block; }
   footer .fp { white-space: nowrap; }
   @media (max-width: 760px) { footer p { line-height: 1.5; } footer p + p { margin-top: .6rem; } footer .fp { display: block; white-space: normal; } footer .dot { display: none; } }
 </style>
@@ -175,99 +148,82 @@
   <main>
     <section class="offer">
       <div class="cover-wrap">
-        <img class="cover" src="/assets/diary-cover-cut.webp" width="889" height="1188" fetchpriority="high"
-             alt="The cover of the book: a worn brown leather diary stamped DIARY 1963 in gold, with the initials LHO in the corner">
+        <img class="cover" src="/assets/website-cover.webp" width="800" height="1200" fetchpriority="high"
+             alt="The cover of the book: a dark brown leather diary with worn edges, stamped DIARY 1963 in gold, with the initials LHO in the corner">
       </div>
       <div class="offer-text">
-        <p class="tag typed">Follow the diary. Unravel the conspiracy.</p>
         <h1>Oswald&rsquo;s Diary has been found at the intersection of <em>reality and fiction.</em></h1>
-        <p class="lead typed">One diary. New Orleans, 1963. The puzzles are on the page. The answers are on the street.</p>
-        <p>One price gets you all three: the paperback in the mail, and the EPUB and PDF to download the moment you pay.</p>
-        <p class="where">It&rsquo;s a real-life game, played on the streets of <strong>New Orleans, Louisiana, USA</strong>. The game won&rsquo;t play anywhere else on planet Earth.</p>
+        <p class="lead typed">A real-world adventure in book form: part guidebook, part walking tour, part scavenger hunt.</p>
+        <p>The puzzles are on the page. The answers are on the streets of New Orleans. This game can be played nowhere else on Earth.</p>
       </div>
       <div class="purchase">
-        <p class="take typed">Take it to New Orleans.</p>
-        <ul class="gets typed" aria-label="What you get for one price">
-          <li><span>Paperback</span><span>Mailed to you</span></li>
-          <li><span>EPUB</span><span>Download now</span></li>
-          <li><span>PDF</span><span>Download now</span></li>
-        </ul>
-        <p class="price">$24.99 <small>For all three. US shipping included.</small></p>
-        <p class="year">Comes with a code for the online half of the game, good for one year from first use.</p>
-        <!-- To open sales: put the checkout address in data-checkout. While it is empty the button says "Coming soon". -->
-        <span class="buy" data-checkout="">Buy the book<small>Coming soon</small></span>
+        <div class="gets typed">
+          <!-- The PDF and EPUB are always included: checked, and locked on. -->
+          <label class="add in" for="pdf"><input type="checkbox" id="pdf" checked disabled><span>PDF (printable)</span><span class="how">Download now</span></label>
+          <label class="add in" for="epub"><input type="checkbox" id="epub" checked disabled><span>EPUB (ebook)</span><span class="how">Download now</span></label>
+          <label class="add" for="paperback"><input type="checkbox" id="paperback"><span>Add the paperback</span><span>+ $22.99</span></label>
+          <label class="add" for="gift"><input type="checkbox" id="gift"><span>Make it a gift</span><span>No extra cost</span></label>
+        </div>
+        <!-- Prices and checkout addresses live here, one for the downloads and one with the paperback added.
+             data-price-paperback is the total for both ($24.99 + $22.99); the add-on price is also in the checkbox row. While a checkout address is empty the button says "Coming soon".
+             The gift box adds gift=1 to whichever address is used. -->
+        <div class="pay" id="pay" data-price="$24.99" data-checkout="" data-price-paperback="$47.98" data-checkout-paperback="">
+          <p class="price" aria-live="polite"><span id="amount">$24.99</span> <small id="covers">PDF and EPUB</small></p>
+          <a class="buy off" id="buy">Buy the diary<small>Coming soon</small></a>
+        </div>
+        <p class="year" id="note" aria-live="polite">Comes with a code for the online half of the game, good for one year from first use.</p>
       </div>
     </section>
 
-    <section class="copies" aria-labelledby="copies-title">
-      <h2 id="copies-title">One price, three formats</h2>
-      <ul>
-        <li>
-          <div class="thing book"><img src="/assets/diary-cover-cut.webp" width="889" height="1188" alt=""></div>
-          <h3 class="typed">The paperback</h3>
-          <p class="when typed">Mailed to you</p>
-          <p>The one to carry through the French Quarter, write in and fill with your own notes.</p>
-        </li>
-        <li>
-          <div class="thing phone"><span><img src="/assets/diary-cover.jpg" width="900" height="1200" alt=""></span></div>
-          <h3 class="typed">The EPUB</h3>
-          <p class="when typed">Download now</p>
-          <p>The e-book. Read it on your phone, tablet or e-reader.</p>
-        </li>
-        <li>
-          <div class="thing sheets"><span><img src="/assets/diary-cover.jpg" width="900" height="1200" alt=""></span></div>
-          <h3 class="typed">The PDF</h3>
-          <p class="when typed">Download now</p>
-          <p>The pages just as they look in the book. Print them at home if you can&rsquo;t wait for the mail.</p>
-        </li>
-      </ul>
+    <section class="panel" aria-labelledby="how-title">
+      <h2 id="how-title">How to play</h2>
+      <ol class="steps">
+        <li><h3 class="typed">01 &middot; Read the diary</h3><p>Its clues point to real places in New Orleans.</p></li>
+        <li><h3 class="typed">02 &middot; Walk the city</h3><p>Go there and find the answer, at your own pace.</p></li>
+        <li><h3 class="typed">03 &middot; Solve the case</h3><p>Text Jack Martin what you found. He&rsquo;ll take it from there.</p></li>
+      </ol>
     </section>
 
-    <section class="game" aria-labelledby="game-title">
-        <h2 id="game-title">Read it. Walk it. Solve it.</h2>
-        <div>
-          <p>The diary has fallen into your hands with notes in red ink from a man named Jack Martin. He has walked every place Oswald wrote about, and now he needs you to do it.</p>
-          <p class="line typed">A real-life game in book form: part guidebook, part walking tour, part scavenger hunt. The streets of New Orleans are your game board.</p>
-          <p>You play it at your own pace.</p>
-        </div>
-        <ol class="steps" aria-label="How to play">
-          <li><h3 class="typed">01 &middot; Read the diary</h3><p>Examine its entries and uncover clues that point to real places in New Orleans.</p></li>
-          <li><h3 class="typed">02 &middot; Walk the city</h3><p>Discover the history behind the places you visit.</p></li>
-          <li><h3 class="typed">03 &middot; Solve the case</h3><p>Text Jack Martin and piece together the story.</p></li>
-        </ol>
-      </section>
-
-      <section class="questions" aria-labelledby="q-title">
+    <section class="panel" aria-labelledby="q-title">
       <h2 id="q-title">Before you buy</h2>
       <dl>
-        <div><dt class="typed">Do I have to be in New Orleans?</dt><dd>Yes. You play it in real life, on the streets of New Orleans, Louisiana, USA. The puzzles are solved at real places in the city, so the book won&rsquo;t work anywhere else.</dd></div>
-        <div><dt class="typed">Do I need to know the history?</dt><dd>No. You don&rsquo;t need to know a thing about 1963 to play.</dd></div>
+        <div><dt class="typed">What do I need?</dt><dd>The diary and a phone with internet.</dd></div>
+        <div><dt class="typed">Does it expire?</dt><dd>The online half does: answer checks, hints, Jack&rsquo;s texts, and downloads stop one year after you first use your code. Any files you&rsquo;ve downloaded are yours to keep, and so is the paperback.</dd></div>
         <div><dt class="typed">Is this really his diary?</dt><dd>No. The places and many of the people are real, but every word in Oswald&rsquo;s hand is invented.</dd></div>
-        <div><dt class="typed">Can I buy just one format?</dt><dd>No. It&rsquo;s one price for all three. The EPUB and PDF come with the paperback.</dd></div>
-        <div><dt class="typed">Does it expire?</dt><dd>Part of it does. Your order comes with one code for all three formats. It turns on the online half: answer checks, hints, Jack&rsquo;s texts and your downloads. It works for one year, starting the first time you use it. The printed pages, and any files you&rsquo;ve already downloaded, are yours to keep.</dd></div>
-        <div><dt class="typed">Where do you ship?</dt><dd>To addresses in the United States only.</dd></div>
+        <div><dt class="typed">Can I get it in print?</dt><dd>Yes. Add the paperback to your order for $22.99, US shipping included. We mail to US addresses only, and the paperback isn&rsquo;t sold on its own.</dd></div>
+        <div><dt class="typed">Can I give it as a gift?</dt><dd>Yes. Check &ldquo;Make it a gift&rdquo; and we&rsquo;ll email you a gift link. Send it or print it whenever you&rsquo;re ready. It opens their downloads and their code.</dd></div>
       </dl>
-    </section>
-
-    <section class="last">
-      <h2>The truth <em>lies</em> in New Orleans.</h2>
-      <span class="buy" data-checkout="">Buy the book<small>Coming soon</small></span>
     </section>
   </main>
 </div>
 <footer>
     <p><span class="foot-name">Oswald&rsquo;s Diary</span> is a work of fiction inspired by historical events.</p>
-    <p class="legal"><a href="/attributions/">Attributions</a> &middot; <a href="/contact/">Contact</a> &middot; &copy; <span id="yr">2026</span> <a href="https://thegamebureau.com">The Game Bureau</a></p>
+    <p class="links"><a href="/store/">Store</a> &middot; <a href="/attributions/">Attributions</a> &middot; <a href="/contact/">Contact</a> &middot; <a class="fb" href="https://www.facebook.com/profile.php?id=61598159243998" rel="me noopener" aria-label="Oswald&rsquo;s Diary on Facebook" title="Facebook"><svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path fill="currentColor" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg></a> &middot; <a class="fb" href="https://www.instagram.com/jackmartinprivateinvestigator/" rel="me noopener" aria-label="Oswald&rsquo;s Diary on Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 5.8.1 4.9.3 4.1.6c-.8.3-1.5.7-2.1 1.4C1.3 2.6.9 3.3.6 4.1.3 4.9.1 5.8.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.1 1.3.3 2.2.6 2.9.3.8.7 1.5 1.4 2.1.6.7 1.3 1.1 2.1 1.4.8.3 1.6.5 2.9.6 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c1.3-.1 2.2-.3 2.9-.6.8-.3 1.5-.7 2.1-1.4.7-.6 1.1-1.3 1.4-2.1.3-.8.5-1.6.6-2.9.1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.1-1.3-.3-2.2-.6-2.9-.3-.8-.7-1.5-1.4-2.1C21.4 1.3 20.7.9 19.9.6 19.1.3 18.2.1 16.9.1 15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg></a></p>
+    <p class="legal">&copy; <span id="yr">2026</span> <a href="https://thegamebureau.com">The Game Bureau</a></p>
   </footer>
 <script>
   document.getElementById("yr").textContent = new Date().getFullYear();
-  // One checkout address, set on the first button, opens both.
-  var url = document.querySelector("[data-checkout]").dataset.checkout;
-  if (/^https:\/\//.test(url)) document.querySelectorAll("[data-checkout]").forEach(function (el) {
-    var a = document.createElement("a");
-    a.className = "buy"; a.href = url; a.textContent = "Buy the book";
-    el.replaceWith(a);
-  });
+  // The paperback box switches the price and the checkout address. The gift box changes the wording and marks the order as a gift.
+  (function () {
+    var box = document.getElementById("paperback"), pay = document.getElementById("pay").dataset,
+        buy = document.getElementById("buy"), amount = document.getElementById("amount"), covers = document.getElementById("covers"),
+        gift = document.getElementById("gift"), note = document.getElementById("note"), plain = note.textContent, how = document.querySelectorAll(".how");
+    function show() {
+      var on = box.checked, url = on ? pay.checkoutPaperback : pay.checkout, open = /^https:\/\//.test(url);
+      amount.textContent = on ? pay.pricePaperback : pay.price;
+      covers.textContent = on ? "PDF, EPUB, and paperback, US shipping included" : "PDF and EPUB";
+      how.forEach(function (h) { h.textContent = gift.checked ? "By gift link" : "Download now"; });
+      note.textContent = !gift.checked ? plain :
+        "We\u2019ll email you a gift link to send or print whenever you\u2019re ready. Their year starts when they first use the code." +
+        (on ? " The paperback goes to the US address you enter at checkout." : "");
+      buy.classList.toggle("off", !open);
+      buy.querySelector("small").hidden = open;
+      if (open) buy.href = url + (gift.checked ? (url.indexOf("?") < 0 ? "?" : "&") + "gift=1" : ""); else buy.removeAttribute("href");
+    }
+    box.addEventListener("change", show);
+    gift.addEventListener("change", show);
+    show();
+  })();
 </script>
 </body>
 </html>

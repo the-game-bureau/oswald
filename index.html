@@ -7,21 +7,21 @@
 <link rel="icon" type="image/png" href="/favicon-32.png?v=2" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <title>Oswald's Diary</title>
-<meta name="description" content="A real-life game in book form, played on the streets of New Orleans, Louisiana, USA.">
+<meta name="description" content="A real-world adventure in book form, played on the streets of New Orleans, Louisiana, USA.">
 <link rel="canonical" href="https://oswaldsdiary.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Oswald's Diary">
 <meta property="og:url" content="https://oswaldsdiary.com/">
 <meta property="og:title" content="Can you unlock it?">
-<meta property="og:description" content="A real-life game in book form, played on the streets of New Orleans, Louisiana, USA.">
+<meta property="og:description" content="A real-world adventure in book form, played on the streets of New Orleans, Louisiana, USA.">
 <meta property="og:image" content="https://oswaldsdiary.com/assets/og-home-2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:alt" content="You have found Oswald's Diary: Lee Oswald's New Orleans mugshot, booking number 112 723, over a night alley in the French Quarter. The truth lies in New Orleans.">
+<meta property="og:image:alt" content="You have found Oswald's Diary: Lee Harvey Oswald's New Orleans mugshot, booking number 112 723, over a night alley in the French Quarter. The truth lies in New Orleans.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Can you unlock it?">
-<meta name="twitter:description" content="A real-life game in book form, played on the streets of New Orleans, Louisiana, USA.">
+<meta name="twitter:description" content="A real-world adventure in book form, played on the streets of New Orleans, Louisiana, USA.">
 <meta name="twitter:image" content="https://oswaldsdiary.com/assets/og-home-2.jpg">
 <meta name="theme-color" content="#060a07">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -142,7 +142,7 @@
 
   /* Under the photo: what it is, then the lock */
   /* One rhythm under the photo: photo, gap, lock panel, gap, text. The lock's message sits in the lower gap. */
-  .bottom { --gap: 2.25rem; grid-area: bottom; align-self: start; justify-self: center; text-align: center; max-width: 880px;
+  .bottom { --gap: 2.25rem; grid-area: bottom; align-self: start; justify-self: center; text-align: center; max-width: 940px;
     padding-top: var(--gap); }
   .where {
     font-family: var(--serif); font-size: 1.125rem; line-height: 1.55;
@@ -310,7 +310,9 @@
   @keyframes jolt { 50% { transform: translateY(1.5px); } }
   /* Footer: three lines; on narrow screens the middle line breaks at the dot */
   footer p { margin: 0; }
-  footer .legal { white-space: nowrap; font-size: min(1em, 3.6vw); }
+  footer .links, footer .legal { white-space: nowrap; font-size: min(1em, calc((100vw - 60px) / 19.5)); }
+  footer .links .fb { display: inline-block; vertical-align: -.12em; text-decoration: none; }
+  footer .links .fb svg { display: block; }
   footer .fp { white-space: nowrap; }
   @media (max-width: 760px) { footer p { line-height: 1.5; } footer p + p { margin-top: .6rem; } footer .fp { display: block; white-space: normal; } footer .dot { display: none; } }
 </style>
@@ -334,8 +336,8 @@
         <h1 id="title"><span class="eyebrow">You have found</span>Oswald&rsquo;s <em>Diary</em></h1>
       </header>
       <div class="side left" id="story-l">
-        <p class="description">On August 9, 1963, a 23-year-old man was arrested in New Orleans for disturbing the peace. Less than four months later, he would be arrested again, this time in Dallas, and charged with the assassination of President John F. Kennedy.</p>
-        <p class="description kicker">That young man was New Orleans native Lee&nbsp;Oswald.</p>
+        <p class="description">On August 9, 1963, a 23-year-old man was arrested in New Orleans for disturbing the peace. 105&nbsp;days later, he was charged with the assassination of President John F.&nbsp;Kennedy. Two days after that, he too was&nbsp;dead.</p>
+        <p class="description kicker">That young man was New Orleans native Lee&nbsp;Harvey&nbsp;Oswald, and more than sixty years later, the questions remain.</p>
       </div>
       <figure class="mug">
         <div class="mug-photo">
@@ -345,7 +347,7 @@
         </div>
       </figure>
       <div class="side right" id="story-r">
-        <p class="description">Now imagine that the diary Oswald kept has fallen into your hands. Within its worn pages are clues, coded messages, unanswered questions and the scribbled case notes of a private investigator named Jack&nbsp;Martin.</p>
+        <p class="description">The diary Oswald wrote that summer has fallen into your hands. Within its worn pages are clues, coded messages, unanswered questions, and the scribbled case notes of a private investigator named Jack&nbsp;Martin.</p>
         <p class="description kicker">Take the diary to New Orleans.<br>Jack needs your help.</p>
       </div>
       <div class="bottom">
@@ -357,14 +359,15 @@
           </div>
           <p class="lock-clue"><span class="lock-msg" id="lock-msg" aria-live="polite">The truth is in the negative.</span></p>
         </form>
-        <p class="where">Oswald&rsquo;s Diary is a real-life game in book form: part guidebook, part walking tour, part scavenger hunt, played on the streets of <strong>New Orleans, Louisiana, USA</strong>. The game won&rsquo;t play anywhere else on planet Earth.</p>
+        <p class="where">Oswald&rsquo;s Diary is a real-world adventure in book form: part guidebook, part walking tour, part scavenger hunt, played on the streets of <strong>New Orleans, Louisiana, USA</strong>. This game can be played nowhere else on Earth.</p>
       </div>
     </section>
   </main>
 
   <footer>
     <p><span class="foot-name">Oswald&rsquo;s Diary</span> is a work of fiction inspired by historical events.</p>
-    <p class="legal"><a href="/attributions/">Attributions</a> &middot; <a href="/contact/">Contact</a> &middot; &copy; <span id="yr">2026</span> <a href="https://thegamebureau.com">The Game Bureau</a></p>
+    <p class="links"><a href="/store/">Store</a> &middot; <a href="/attributions/">Attributions</a> &middot; <a href="/contact/">Contact</a> &middot; <a class="fb" href="https://www.facebook.com/profile.php?id=61598159243998" rel="me noopener" aria-label="Oswald&rsquo;s Diary on Facebook" title="Facebook"><svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path fill="currentColor" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg></a> &middot; <a class="fb" href="https://www.instagram.com/jackmartinprivateinvestigator/" rel="me noopener" aria-label="Oswald&rsquo;s Diary on Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 5.8.1 4.9.3 4.1.6c-.8.3-1.5.7-2.1 1.4C1.3 2.6.9 3.3.6 4.1.3 4.9.1 5.8.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.1 1.3.3 2.2.6 2.9.3.8.7 1.5 1.4 2.1.6.7 1.3 1.1 2.1 1.4.8.3 1.6.5 2.9.6 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c1.3-.1 2.2-.3 2.9-.6.8-.3 1.5-.7 2.1-1.4.7-.6 1.1-1.3 1.4-2.1.3-.8.5-1.6.6-2.9.1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.1-1.3-.3-2.2-.6-2.9-.3-.8-.7-1.5-1.4-2.1C21.4 1.3 20.7.9 19.9.6 19.1.3 18.2.1 16.9.1 15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg></a></p>
+    <p class="legal">&copy; <span id="yr">2026</span> <a href="https://thegamebureau.com">The Game Bureau</a></p>
   </footer>
 
   <script>document.getElementById("yr").textContent = new Date().getFullYear();</script>
