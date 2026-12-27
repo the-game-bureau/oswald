@@ -45,7 +45,8 @@ already exist, both created 2026-12-24.
 - Prices are `PRICE` and `PAPERBACK` at the top of `worker.js`. They must match the buy page.
 - A code's year starts the first time the game uses it (`POST /code`), not when files are downloaded.
 - 20 downloads per order (`MAX_DOWNLOADS`), so a link passed around stops working.
-- Answers typed at oswaldsdiary.com/answer are checked by `POST /answer` against the private `answers` table. Changing
+- Answers typed at oswaldsdiary.com/answer are checked by `POST /answer` against the private `answers` table,
+  and only with a good code, so they stop when the code's year ends. Changing
   an answer or a reply is a change to that table, with no new code. The list is kept in the private repo.
 - A full refund in Stripe turns off the download page and the code.
 - Paperbacks are not sent to a printer automatically. The notice email and `/orders` have the address.

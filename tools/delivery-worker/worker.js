@@ -9,7 +9,8 @@
 //   GET  /gift/<token>      the same download page, worded for the person who got the gift. Short enough to type from a card
 //   POST /stripe            Stripe webhook: delivers even if the buyer closes the browser after paying
 //   POST /code  {code}      for the online half of the game, from oswaldsdiary.com only. The first call starts the year.
-//   POST /answer {answer}   checks an answer typed at oswaldsdiary.com/answer. Any answer, any order, no buyer code needed.
+//   POST /answer {code, answer}   checks an answer typed at oswaldsdiary.com/answer. Any answer, any order, from any
+//                       phone, as long as the buyer's code is good. A bad code comes back as {ok: false, code: reason}
 //                       The answers are only in the private database (table answers), never in this public repo
 //   GET  /orders            list of orders for The Game Bureau, behind a password
 //   GET  /status            which settings are in place (no values)
@@ -359,17 +360,13 @@ function siteHeaders(req) {
     ? { 'access-control-allow-origin': origin, 'access-control-allow-headers': 'content-type', vary: 'origin', 'cache-control': 'no-store' } : null;
 }
 
-async function useCode(env, req) {
-  const headers = siteHeaders(req);
-  if (!headers) return Response.json({ error: 'forbidden' }, { status: 403 });
-  if (req.method === 'OPTIONS') return new Response(null, { headers });
-  const body = await req.json().catch(() => null);
-  const code = tidyCode(body && body.code);
+// Looks up a code and, the first time it is used, starts its year. Returns { expires } or { reason, status }.
+async function openCode(env, req, typed) {
+  const code = tidyCode(typed);
   const find = () => env.DB.prepare('SELECT * FROM orders WHERE code = ?').bind(code).first();
   let o = code ? await find() : null;
   if (!usable(env, o)) {
-    if (await tooMany(env, req, 'code', 30)) return Response.json({ ok: false, reason: 'too many tries' }, { status: 429, headers });
-    return Response.json({ ok: false, reason: 'unknown' }, { status: 404, headers });
+    return await tooMany(env, req, 'code', 30) ? { reason: 'too many tries', status: 429 } : { reason: 'unknown', status: 404 };
   }
   if (!o.first_used_at) {
     const start = new Date(), end = new Date(start);
@@ -377,8 +374,16 @@ async function useCode(env, req) {
     await env.DB.prepare('UPDATE orders SET first_used_at = ?, expires_at = ? WHERE code = ? AND first_used_at IS NULL').bind(start.toISOString(), end.toISOString(), code).run();
     o = await find();
   }
-  if (expired(o)) return Response.json({ ok: false, reason: 'expired', expires: o.expires_at }, { status: 403, headers });
-  return Response.json({ ok: true, expires: o.expires_at }, { headers });
+  return expired(o) ? { reason: 'expired', expires: o.expires_at, status: 403 } : { expires: o.expires_at };
+}
+
+async function useCode(env, req) {
+  const headers = siteHeaders(req);
+  if (!headers) return Response.json({ error: 'forbidden' }, { status: 403 });
+  if (req.method === 'OPTIONS') return new Response(null, { headers });
+  const body = await req.json().catch(() => null);
+  const { status = 200, ...result } = await openCode(env, req, body && body.code);
+  return Response.json({ ok: !result.reason, ...result }, { status, headers });
 }
 
 // ---------- answers ----------
@@ -393,6 +398,8 @@ async function checkAnswer(env, req) {
   const body = await req.json().catch(() => null);
   const answer = tidyAnswer(body && body.answer);
   if (!answer) return Response.json({ ok: false }, { headers });
+  const { reason, status } = await openCode(env, req, body.code);
+  if (reason) return Response.json({ ok: false, code: reason }, { status, headers });
   const hit = await env.DB.prepare('SELECT card, reply FROM answers WHERE answer = ?').bind(answer).first();
   if (hit) return Response.json({ ok: true, card: hit.card, reply: hit.reply || `That's it. Card ${hit.card} is done.` }, { headers });
   // Only wrong tries count. The limit is high because a whole group, or strangers on one phone network, can share an address.
