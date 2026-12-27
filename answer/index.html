@@ -134,6 +134,8 @@
           card.appendChild(el("p", "from", "J.M."));
           show(card);
           input.value = "";
+        } else if (d && d.wait) {
+          show(el("p", "miss", "Too many tries. Wait an hour and try again."));
         } else {
           var m = el("p", "miss"); m.appendChild(el("b", null, "Not it. ")); m.appendChild(document.createTextNode("Check the card again."));
           show(m);
