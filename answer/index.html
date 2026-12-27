@@ -43,7 +43,11 @@
   .home a { display: inline-block; padding: 8px 0; text-decoration: none; color: var(--ink); }
   h1 { margin: 2.4rem 0 .6rem; font-family: var(--serif); font-weight: 700; font-size: clamp(2.2rem, 1.6rem + 2.4vw, 3.2rem); line-height: 1.05; }
   .lead { color: var(--paper-edge); }
-  form { margin-top: 1.8rem; display: flex; gap: 10px; }
+  form { margin-top: 1.8rem; }
+  .row { display: flex; gap: 10px; }
+  .lab { display: block; margin-bottom: .4rem; font-family: var(--type); letter-spacing: .14em; text-transform: uppercase; font-size: .875rem; color: var(--ink); }
+  [hidden] { display: none !important; }
+  .linkish { background: none; border: 0; min-height: 0; padding: 0; color: var(--paper-edge); font: inherit; letter-spacing: 0; text-transform: none; text-decoration: underline; cursor: pointer; }
   input { flex: 1 1 auto; min-width: 0; min-height: 56px; padding: 0 14px; font: inherit; font-family: var(--type); font-size: 1.25rem;
     letter-spacing: .08em; text-transform: uppercase; color: var(--paper); background: rgba(6,10,7,.8);
     border: 1px solid rgba(143,165,150,.45); border-radius: 2px; }
@@ -88,7 +92,7 @@
   .uses h2 { margin: 0 0 .5rem; }
   .jack { margin-top: .8rem; font-family: var(--type); color: var(--ink); letter-spacing: .02em; line-height: 1.45; }
   @media (max-width: 560px) { .uses { grid-template-columns: 1fr; } }
-  @media (max-width: 480px) { form { flex-direction: column; } button { width: 100%; } }
+  @media (max-width: 480px) { .row { flex-direction: column; } .row button { width: 100%; } }
 </style>
 </head>
 <body>
@@ -97,15 +101,26 @@
   <main>
     <h1>Your answer</h1>
     <p class="lead">Type what the case card asks for. For a dare, type DONE and the card number.</p>
-    <!-- The answers and Jack's replies are NOT in this repo. The checker is a Cloudflare Worker;
-         its address is data-endpoint below. It takes POST {"answer": "..."} and returns
-         {"ok": true, "card": 12, "reply": "..."} or {"ok": false}. -->
-    <form id="ask" data-endpoint="https://buy.oswaldsdiary.com/answer" autocomplete="off" novalidate>
-      <label for="a" class="sr-only" style="position:absolute;left:-9999px">Answer</label>
-      <input id="a" name="a" placeholder="Answer, or DONE 12" autocapitalize="characters" spellcheck="false" enterkeyhint="go" required>
-      <button type="submit">Check</button>
+    <!-- The answers and Jack's replies are NOT in this repo. Both checks run on the Cloudflare Worker at buy.oswaldsdiary.com:
+         POST /code {"code"} -> {"ok": true, "expires"} or {"ok": false, "reason": "unknown"|"expired"|"too many tries"}
+         POST /answer {"code", "answer"} -> {"ok": true, "card", "reply"} | {"ok": false} | {"ok": false, "code": "..."} | {"ok": false, "wait": true}
+         The buyer's code is asked once per phone and kept in localStorage ("od-code"). -->
+    <form id="codeform" data-endpoint="https://buy.oswaldsdiary.com/code" autocomplete="off" novalidate hidden>
+      <label for="c" class="lab">Your code</label>
+      <div class="row">
+        <input id="c" name="c" placeholder="LHO-XXXX-XXXX" autocapitalize="characters" spellcheck="false" enterkeyhint="go" required>
+        <button type="submit">Use code</button>
+      </div>
+      <p class="help">It&rsquo;s on your download page and in your email. You only enter it once on this phone.</p>
     </form>
-    <p class="help">Any order. Any phone. Capitals and spaces don&rsquo;t matter.</p>
+    <form id="ask" data-endpoint="https://buy.oswaldsdiary.com/answer" autocomplete="off" novalidate hidden>
+      <label for="a" class="lab">Answer</label>
+      <div class="row">
+        <input id="a" name="a" placeholder="Answer, or DONE 12" autocapitalize="characters" spellcheck="false" enterkeyhint="go" required>
+        <button type="submit">Check</button>
+      </div>
+      <p class="help">Any order. Any phone. Capitals and spaces don&rsquo;t matter. <span id="codeline"></span></p>
+    </form>
     <div id="result" aria-live="polite"></div>
   </main>
 </div>
@@ -116,36 +131,70 @@
   </footer>
 <script>
 (function () {
-  var form = document.getElementById("ask"), input = document.getElementById("a"),
-      out = document.getElementById("result"), btn = form.querySelector("button");
+  var KEY = "od-code";
+  var codeForm = document.getElementById("codeform"), codeIn = document.getElementById("c"),
+      ask = document.getElementById("ask"), input = document.getElementById("a"),
+      out = document.getElementById("result"), codeline = document.getElementById("codeline");
+  var pending = "";
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
-  function show(node) { out.replaceChildren(node); }
-  form.addEventListener("submit", function (ev) {
+  function show(node) { out.replaceChildren(node || ""); }
+  function note(text) { show(el("p", "miss", text)); }
+  function saved() { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { return null; } }
+  function save(v) { try { v ? localStorage.setItem(KEY, JSON.stringify(v)) : localStorage.removeItem(KEY); } catch (e) {} }
+  function post(form, body) {
+    return fetch(form.dataset.endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json(); });
+  }
+  function busy(form, on) { form.querySelector("button[type=submit]").disabled = on; }
+  function needCode(msg) {
+    save(null); ask.hidden = true; codeForm.hidden = false;
+    if (msg) note(msg); codeIn.focus();
+  }
+  function ready() {
+    var s = saved(); codeForm.hidden = true; ask.hidden = false;
+    codeline.replaceChildren(document.createTextNode("Code " + s.code + ". "));
+    var ch = el("button", "linkish", "Change"); ch.type = "button";
+    ch.addEventListener("click", function () { show(); needCode(); });
+    codeline.appendChild(ch);
+  }
+  codeForm.addEventListener("submit", function (ev) {
     ev.preventDefault();
-    var answer = input.value.trim();
-    if (!answer) { input.focus(); return; }
-    btn.disabled = true;
-    fetch(form.dataset.endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ answer: answer }) })
-      .then(function (r) { return r.json(); })
-      .then(function (d) {
-        if (d && d.ok) {
-          var card = el("div", "reply");
-          card.appendChild(el("p", null, d.reply || "That's it."));
-          card.appendChild(el("p", "from", "J.M."));
-          show(card);
-          input.value = "";
-        } else if (d && d.wait) {
-          show(el("p", "miss", "Too many tries. Wait an hour and try again."));
-        } else {
-          var m = el("p", "miss"); m.appendChild(el("b", null, "Not it. ")); m.appendChild(document.createTextNode("Check the card again."));
-          show(m);
-        }
-      })
-      .catch(function () { show(el("p", "miss", "Couldn't reach Jack. Check your signal and try again.")); })
-      .finally(function () { btn.disabled = false; });
+    var code = codeIn.value.trim(); if (!code) { codeIn.focus(); return; }
+    busy(codeForm, true);
+    post(codeForm, { code: code }).then(function (d) {
+      if (d && d.ok) {
+        save({ code: code.toUpperCase(), expires: d.expires || "" }); codeIn.value = ""; show(); ready();
+        if (pending) { input.value = pending; pending = ""; ask.requestSubmit(); } else input.focus();
+      } else if (d && d.reason === "expired") note("That code\u2019s year is over. Answer checks have ended for it.");
+      else if (d && (d.reason === "too many tries" || d.wait)) note("Too many tries. Wait an hour and try again.");
+      else note("We don\u2019t recognize that code. Check it against your email and try again.");
+    }).catch(function () { note("Couldn\u2019t reach Jack. Check your signal and try again."); })
+      .finally(function () { busy(codeForm, false); });
   });
-  var pre = decodeURIComponent(location.hash.replace(/^#/, ""));
-  if (pre) { input.value = pre; form.requestSubmit(); }
+  ask.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var answer = input.value.trim(); if (!answer) { input.focus(); return; }
+    var s = saved(); if (!s) { pending = answer; needCode(); return; }
+    busy(ask, true);
+    post(ask, { code: s.code, answer: answer }).then(function (d) {
+      if (d && d.ok) {
+        var card = el("div", "reply");
+        card.appendChild(el("p", null, d.reply || "That\u2019s it."));
+        card.appendChild(el("p", "from", "J.M."));
+        show(card); input.value = "";
+      } else if (d && d.code === "unknown") { pending = answer; needCode("Your code wasn\u2019t recognized. Enter it again."); }
+      else if (d && d.code === "expired") note("Your code\u2019s year is over. Answer checks have ended for it.");
+      else if (d && (d.wait || d.code === "too many tries")) note("Too many tries. Wait an hour and try again.");
+      else {
+        var m = el("p", "miss"); m.appendChild(el("b", null, "Not it. ")); m.appendChild(document.createTextNode("Check the card again."));
+        show(m);
+      }
+    }).catch(function () { note("Couldn\u2019t reach Jack. Check your signal and try again."); })
+      .finally(function () { busy(ask, false); });
+  });
+  try { pending = decodeURIComponent(location.hash.replace(/^#/, "")); } catch (e) {}
+  if (saved()) { ready(); if (pending) { input.value = pending; pending = ""; ask.requestSubmit(); } }
+  else needCode();
 })();
 </script>
 </body>
