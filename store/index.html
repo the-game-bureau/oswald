@@ -151,6 +151,21 @@
     .shelf { grid-template-columns: 1fr 1fr; row-gap: 2rem; } .book { padding: 0 10px; } .book::before { margin: 0 -10px .8rem; }
     .book .shelfspace { height: 176px; } .book .cover { max-width: 112px; max-height: 168px; } .spine { width: 112px; height: 168px; font-size: .75rem; }
   }
+
+  /* Site footer (every page but home and the game pages). Same block on each page. */
+  footer.sitefoot { margin-top: 4rem; padding: 2.4rem 24px 32px; border-top: 1px solid rgba(143,165,150,.25); text-align: center; color: #8d9384; font-size: 1rem; line-height: 1.6; }
+  footer.sitefoot p { margin: 0; white-space: normal; font-size: inherit; line-height: 1.6; }
+  footer.sitefoot a { color: #a9ae9f; }
+  footer.sitefoot .sf-mark { display: inline-flex; flex-direction: column; align-items: center; gap: .4rem; text-decoration: none; color: #8fa596; font-family: "Special Elite", "Courier New", monospace; font-size: 1.0625rem; letter-spacing: .04em; }
+  footer.sitefoot .sf-mark img { display: block; width: 88px; height: 88px; }
+  footer.sitefoot .sf-mark:hover span { text-decoration: underline; text-underline-offset: 3px; }
+  footer.sitefoot .sf-links { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .2rem 1.1rem; margin: 1.1rem auto .9rem; max-width: 560px; }
+  footer.sitefoot .sf-links a { display: inline-block; padding: 6px 2px; }
+  footer.sitefoot .sf-icon { line-height: 0; text-decoration: none; }
+  footer.sitefoot .sf-icon svg { display: block; width: 1.15em; height: 1.15em; }
+  footer.sitefoot .sf-social { display: flex; justify-content: center; gap: 1.4rem; margin: 0 0 1rem; }
+  footer.sitefoot .sf-social a { padding: 6px; }
+  footer.sitefoot .sf-legal { margin-top: .5rem; font-size: .9375rem; }
 </style>
 </head>
 <body>
@@ -369,12 +384,15 @@
       </article>
     </div>
     <p class="disclose">As an Amazon Associate I earn from qualifying purchases.</p>
+    <p class="disclose">Where the book&rsquo;s history comes from: <a href="/attributions/">Sources and Attributions</a>.</p>
   </main>
 </div>
-<footer>
-    <p><span class="foot-name">Oswald&rsquo;s Diary</span> is a work of fiction inspired by historical events.</p>
-    <p class="links"><a href="/store/">Store</a> &middot; <a href="/attributions/">Attributions</a> &middot; <a href="/contact/">Contact</a> &middot; <a class="fb" href="https://www.facebook.com/profile.php?id=61598159243998" rel="me noopener" aria-label="Oswald&rsquo;s Diary on Facebook" title="Facebook"><svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path fill="currentColor" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg></a> &middot; <a class="fb" href="https://www.instagram.com/jackmartinprivateinvestigator/" rel="me noopener" aria-label="Oswald&rsquo;s Diary on Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 5.8.1 4.9.3 4.1.6c-.8.3-1.5.7-2.1 1.4C1.3 2.6.9 3.3.6 4.1.3 4.9.1 5.8.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.1 1.3.3 2.2.6 2.9.3.8.7 1.5 1.4 2.1.6.7 1.3 1.1 2.1 1.4.8.3 1.6.5 2.9.6 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c1.3-.1 2.2-.3 2.9-.6.8-.3 1.5-.7 2.1-1.4.7-.6 1.1-1.3 1.4-2.1.3-.8.5-1.6.6-2.9.1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.1-1.3-.3-2.2-.6-2.9-.3-.8-.7-1.5-1.4-2.1C21.4 1.3 20.7.9 19.9.6 19.1.3 18.2.1 16.9.1 15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg></a></p>
-    <p class="legal">&copy; <span id="yr">2026</span> <a href="https://thegamebureau.com">The Game Bureau</a></p>
+<footer class="sitefoot">
+    <a class="sf-mark" href="/" aria-label="Oswald&rsquo;s Diary home"><img src="/assets/oswald-doodle-footer.png" width="96" height="96" alt="" loading="lazy"><span>oswaldsdiary.com</span></a>
+    <nav class="sf-links" aria-label="Site"><a href="/store/">Store</a> <a href="/attributions/">Sources</a> <a href="/contact/">Contact</a> <a href="/signup/">Sign up</a></nav>
+    <p class="sf-social"><a class="sf-icon" href="https://www.facebook.com/profile.php?id=61598159243998" rel="me noopener" aria-label="Oswald&rsquo;s Diary on Facebook" title="Facebook"><svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path fill="currentColor" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg></a> <a class="sf-icon" href="https://www.instagram.com/jackmartinprivateinvestigator/" rel="me noopener" aria-label="Oswald&rsquo;s Diary on Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 5.8.1 4.9.3 4.1.6c-.8.3-1.5.7-2.1 1.4C1.3 2.6.9 3.3.6 4.1.3 4.9.1 5.8.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.1 1.3.3 2.2.6 2.9.3.8.7 1.5 1.4 2.1.6.7 1.3 1.1 2.1 1.4.8.3 1.6.5 2.9.6 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c1.3-.1 2.2-.3 2.9-.6.8-.3 1.5-.7 2.1-1.4.7-.6 1.1-1.3 1.4-2.1.3-.8.5-1.6.6-2.9.1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.1-1.3-.3-2.2-.6-2.9-.3-.8-.7-1.5-1.4-2.1C21.4 1.3 20.7.9 19.9.6 19.1.3 18.2.1 16.9.1 15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg></a></p>
+    <p class="sf-fiction"><span class="foot-name">Oswald&rsquo;s Diary</span> is a work of fiction inspired by historical events.</p>
+    <p class="sf-legal">&copy; <span id="yr">2026</span> <a href="https://thegamebureau.com">The Game Bureau</a></p>
   </footer>
 <script>document.getElementById("yr").textContent = new Date().getFullYear();</script>
 </body>
