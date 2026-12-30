@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oswald's Diary</title>
-<meta name="description" content="Credits for the photographs and typefaces used on oswaldsdiary.com.">
+<meta name="description" content="Sources and attributions for Oswald&rsquo;s Diary: the photographs, records, books, and typefaces used on the site and in the book.">
 <link rel="canonical" href="https://oswaldsdiary.com/attributions/">
 <meta name="theme-color" content="#060a07">
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
@@ -60,6 +60,13 @@
   .credit .original img { display: block; width: calc(100% - 8px); max-width: 640px; height: auto; margin: 4px; box-shadow: 0 0 0 4px #fff, 0 12px 30px rgba(0,0,0,.7); }
   .credit .original figcaption { margin-top: .8rem; font-size: .9375rem; color: var(--muted); }
 
+  .filter { display: flex; flex-wrap: wrap; gap: 8px; margin: -1rem 0 .5rem; }
+  .filter button { min-height: 44px; padding: 6px 16px; cursor: pointer; font-family: var(--type); font-size: 1rem; letter-spacing: .06em;
+    color: var(--paper); background: transparent; border: 1px solid var(--rule); border-radius: 2px; }
+  .filter button[aria-pressed="true"] { background: var(--rust-deep); border-color: #b05a30; color: #fff; }
+  .filter button:hover { border-color: var(--ink); }
+  [hidden] { display: none !important; }
+  section .credit:last-of-type { border-bottom: 1px solid var(--rule); }
   footer { margin-top: 4rem; padding: 0 28px 28px; color: var(--muted); font-size: .9375rem; text-align: center; line-height: 1.9; }
   footer a { color: var(--paper-edge); }
   .foot-name { font-family: var(--type); color: var(--ink); letter-spacing: .03em; }
@@ -81,12 +88,19 @@
 <body>
 <div class="wrap">
   <p class="home"><a href="/">Oswald&rsquo;s Diary</a></p>
-  <main>
-    <h1>Attributions</h1>
-    <p class="lead">Work by others used on this site.</p>
+    <main>
+    <h1>Sources and Attributions</h1>
+    <p class="lead">Oswald&rsquo;s Diary is fiction. The diary, its handwriting, and Jack Martin&rsquo;s notes are invented. The places and the public events are real. Below are the photographs, records, books, and typefaces used on this site and in the book, and the places we checked the history. A source listed here doesn&rsquo;t mean we agree with all of it.</p>
 
+    <div class="filter" role="group" aria-label="Show sources for">
+      <button type="button" data-show="all" aria-pressed="true">All</button>
+      <button type="button" data-show="site" aria-pressed="false">Website</button>
+      <button type="button" data-show="book" aria-pressed="false">Book</button>
+    </div>
+
+    <section>
     <h2>Photographs</h2>
-    <article class="credit">
+    <article data-where="site" class="credit">
       <a href="https://emuseum.jfk.org/objects/38202/booking-photo-of-lee-harvey-oswald-taken-by-the-new-orleans">
         <img src="/assets/mugshot-new-orleans-1963-thumb.jpg" width="248" height="320" alt="Lee Harvey Oswald, front view from his New Orleans booking photo, 1963" loading="lazy">
       </a>
@@ -105,7 +119,7 @@
         </figure>
       </div>
     </article>
-    <article class="credit">
+    <article data-where="site" class="credit">
       <a href="https://commons.wikimedia.org/wiki/File:Alley_Ambiance_-_Flickr_-_treyevan.jpg">
         <img src="/assets/pirates-alley-night-thumb.jpg" width="309" height="480" alt="Pirates Alley at night, gas lamps on the wall" loading="lazy">
       </a>
@@ -120,9 +134,17 @@
         </dl>
       </div>
     </article>
+    <article data-where="book" class="credit no-thumb">
+      <div>
+        <h3>President Kennedy at the Nashville Avenue Wharf, New Orleans, May 4, 1962</h3>
+        <dl><dt>Used as</dt><dd>Back cover of the book</dd><dt>By</dt><dd>Cecil Stoughton, White House photographer</dd><dt>Source</dt><dd>John F. Kennedy Presidential Library and Museum, via <a href="https://commons.wikimedia.org/wiki/File:JFK_New_Orleans_1962_Podium_Nashville_Ave_Wharf.jpg">Wikimedia Commons</a></dd><dt>License</dt><dd>Public domain (U.S. government work)</dd></dl>
+      </div>
+    </article>
+    </section>
 
-    <h2>Documents</h2>
-    <article class="credit no-thumb">
+    <section>
+    <h2>Records and reports</h2>
+    <article data-where="site" class="credit no-thumb">
       <div>
         <h3>FBI report on Lee Harvey Oswald, New Orleans, October 31, 1963</h3>
         <dl>
@@ -133,9 +155,149 @@
         </dl>
       </div>
     </article>
+    <article data-where="book" class="credit no-thumb">
+      <div>
+        <h3>Report of the President&rsquo;s Commission on the Assassination of President Kennedy (the Warren Report), 1964</h3>
+        <dl><dt>Source</dt><dd><a href="https://www.archives.gov/research/jfk/warren-commission-report">National Archives</a></dd><dt>Used for</dt><dd>Oswald&rsquo;s life and movements in 1963, including the biography in appendix 13</dd></dl>
+      </div>
+    </article>
+    <article data-where="book" class="credit no-thumb">
+      <div>
+        <h3>Warren Commission Hearings and Exhibits, 26 volumes, 1964</h3>
+        <dl><dt>Source</dt><dd><a href="https://www.govinfo.gov/collection/warren-commission-report">GovInfo</a></dd><dt>Used for</dt><dd>Testimony of Carlos Bringuier, Dean Andrews Jr., Bill Stuckey, Ed Butler, and others. The signature in the book is traced from Oswald&rsquo;s 1963 passport application in volume 17.</dd></dl>
+      </div>
+    </article>
+    <article data-where="book" class="credit no-thumb">
+      <div>
+        <h3>Testimony of Adrian Alba to the Warren Commission</h3>
+        <dl><dt>Source</dt><dd><a href="https://www.jfk-assassination.net/russ/testimony/alba.htm">jfk-assassination.net</a></dd></dl>
+      </div>
+    </article>
+    <article data-where="book" class="credit no-thumb">
+      <div>
+        <h3>Testimony of Charles Le Blanc to the Warren Commission</h3>
+        <dl><dt>Source</dt><dd><a href="https://www.jfk-assassination.net/russ/testimony/leblanc.htm">jfk-assassination.net</a></dd></dl>
+      </div>
+    </article>
+    <article data-where="book" class="credit no-thumb">
+      <div>
+        <h3>Testimony of Orest Pe&ntilde;a to the Warren Commission</h3>
+        <dl><dt>Source</dt><dd><a href="https://www.jfk-assassination.net/russ/testimony/pena_o.htm">jfk-assassination.net</a></dd></dl>
+      </div>
+    </article>
+    <article data-where="book" class="credit no-thumb">
+      <div>
+        <h3>Report of the House Select Committee on Assassinations, 1979</h3>
+        <dl><dt>Source</dt><dd><a href="https://www.archives.gov/research/jfk/select-committee-report">National Archives</a></dd></dl>
+      </div>
+    </article>
+    <article data-where="book" class="credit no-thumb">
+      <div>
+        <h3>President Kennedy in New Orleans, May 4, 1962</h3>
+        <dl><dt>Sources</dt><dd>Address at the opening of the new dockside terminal and remarks at a civic reception, <a href="https://www.presidency.ucsb.edu/documents/address-new-orleans-the-opening-the-new-dockside-terminal">The American Presidency Project</a> (<a href="https://www.presidency.ucsb.edu/documents/remarks-new-orleans-civic-reception">remarks</a>); trip file, <a href="https://www.jfklibrary.org/asset-viewer/archives/JFKPOF/107/JFKPOF-107-020">John F. Kennedy Presidential Library</a></dd></dl>
+      </div>
+    </article>
+    </section>
 
+    <section>
+    <h2>Newspapers and articles</h2>
+    <article data-where="book" class="credit no-thumb">
+      <div>
+        <h3>&ldquo;Doctor&rsquo;s Grandson Dies of Polio After Getting Cutter Shot,&rdquo; The Evening Star, Washington, D.C., May 5, 1955, page A-10</h3>
+        <dl><dt>By</dt><dd>Associated Press</dd><dt>Used as</dt><dd>Clipping in the book</dd><dt>Source</dt><dd><a href="https://www.loc.gov/resource/sn83045462/1955-05-05/ed-1/?sp=10">Library of Congress, Chronicling America</a></dd><dt>License</dt><dd>The Library of Congress believes it is in the public domain</dd></dl>
+      </div>
+    </article>
+    <article data-where="book" class="credit no-thumb">
+      <div>
+        <h3>Alonzo G. Ensenat, The Story of International House and International Trade Mart, 1974</h3>
+        <dl><dt>Source</dt><dd><a href="https://wtcno.org/wp-content/uploads/2018/10/Story-of-International-House-and-International-Trade-Mart.pdf">World Trade Center New Orleans</a></dd></dl>
+      </div>
+    </article>
+    <article data-where="book" class="credit no-thumb">
+      <div>
+        <h3>Blake Pontchartrain, &ldquo;Blakeview: Lee Harvey Oswald&rsquo;s ties to New Orleans,&rdquo; Gambit, November 18, 2023</h3>
+        <dl><dt>Used for</dt><dd>Background on Oswald&rsquo;s New Orleans places</dd></dl>
+      </div>
+    </article>
+    <article data-where="book" class="credit no-thumb">
+      <div>
+        <h3>Leo Janos, &ldquo;The Last Days of the President,&rdquo; The Atlantic, July 1973</h3>
+        <dl><dt>Used for</dt><dd>A short quoted phrase, credited in the book</dd></dl>
+      </div>
+    </article>
+    </section>
+
+    <section>
+    <h2>People and the Garrison case</h2>
+    <article data-where="book" class="credit no-thumb">
+      <div>
+        <h3>Jack Martin</h3>
+        <dl><dt>Source</dt><dd><a href="https://spartacus-educational.com/JFKmartinJ.htm">Spartacus Educational</a></dd></dl>
+      </div>
+    </article>
+    <article data-where="book" class="credit no-thumb">
+      <div>
+        <h3>Lee Harvey Oswald</h3>
+        <dl><dt>Source</dt><dd><a href="https://spartacus-educational.com/JFKSoswald.htm">Spartacus Educational</a></dd></dl>
+      </div>
+    </article>
+    <article data-where="book" class="credit no-thumb">
+      <div>
+        <h3>The trial of Clay Shaw</h3>
+        <dl><dt>Note</dt><dd>Clay Shaw was charged by Jim Garrison and found not guilty in 1969.</dd><dt>Source</dt><dd><a href="https://en.wikipedia.org/wiki/Trial_of_Clay_Shaw">Wikipedia</a></dd></dl>
+      </div>
+    </article>
+    <article data-where="book" class="credit no-thumb">
+      <div>
+        <h3>Perry Russo</h3>
+        <dl><dt>Note</dt><dd>His testimony in the Shaw case is disputed.</dd><dt>Sources</dt><dd><a href="https://en.wikipedia.org/wiki/Perry_Russo">Wikipedia</a>, <a href="https://www.jfk-assassination.net/prusso.htm">jfk-assassination.net</a></dd></dl>
+      </div>
+    </article>
+    <article data-where="book" class="credit no-thumb">
+      <div>
+        <h3>Other people in the book, background facts</h3>
+        <dl><dt>Source</dt><dd>Wikipedia: <a href="https://en.wikipedia.org/wiki/Dean_Andrews_Jr.">Dean Andrews Jr.</a>, <a href="https://en.wikipedia.org/wiki/Carlos_Bringuier">Carlos Bringuier</a>, <a href="https://en.wikipedia.org/wiki/Jim_Garrison">Jim Garrison</a>, <a href="https://en.wikipedia.org/wiki/Patrick_Bouvier_Kennedy">Patrick Bouvier Kennedy</a>, <a href="https://en.wikipedia.org/wiki/Robert_F._Kennedy">Robert F. Kennedy</a>, <a href="https://en.wikipedia.org/wiki/Carlos_Marcello">Carlos Marcello</a>, <a href="https://en.wikipedia.org/wiki/John_J._McCloy">John J. McCloy</a>, <a href="https://en.wikipedia.org/wiki/Alton_Ochsner">Alton Ochsner</a>, <a href="https://en.wikipedia.org/wiki/Marguerite_Oswald">Marguerite Oswald</a>, <a href="https://en.wikipedia.org/wiki/Marina_Oswald_Porter">Marina Oswald Porter</a>, <a href="https://en.wikipedia.org/wiki/Ruth_Paine">Ruth Paine</a>, <a href="https://en.wikipedia.org/wiki/Jack_Ruby">Jack Ruby</a>, <a href="https://en.wikipedia.org/wiki/Clay_Shaw">Clay Shaw</a>, <a href="https://en.wikipedia.org/wiki/Mary_Sherman">Mary Sherman</a>, <a href="https://en.wikipedia.org/wiki/Kerry_Wendell_Thornley">Kerry Thornley</a></dd></dl>
+      </div>
+    </article>
+    <article data-where="book" class="credit no-thumb">
+      <div>
+        <h3>International House</h3>
+        <dl><dt>Source</dt><dd><a href="https://en.wikipedia.org/wiki/International_House_Hotel">Wikipedia</a></dd></dl>
+      </div>
+    </article>
+    <article data-where="book" class="credit no-thumb">
+      <div>
+        <h3>Medicine and the news</h3>
+        <dl><dt>Sources</dt><dd><a href="https://en.wikipedia.org/wiki/Cutter_Laboratories">Cutter Laboratories and the 1955 polio vaccine</a>; <a href="https://en.wikipedia.org/wiki/Eisenhower%27s_farewell_address">Eisenhower&rsquo;s farewell address</a>, 1961</dd></dl>
+      </div>
+    </article>
+    </section>
+
+    <section>
+    <h2>Books</h2>
+    <article data-where="book" class="credit no-thumb">
+      <div>
+        <h3>Jim Garrison, On the Trail of the Assassins, 1988</h3>
+        <dl><dt>Note</dt><dd>Garrison&rsquo;s own account of his case</dd></dl>
+      </div>
+    </article>
+    <article data-where="book" class="credit no-thumb">
+      <div>
+        <h3>Edward T. Haslam, Dr. Mary&rsquo;s Monkey</h3>
+        <dl><dt>Note</dt><dd>A theory, not settled history</dd></dl>
+      </div>
+    </article>
+    <article data-where="book" class="credit no-thumb">
+      <div>
+        <h3>Judyth Vary Baker, Me &amp; Lee, 2010</h3>
+        <dl><dt>Note</dt><dd>Her own account, which many researchers dispute</dd></dl>
+      </div>
+    </article>
+    </section>
+
+    <section>
     <h2>Typefaces</h2>
-    <article class="credit no-thumb">
+    <article data-where="site" class="credit no-thumb">
       <div>
         <h3>Playfair Display</h3>
         <dl>
@@ -145,7 +307,7 @@
         </dl>
       </div>
     </article>
-    <article class="credit no-thumb">
+    <article data-where="site" class="credit no-thumb">
       <div>
         <h3>Source Serif 4</h3>
         <dl>
@@ -155,7 +317,7 @@
         </dl>
       </div>
     </article>
-    <article class="credit no-thumb">
+    <article data-where="site book" class="credit no-thumb">
       <div>
         <h3>Special Elite</h3>
         <dl>
@@ -165,6 +327,43 @@
         </dl>
       </div>
     </article>
+    <article data-where="book" class="credit no-thumb">
+      <div>
+        <h3>EB Garamond</h3>
+        <dl><dt>By</dt><dd>Georg Duffner and Octavio Pardo</dd><dt>Source</dt><dd><a href="https://fonts.google.com/specimen/EB+Garamond">Google Fonts</a></dd><dt>License</dt><dd><a href="https://openfontlicense.org/">SIL Open Font License 1.1</a></dd></dl>
+      </div>
+    </article>
+    <article data-where="book" class="credit no-thumb">
+      <div>
+        <h3>Reenie Beanie</h3>
+        <dl><dt>By</dt><dd>James Grieshaber</dd><dt>Source</dt><dd><a href="https://fonts.google.com/specimen/Reenie+Beanie">Google Fonts</a></dd><dt>License</dt><dd><a href="https://openfontlicense.org/">SIL Open Font License 1.1</a></dd></dl>
+      </div>
+    </article>
+    <article data-where="book" class="credit no-thumb">
+      <div>
+        <h3>Nothing You Could Do</h3>
+        <dl><dt>By</dt><dd>Kimberly Geswein</dd><dt>Source</dt><dd><a href="https://fonts.google.com/specimen/Nothing+You+Could+Do">Google Fonts</a></dd><dt>License</dt><dd><a href="https://openfontlicense.org/">SIL Open Font License 1.1</a></dd></dl>
+      </div>
+    </article>
+    <article data-where="book" class="credit no-thumb">
+      <div>
+        <h3>Caveat</h3>
+        <dl><dt>By</dt><dd>Impallari Type</dd><dt>Source</dt><dd><a href="https://fonts.google.com/specimen/Caveat">Google Fonts</a></dd><dt>License</dt><dd><a href="https://openfontlicense.org/">SIL Open Font License 1.1</a></dd></dl>
+      </div>
+    </article>
+    <article data-where="book" class="credit no-thumb">
+      <div>
+        <h3>Cedarville Cursive</h3>
+        <dl><dt>By</dt><dd>Kimberly Geswein</dd><dt>Source</dt><dd><a href="https://fonts.google.com/specimen/Cedarville+Cursive">Google Fonts</a></dd><dt>License</dt><dd><a href="https://openfontlicense.org/">SIL Open Font License 1.1</a></dd></dl>
+      </div>
+    </article>
+    <article data-where="book" class="credit no-thumb">
+      <div>
+        <h3>Courier Prime</h3>
+        <dl><dt>By</dt><dd>Alan Dague-Greene</dd><dt>Source</dt><dd><a href="https://fonts.google.com/specimen/Courier+Prime">Google Fonts</a></dd><dt>License</dt><dd><a href="https://openfontlicense.org/">SIL Open Font License 1.1</a></dd></dl>
+      </div>
+    </article>
+    </section>
   </main>
 </div>
 <footer>
@@ -173,5 +372,22 @@
     <p class="legal">&copy; <span id="yr">2026</span> <a href="https://thegamebureau.com">The Game Bureau</a></p>
   </footer>
 <script>document.getElementById("yr").textContent = new Date().getFullYear();</script>
+<script>
+  (function () {
+    var btns = document.querySelectorAll(".filter button");
+    function show(w) {
+      btns.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.show === w ? "true" : "false"); });
+      document.querySelectorAll("main section").forEach(function (sec) {
+        var any = false;
+        sec.querySelectorAll("article").forEach(function (a) {
+          var on = w === "all" || (" " + a.dataset.where + " ").indexOf(" " + w + " ") > -1;
+          a.hidden = !on; if (on) any = true;
+        });
+        sec.hidden = !any;
+      });
+    }
+    btns.forEach(function (b) { b.addEventListener("click", function () { show(b.dataset.show); }); });
+  })();
+</script>
 </body>
 </html>
