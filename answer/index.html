@@ -102,7 +102,7 @@
   <p class="home"><a href="/">Oswald&rsquo;s Diary</a></p>
   <main>
     <h1>Your answer</h1>
-    <p class="lead">Type what the case card asks for. For a dare, type DONE and the card number.</p>
+    <p class="lead">Type your answer from the diary. Did a dare? Type DONE.</p>
     <!-- The answers and Jack's replies are NOT in this repo. Both checks run on the Cloudflare Worker at buy.oswaldsdiary.com:
          POST /code {"code"} -> {"ok": true, "expires"} or {"ok": false, "reason": "unknown"|"expired"|"too many tries"}
          POST /answer {"code", "answer"} -> {"ok": true, "card", "reply", "video"?} | {"ok": false} | {"ok": false, "code": "..."} | {"ok": false, "wait": true}
@@ -118,7 +118,7 @@
     <form id="ask" data-endpoint="https://buy.oswaldsdiary.com/answer" autocomplete="off" novalidate hidden>
       <label for="a" class="lab">Answer</label>
       <div class="row">
-        <input id="a" name="a" placeholder="Answer, or DONE 12" autocapitalize="characters" spellcheck="false" enterkeyhint="go" required>
+        <input id="a" name="a" placeholder="Answer, or DONE" autocapitalize="characters" spellcheck="false" enterkeyhint="go" required>
         <button type="submit">Check</button>
       </div>
       <p class="help">Any order. Any phone. Capitals and spaces don&rsquo;t matter. <span id="codeline"></span></p>
