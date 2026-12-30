@@ -1,4 +1,7 @@
-// Oswald's Diary release signup (Cloudflare Worker). Same method as the Boring Ass Books newsletter
+// Oswald's Diary newsletter signup (Cloudflare Worker). One list: news now and then, and the release notice.
+// Version 2 (2026-12-30, Kevin: one signup instead of two). Signups saved before version 2 have no "list" field:
+// they were promised one release email only, so the first newsletter to them must say why they're getting it.
+// Same method as the Boring Ass Books newsletter
 // (KevinKolb/boring-ass-books, tools/media-worker/worker.js, "Newsletter (2026-12-13)"), in a Worker of its own.
 //
 //   POST /signup  {email, company}   from https://oswaldsdiary.com only. "company" is a hidden field only bots fill in.
@@ -78,7 +81,7 @@ async function signup(env, req) {
   const key = 'signups/' + (await sha('od|' + email)) + '.json';
   const old = await env.SIGNUPS.get(key);
   if (old) return json(req, { ok: true });                       // already on the list
-  const rec = { email, at: new Date().toISOString(), country: (req.cf && req.cf.country) || '' };
+  const rec = { email, at: new Date().toISOString(), country: (req.cf && req.cf.country) || '', list: 'news-and-release' };
   await env.SIGNUPS.put(key, JSON.stringify(rec), { httpMetadata: { contentType: 'application/json' } });
 
   if (!env.RESEND_KEY) { await note(env, 'RESEND_KEY not set: saved, no emails sent'); return json(req, { ok: true }); }
@@ -92,20 +95,20 @@ async function signup(env, req) {
   } catch (e) { await note(env, 'contact: ' + String(e.message || e).slice(0, 300)); }
   try {
     await sendMail(env, email, "You're on the list: Oswald's Diary",
-      "You're on the list\n\nThanks for signing up. We'll email you once, when Oswald's Diary is out.\n\nhttps://oswaldsdiary.com\n\nQuestions: jack@oswaldsdiary.com",
-      "<h1 style=\"font-size:22px;margin:0 0 12px\">You&rsquo;re on the list</h1><p>Thanks for signing up. We&rsquo;ll email you once, when <em>Oswald&rsquo;s Diary</em> is out.</p><p><a href=\"https://oswaldsdiary.com\">oswaldsdiary.com</a></p><p>Questions: jack@oswaldsdiary.com</p>");
+      "You're on the list\n\nThanks for joining the Oswald's Diary newsletter. You'll get news now and then, and an email when the book is out. Every email has a link to unsubscribe.\n\nhttps://oswaldsdiary.com\n\nQuestions: jack@oswaldsdiary.com",
+      "<h1 style=\"font-size:22px;margin:0 0 12px\">You&rsquo;re on the list</h1><p>Thanks for joining the <em>Oswald&rsquo;s Diary</em> newsletter. You&rsquo;ll get news now and then, and an email when the book is out. Every email has a link to unsubscribe.</p><p><a href=\"https://oswaldsdiary.com\">oswaldsdiary.com</a></p><p>Questions: jack@oswaldsdiary.com</p>");
   } catch (e) { await note(env, 'confirmation: ' + String(e.message || e).slice(0, 300)); }
   try {
     await sendMail(env, env.NOTIFY_TO || 'jack@oswaldsdiary.com', "Oswald's Diary signup: " + email,
-      'New release signup on oswaldsdiary.com\n\nEmail: ' + email + '\nTime: ' + rec.at + '\nCountry: ' + (rec.country || 'unknown'),
-      '<p>New release signup on oswaldsdiary.com</p><p>Email: ' + email.replace(/[<>&"]/g, '') + '<br>Time: ' + rec.at + '<br>Country: ' + (rec.country || 'unknown') + '</p>');
+      'New newsletter signup on oswaldsdiary.com\n\nEmail: ' + email + '\nTime: ' + rec.at + '\nCountry: ' + (rec.country || 'unknown'),
+      '<p>New newsletter signup on oswaldsdiary.com</p><p>Email: ' + email.replace(/[<>&"]/g, '') + '<br>Time: ' + rec.at + '<br>Country: ' + (rec.country || 'unknown') + '</p>');
   } catch (e) { await note(env, 'notice: ' + String(e.message || e).slice(0, 300)); }
   return json(req, { ok: true });
 }
 
 async function status(env, req) {
   const o = await env.SIGNUPS.get('status/last-error.json');
-  return json(req, { ok: true, resend: !!env.RESEND_KEY, bucket: !!env.SIGNUPS, lastError: o ? await o.json().catch(() => null) : null });
+  return json(req, { ok: true, version: 2, resend: !!env.RESEND_KEY, bucket: !!env.SIGNUPS, lastError: o ? await o.json().catch(() => null) : null });
 }
 
 export default {

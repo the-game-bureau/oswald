@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oswald's Diary</title>
-<meta name="description" content="Oswald's Diary is not yet released. Leave an email address for one notice on release.">
+<meta name="description" content="Oswald's Diary is not yet released. Join the newsletter to hear when it is, plus other news.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://oswaldsdiary.com/112723/">
 <meta name="theme-color" content="#060a07">
@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Playfair+Display:wght@700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
 <style>
-  /* The buying page is saved for later. Until release, this page only takes signups. */
+  /* The buying page is saved for later. Until release, this page only takes newsletter signups (one list, which also gets the release notice). */
   :root {
     --night: #060a07;
     --gaslight: #a7b2a8;
@@ -107,13 +107,13 @@
 <main>
   <section class="notice" aria-labelledby="title">
     <h1 id="title">You unlocked the diary.</h1>
-    <p class="what">The book isn&rsquo;t out yet. Leave your email and we&rsquo;ll tell you when it is.</p>
+    <p class="what">The book isn&rsquo;t out yet. Join the newsletter and we&rsquo;ll tell you when it is, along with any other news.</p>
     <!-- data-endpoint: the signup Worker (tools/signup-worker/worker.js). -->
     <form id="signup" data-endpoint="https://oswald-signup.kevinmkolb.workers.dev/signup" novalidate>
       <label for="email" class="sr-only">Email address</label>
       <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="Email address" required aria-describedby="msg">
       <label class="hp" aria-hidden="true">Leave empty <input name="company" tabindex="-1" autocomplete="off"></label>
-      <button type="submit">Notify me</button>
+      <button type="submit">Join</button>
     </form>
     <p class="msg" id="msg" aria-live="polite"></p>
   </section>
@@ -133,13 +133,13 @@
       e.preventDefault();
       var v = email.value.trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { say("Address not valid.", "bad"); email.focus(); return; }
-      if (form.company.value) { say("Got it. We’ll email you.", "ok"); return; }
+      if (form.company.value) { say("You’re on the list.", "ok"); return; }
       var url = form.dataset.endpoint;
       if (!url) { say("Not received. Signups not open.", "bad"); return; }
       btn.disabled = true;
       fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: v, company: form.company.value }) })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) {
-          if (r.ok) { say("Got it. We’ll email you.", "ok"); }
+          if (r.ok) { say("You’re on the list.", "ok"); }
           else say(r.status == 400 ? "Address not valid." : r.status == 429 ? "Too many tries. Wait an hour." : "Not received. Try again.", "bad"); }); })
         .catch(function () { say("Not received. Try again.", "bad"); })
         .then(function () { btn.disabled = false; });
