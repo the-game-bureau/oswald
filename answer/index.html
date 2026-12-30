@@ -203,7 +203,7 @@
       else if (d && d.code === "expired") note("Your code\u2019s year is over. Answer checks have ended for it.");
       else if (d && (d.wait || d.code === "too many tries")) note("Too many tries. Wait an hour and try again.");
       else {
-        var m = el("p", "miss"); m.appendChild(el("b", null, "Not it. ")); m.appendChild(document.createTextNode("Check the card again."));
+        var m = el("p", "miss"); m.appendChild(el("b", null, "Not it. ")); m.appendChild(document.createTextNode("Look at the page again."));
         show(m);
       }
     }).catch(function () { note("Couldn\u2019t reach Jack. Check your signal and try again."); })
