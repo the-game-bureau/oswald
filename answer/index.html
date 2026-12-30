@@ -61,6 +61,8 @@
     box-shadow: 0 14px 30px rgba(0,0,0,.6); transform: rotate(-.6deg); white-space: pre-line; }
   .reply .from { margin-top: .8rem; color: #8a3f1c; }
   .reply .from::before { content: "\2014\00a0"; }
+  .video { position: relative; margin-top: 1rem; aspect-ratio: 16 / 9; background: #000; box-shadow: 0 6px 16px rgba(0,0,0,.4); }
+  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .miss { font-family: var(--type); color: var(--paper-edge); }
   .miss b { color: #d13a28; font-weight: 400; }
   footer { margin-top: 5rem; padding: 0 28px 28px; color: var(--muted); font-size: .9375rem; text-align: center; line-height: 1.9; }
@@ -103,7 +105,7 @@
     <p class="lead">Type what the case card asks for. For a dare, type DONE and the card number.</p>
     <!-- The answers and Jack's replies are NOT in this repo. Both checks run on the Cloudflare Worker at buy.oswaldsdiary.com:
          POST /code {"code"} -> {"ok": true, "expires"} or {"ok": false, "reason": "unknown"|"expired"|"too many tries"}
-         POST /answer {"code", "answer"} -> {"ok": true, "card", "reply"} | {"ok": false} | {"ok": false, "code": "..."} | {"ok": false, "wait": true}
+         POST /answer {"code", "answer"} -> {"ok": true, "card", "reply", "video"?} | {"ok": false} | {"ok": false, "code": "..."} | {"ok": false, "wait": true}
          The buyer's code is asked once per phone and kept in localStorage ("od-code"). -->
     <form id="codeform" data-endpoint="https://buy.oswaldsdiary.com/code" autocomplete="off" novalidate hidden>
       <label for="c" class="lab">Your code</label>
@@ -145,6 +147,14 @@
     return fetch(form.dataset.endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
       .then(function (r) { return r.json(); });
   }
+  // A reply may carry a video. Only Vimeo and YouTube players are shown, inside the page.
+  function videoSrc(u) {
+    if (!u || typeof u !== "string") return "";
+    var m;
+    if ((m = u.match(/^https:\/\/(?:player\.)?vimeo\.com\/(?:video\/)?(\d+)/))) return "https://player.vimeo.com/video/" + m[1] + "?dnt=1";
+    if ((m = u.match(/^https:\/\/(?:www\.)?(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube(?:-nocookie)?\.com\/embed\/)([\w-]{11})/))) return "https://www.youtube-nocookie.com/embed/" + m[1] + "?rel=0";
+    return "";
+  }
   function busy(form, on) { form.querySelector("button[type=submit]").disabled = on; }
   function needCode(msg) {
     save(null); ask.hidden = true; codeForm.hidden = false;
@@ -180,6 +190,14 @@
       if (d && d.ok) {
         var card = el("div", "reply");
         card.appendChild(el("p", null, d.reply || "That\u2019s it."));
+        var v = videoSrc(d.video);
+        if (v) {
+          var box = el("div", "video"), f = document.createElement("iframe");
+          f.src = v; f.title = "Video"; f.loading = "lazy";
+          f.allow = "autoplay; fullscreen; picture-in-picture; encrypted-media";
+          f.setAttribute("allowfullscreen", ""); f.referrerPolicy = "strict-origin-when-cross-origin";
+          box.appendChild(f); card.appendChild(box);
+        }
         card.appendChild(el("p", "from", "J.M."));
         show(card); input.value = "";
       } else if (d && d.code === "unknown") { pending = answer; needCode("Your code wasn\u2019t recognized. Enter it again."); }
