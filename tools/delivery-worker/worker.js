@@ -1,4 +1,4 @@
-// VERSION 3 (December 27, 2026): answers need the buyer's code.
+// VERSION 4 (December 30, 2026): an answer can play a video.
 // Oswald's Diary checkout and delivery (Cloudflare Worker), served at https://buy.oswaldsdiary.com.
 //
 //   GET  /buy               starts a Stripe checkout for the PDF, EPUB, and code. /buy?paperback=1 adds the paperback,
@@ -401,8 +401,11 @@ async function checkAnswer(env, req) {
   if (!answer) return Response.json({ ok: false }, { headers });
   const { reason, status } = await openCode(env, req, body.code);
   if (reason) return Response.json({ ok: false, code: reason }, { status, headers });
-  const hit = await env.DB.prepare('SELECT card, reply FROM answers WHERE answer = ?').bind(answer).first();
-  if (hit) return Response.json({ ok: true, card: hit.card, reply: hit.reply || `That's it. Card ${hit.card} is done.` }, { headers });
+  const hit = await env.DB.prepare('SELECT card, reply, video FROM answers WHERE answer = ?').bind(answer).first();
+  if (hit) {
+    const reply = hit.reply || (hit.card ? `That's it. Card ${hit.card} is done.` : "That's it.");
+    return Response.json({ ok: true, card: hit.card, reply, ...(hit.video && { video: hit.video }) }, { headers });
+  }
   // Only wrong tries count. The limit is high because a whole group, or strangers on one phone network, can share an address.
   if (await tooMany(env, req, 'answer', 200)) return Response.json({ ok: false, wait: true }, { status: 429, headers });
   return Response.json({ ok: false }, { headers });
@@ -490,7 +493,7 @@ export default {
       if (path === '/answer' && (req.method === 'POST' || req.method === 'OPTIONS')) return await checkAnswer(env, req);
       if (path === '/orders' && req.method === 'GET') return await orders(env, req);
       if (path === '/status' && req.method === 'GET') {
-        return Response.json({ version: 3, mode: env.STRIPE_KEY ? (isLive(env) ? 'live' : 'test') : 'no Stripe key', webhook: !!env.STRIPE_WEBHOOK_SECRET,
+        return Response.json({ version: 4, mode: env.STRIPE_KEY ? (isLive(env) ? 'live' : 'test') : 'no Stripe key', webhook: !!env.STRIPE_WEBHOOK_SECRET,
           resend: !!env.RESEND_KEY, ordersPassword: !!env.ORDERS_PASSWORD, database: !!env.DB, files: !!env.FILES });
       }
       const m = path.match(/^\/d\/([A-Za-z0-9]{32}|[2-9A-Z]{12})(?:\/(pdf|epub))?$/);
