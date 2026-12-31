@@ -706,9 +706,13 @@
         rx += ((-y * 9) - rx) * kl; ry += ((x * 12) - ry) * kl;
         // In the negative, the red pupils find you too, later still.
         ex += (x - ex) * (1 - Math.pow(.5, dt)); ey += (y - ey) * (1 - Math.pow(.5, dt));
+        // In the negative (press or timer) he locks straight on, so the red pupils sit on his real eyes.
+        if (photo.classList.contains("negative")) { ang = angV = rx = ry = ex = ey = 0; photo.style.setProperty("--ex", "0px"); photo.style.setProperty("--ey", "0px"); photo.style.transform = "none"; }
+        else {
         var pw = photo.offsetWidth * .009;
         photo.style.setProperty("--ex", (ex * pw).toFixed(2) + "px"); photo.style.setProperty("--ey", (ey * pw * .7).toFixed(2) + "px");
         photo.style.transform = "rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg) rotateZ(" + (ang + Math.sin(t * .7) * .35).toFixed(3) + "deg)";
+        }
       }
       // Air: fog banks low and deep, dust hanging in the light.
       ctx.clearRect(0, 0, W, H);
