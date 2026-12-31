@@ -318,6 +318,22 @@
   footer.homefoot a.quiet:hover { color: var(--gaslight); }
   footer.homefoot .legal { white-space: normal; font-size: .8125rem; color: var(--muted); }
   @media (max-width: 760px) { footer p { line-height: 1.5; } footer p + p { margin-top: .6rem; } footer .fp { display: block; white-space: normal; } footer .dot { display: none; } }
+
+  /* --- Depth (2026-12-31): the alley drifts behind, fog and dust hang in the air,
+     a light follows the eye, and the photo hangs from a pin with weight. All of it
+     is switched off for reduced motion. Old page: git history before this block. --- */
+  .sky { inset: -5%; will-change: transform; }
+  .air { position: fixed; inset: 0; z-index: 1; pointer-events: none; width: 100%; height: 100%; }
+  .gaze { position: fixed; inset: 0; z-index: 2; pointer-events: none;
+    background: radial-gradient(circle at var(--gx, 50%) var(--gy, 45%), rgba(6,10,7,0) 0, rgba(6,10,7,0) 34vmax, rgba(6,10,7,.42) 72vmax); }
+  .mug { perspective: 900px; }
+  .mug-photo { transform-origin: 50% -14px; will-change: transform; }
+  .mug-photo::before { content: ""; position: absolute; left: 50%; top: calc(-1 * var(--edge) - 9px); width: 11px; height: 11px; margin-left: -5.5px;
+    border-radius: 50%; z-index: 2; pointer-events: none;
+    background: radial-gradient(circle at 35% 30%, #d8d2bd, #6d6a5c 55%, #2a2a24);
+    box-shadow: 0 3px 5px rgba(0,0,0,.7); }
+  .depth-top, .depth-side, .depth-bottom { will-change: transform; }
+  @media (prefers-reduced-motion: reduce) { .sky { inset: 0; } .air, .gaze { display: none; } .mug-photo::before { display: none; } }
 </style>
 <script>
   /* Decide before first paint, so the page never flashes before the intro. */
@@ -333,6 +349,8 @@
 </head>
 <body>
   <div class="sky" aria-hidden="true"></div>
+  <canvas class="air" aria-hidden="true"></canvas>
+  <div class="gaze" aria-hidden="true"></div>
 <main>
     <section class="hero" aria-labelledby="title">
       <header class="top">
@@ -615,6 +633,103 @@
       setTimeout(flash, 12000 + Math.random() * 48000);
     }
     setTimeout(flash, 12000 + Math.random() * 48000);
+  })();
+  </script>
+  <script>
+  /* Depth and weight. One loop, one canvas. The pointer (or a touch, or a tilt where the
+     phone allows it without asking) moves the scene; when nothing moves it, the scene
+     drifts by itself, slowly. Stops entirely for reduced motion and when the tab is hidden. */
+  (function () {
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var root = document.documentElement, sky = document.querySelector(".sky"), cv = document.querySelector(".air"),
+        gaze = document.querySelector(".gaze"), photo = document.querySelector(".mug-photo"),
+        top = document.querySelector(".top"), sides = document.querySelectorAll(".side"), bottom = document.querySelector(".bottom");
+    if (!cv || !cv.getContext) return;
+    var ctx = cv.getContext("2d"), W = 0, H = 0, scale = 1;
+    function size() {
+      scale = Math.min(1, 1100 / Math.max(innerWidth, innerHeight)) * Math.min(window.devicePixelRatio || 1, 1.5);
+      W = cv.width = Math.round(innerWidth * scale); H = cv.height = Math.round(innerHeight * scale);
+    }
+    size(); addEventListener("resize", size);
+    // A soft fog puff, drawn once and stamped many times.
+    var puff = document.createElement("canvas"); puff.width = puff.height = 256;
+    (function () { var g = puff.getContext("2d"), r = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+      r.addColorStop(0, "rgba(150,170,156,.55)"); r.addColorStop(.45, "rgba(143,165,150,.22)"); r.addColorStop(1, "rgba(143,165,150,0)");
+      g.fillStyle = r; g.fillRect(0, 0, 256, 256); })();
+    var rnd = function (a, b) { return a + Math.random() * (b - a); };
+    var fog = [], dust = [];
+    for (var i = 0; i < 11; i++) fog.push({ x: rnd(-.2, 1.2), y: rnd(.35, 1.05), r: rnd(.35, .75), z: rnd(.3, 1), v: rnd(.004, .012) * (Math.random() < .5 ? -1 : 1), a: rnd(.08, .17), ph: rnd(0, 6.3) });
+    var nDust = innerWidth < 700 ? 34 : 70;
+    for (i = 0; i < nDust; i++) dust.push({ x: Math.random(), y: Math.random(), z: rnd(.15, 1), vx: rnd(-.004, .004), vy: rnd(-.012, -.003), ph: rnd(0, 6.3) });
+    // Input: where the eye is (-1..1), smoothed.
+    var tx = 0, ty = 0, x = 0, y = 0, lastMove = -1e9, tiltOK = false;
+    function aim(cx, cy) { tx = cx / innerWidth * 2 - 1; ty = cy / innerHeight * 2 - 1; lastMove = performance.now(); }
+    addEventListener("pointermove", function (e) { if (e.pointerType === "mouse" || e.pointerType === "pen") aim(e.clientX, e.clientY); }, { passive: true });
+    addEventListener("touchmove", function (e) { var t = e.touches[0]; if (t) aim(t.clientX, t.clientY); }, { passive: true });
+    if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission !== "function") {
+      addEventListener("deviceorientation", function (e) {
+        if (e.gamma == null) return; tiltOK = true;
+        tx = Math.max(-1, Math.min(1, e.gamma / 25)); ty = Math.max(-1, Math.min(1, (e.beta - 45) / 25)); lastMove = performance.now();
+      }, { passive: true });
+    }
+    // The photo hangs from a pin: a damped spring for its tilt, and a pendulum that swings
+    // when the eye moves fast or the page scrolls, then settles.
+    var ang = 0, angV = 0, rx = 0, ry = 0, px0 = 0, lastScroll = scrollY;
+    var t0 = performance.now(), prev = t0, running = true;
+    document.addEventListener("visibilitychange", function () { running = !document.hidden; if (running) { prev = performance.now(); requestAnimationFrame(frame); } });
+    function frame(now) {
+      if (!running) return;
+      var dt = Math.min(.05, (now - prev) / 1000); prev = now;
+      var t = (now - t0) / 1000;
+      // Idle drift: a slow figure eight when nothing is steering.
+      var idle = Math.min(1, Math.max(0, (now - lastMove - 2500) / 2000));
+      var dx = Math.sin(t * .23) * .55, dy = Math.sin(t * .17 + 1.3) * .35;
+      var gx = tx * (1 - idle) + dx * idle, gy = ty * (1 - idle) + dy * idle;
+      var k = 1 - Math.pow(.02, dt);              // smoothing
+      var vx = (gx - x); x += vx * k; y += (gy - y) * k;
+      // Alley: farthest layer, moves against the eye, with a slow breath in and out.
+      var breath = 1 + .025 * (1 - Math.cos(t * .09));
+      sky.style.transform = "translate3d(" + (-x * 22).toFixed(2) + "px," + (-y * 14).toFixed(2) + "px,0) scale(" + breath.toFixed(4) + ")";
+      // Light follows the eye, a little behind it.
+      gaze.style.setProperty("--gx", (50 + x * 26).toFixed(2) + "%"); gaze.style.setProperty("--gy", (45 + y * 20).toFixed(2) + "%");
+      // The gaslight is unsteady: the dark at the edges breathes, and now and then sags for a moment.
+      var sag = Math.max(0, Math.sin(t * .31) * Math.sin(t * .113 + 2) - .55) * 2.2;
+      gaze.style.opacity = Math.min(1, .82 + .06 * Math.sin(t * 1.7) + .04 * Math.sin(t * 2.9 + 1) + sag * .18).toFixed(3);
+      // Text floats on near layers (sideways only for the lock, so the layout never shifts).
+      if (top) top.style.transform = "translate3d(" + (x * -6).toFixed(2) + "px," + (y * -4).toFixed(2) + "px,0)";
+      for (var s = 0; s < sides.length; s++) sides[s].style.transform = "translate3d(" + (x * 5).toFixed(2) + "px," + (y * 3).toFixed(2) + "px,0)";
+      if (bottom) bottom.style.transform = "translate3d(" + (x * 3).toFixed(2) + "px,0,0)";
+      // The photo.
+      if (photo) {
+        var sc = scrollY - lastScroll; lastScroll = scrollY;
+        var push = (x - px0) * 60 + sc * .04; px0 = x;
+        angV += (-ang * 26 - angV * 3.2) * dt + push;   // spring back, lose energy, get pushed
+        ang += angV * dt; ang = Math.max(-6, Math.min(6, ang));
+        rx += ((-y * 7) - rx) * k * 1.5; ry += ((x * 9) - ry) * k * 1.5;
+        photo.style.transform = "rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg) rotateZ(" + (ang + Math.sin(t * .7) * .35).toFixed(3) + "deg)";
+      }
+      // Air: fog banks low and deep, dust hanging in the light.
+      ctx.clearRect(0, 0, W, H);
+      ctx.globalCompositeOperation = "lighter";
+      for (i = 0; i < fog.length; i++) {
+        var f = fog[i]; f.x += f.v * dt; if (f.x > 1.45) f.x = -.45; if (f.x < -.45) f.x = 1.45;
+        var R = f.r * Math.max(W, H), fx = (f.x - x * .05 * f.z) * W, fy = (f.y + Math.sin(t * .11 + f.ph) * .02 - y * .03 * f.z) * H;
+        ctx.globalAlpha = f.a * (.75 + .25 * Math.sin(t * .2 + f.ph));
+        ctx.drawImage(puff, fx - R, fy - R * .55, R * 2, R * 1.1);
+      }
+      for (i = 0; i < dust.length; i++) {
+        var d = dust[i]; d.x += (d.vx + Math.sin(t * .5 + d.ph) * .002) * dt * d.z; d.y += d.vy * dt * d.z;
+        if (d.y < -.02) { d.y = 1.02; d.x = Math.random(); } if (d.x < -.02) d.x = 1.02; if (d.x > 1.02) d.x = -.02;
+        var ddx = (d.x - x * .04 * d.z) * W, ddy = (d.y - y * .03 * d.z) * H;
+        var lit = Math.max(0, 1 - Math.hypot(ddx / W - (.5 + x * .26), ddy / H - (.45 + y * .2)) * 1.6);
+        ctx.globalAlpha = (.08 + .5 * lit) * d.z * (.6 + .4 * Math.sin(t * 1.3 + d.ph));
+        ctx.fillStyle = "#d8dccd";
+        ctx.beginPath(); ctx.arc(ddx, ddy, (.6 + d.z * 1.6) * scale * 1.3, 0, 6.283); ctx.fill();
+      }
+      ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
   })();
   </script>
 </body>
