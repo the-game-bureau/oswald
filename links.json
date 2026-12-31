@@ -24,6 +24,14 @@
     "patsy": {
       "to": "https://www.youtube.com/watch?v=sbR6vHXD1j0",
       "note": "Oswald says \"I'm just a patsy\" (David Von Pein's JFK Channel upload)"
+    },
+    "answer": {
+      "to": "https://oswaldsdiary.com/drop/",
+      "note": "Book: the answer page, now called the Dead Drop (Kevin 2026-12-31)"
+    },
+    "drop": {
+      "to": "https://oswaldsdiary.com/drop/",
+      "note": "Same page, for /link/drop or /l/drop"
     }
   }
 }
