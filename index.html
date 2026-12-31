@@ -113,7 +113,7 @@
   .mug-photo { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; cursor: pointer; }
   .mug-photo img { -webkit-user-drag: none; }
   .pupil { display: none; position: absolute; width: 1.8%; aspect-ratio: 1; border-radius: 50%;
-    background: var(--blood); transform: translate(-50%, -50%); box-shadow: 0 0 3px 1px rgba(209,58,40,.55); }
+    background: var(--blood); transform: translate(calc(-50% + var(--ex, 0px)), calc(-50% + var(--ey, 0px))); box-shadow: 0 0 3px 1px rgba(209,58,40,.55); }
   .pupil.l { left: 41.8%; top: 27.6%; }
   .pupil.r { left: 60.6%; top: 26.8%; }
   .mug-photo.negative .pupil { display: block; }
@@ -674,7 +674,7 @@
     }
     // The photo hangs from a pin: a damped spring for its tilt, and a pendulum that swings
     // when the eye moves fast or the page scrolls, then settles.
-    var ang = 0, angV = 0, rx = 0, ry = 0, px0 = 0, lastScroll = scrollY;
+    var ex = 0, ey = 0, ang = 0, angV = 0, rx = 0, ry = 0, px0 = 0, lastScroll = scrollY;
     var t0 = performance.now(), prev = t0, running = true;
     document.addEventListener("visibilitychange", function () { running = !document.hidden; if (running) { prev = performance.now(); requestAnimationFrame(frame); } });
     function frame(now) {
@@ -705,7 +705,13 @@
         var push = (x - px0) * 60 + sc * .04; px0 = x;
         angV += (-ang * 26 - angV * 3.2) * dt + push;   // spring back, lose energy, get pushed
         ang += angV * dt; ang = Math.max(-6, Math.min(6, ang));
-        rx += ((-y * 7) - rx) * k * 1.5; ry += ((x * 9) - ry) * k * 1.5;
+        // He turns to face you, slowly, a beat behind.
+        var kl = 1 - Math.pow(.35, dt);
+        rx += ((-y * 9) - rx) * kl; ry += ((x * 12) - ry) * kl;
+        // In the negative, the red pupils find you too, later still.
+        ex += (x - ex) * (1 - Math.pow(.5, dt)); ey += (y - ey) * (1 - Math.pow(.5, dt));
+        var pw = photo.offsetWidth * .009;
+        photo.style.setProperty("--ex", (ex * pw).toFixed(2) + "px"); photo.style.setProperty("--ey", (ey * pw * .7).toFixed(2) + "px");
         photo.style.transform = "rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg) rotateZ(" + (ang + Math.sin(t * .7) * .35).toFixed(3) + "deg)";
       }
       // Air: fog banks low and deep, dust hanging in the light.
